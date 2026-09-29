@@ -1,0 +1,39 @@
+**[Início](Home)** · [Documentação](Documentação)
+
+**Criando mods**
+
+- [Visão geral](Criando-mods)
+- [0. Como funciona](Como-funciona)
+- [1. Hooks](Hooks-do-zero)
+- [2. `ref` e `out`](ref-e-out)
+- [3. Custo e desempenho](Custo-e-desempenho)
+- [4. Conteúdo novo](Conte%C3%BAdo-novo)
+- [5. Itens](Itens)
+- [6. Projéteis](Proj%C3%A9teis)
+- [7. NPCs](NPCs)
+- [8. Jogador e buffs](Jogador-e-buffs)
+- [9. Blocos](Blocos)
+- [10. Sons e música](Sons-e-m%C3%BAsica)
+- [11. Conversa entre mods](Conversa-entre-mods)
+- [12. Globais e o mundo](Globais-e-mundo)
+
+**Referência**
+
+- [O que cada classe tem hoje](Refer%C3%AAncia-das-classes)
+- [A ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl)
+
+**O núcleo nativo**
+
+- [Visão geral e boot](N%C3%BAcleo)
+- [Hooks por dentro](N%C3%BAcleo-hooks)
+- [Threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS)
+- [A ponte JS ↔ jogo](N%C3%BAcleo-ponte)
+- [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo)
+
+**Histórico**
+
+- [Índice](Hist%C3%B3rico)
+- [Unity hosting](Hist%C3%B3rico-Unity-hosting)
+- [Decisão de arquitetura](Hist%C3%B3rico-decis%C3%A3o-de-arquitetura)
+- [Avaliação da ponte e crash](Hist%C3%B3rico-avalia%C3%A7%C3%A3o-da-ponte-e-crash)
+- [Otimização da ponte](Hist%C3%B3rico-otimiza%C3%A7%C3%A3o-da-ponte)
