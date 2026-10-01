@@ -16,6 +16,7 @@
 - [10. Sons e música](Sons-e-m%C3%BAsica)
 - [11. Conversa entre mods](Conversa-entre-mods)
 - [12. Globais e o mundo](Globais-e-mundo)
+- [13. A página do pacote](P%C3%A1gina-do-pacote)
 
 **Referência**
 
@@ -37,3 +38,6 @@
 - [Decisão de arquitetura](Hist%C3%B3rico-decis%C3%A3o-de-arquitetura)
 - [Avaliação da ponte e crash](Hist%C3%B3rico-avalia%C3%A7%C3%A3o-da-ponte-e-crash)
 - [Otimização da ponte](Hist%C3%B3rico-otimiza%C3%A7%C3%A3o-da-ponte)
+- [45 fps em tela de 90 Hz](Hist%C3%B3rico-FPS-45-em-tela-de-90-Hz)
+- [Fundo sumindo com nuvem de mod](Hist%C3%B3rico-fundo-sumindo-com-nuvem-de-mod)
+- [Travamento no save do mapa](Hist%C3%B3rico-travamento-no-save-do-mapa)

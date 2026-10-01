@@ -32,7 +32,7 @@ IL2CPP e roda mods escritos em **JavaScript**, no formato do tModLoader
 Tudo em [`docs/`](Documenta%C3%A7%C3%A3o):
 
 - **[Criando mods](Criando-mods)**: do primeiro hook ao chefe com
-  música, em 11 guias.
+  música e à publicação do pacote.
   1. [Hooks: mudar o que o jogo já tem](Hooks-do-zero)
   2. [`ref` e `out`](ref-e-out)
   3. [Custo e desempenho](Custo-e-desempenho)
@@ -41,6 +41,9 @@ Tudo em [`docs/`](Documenta%C3%A7%C3%A3o):
      7. [NPCs](NPCs) · 8. [Jogador e buffs](Jogador-e-buffs) ·
      9. [Blocos](Blocos) · 10. [Sons e música](Sons-e-m%C3%BAsica)
   11. [Conversa entre mods](Conversa-entre-mods)
+  12. [Globais e o mundo](Globais-e-mundo)
+  13. [A página do pacote](P%C3%A1gina-do-pacote): descrição e
+      changelog em Markdown, licença e autores com fotos em `authors/`.
 - **Referência**: [o que cada classe tem hoje](Refer%C3%AAncia-das-classes) e
   [a ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl).
 - **[O núcleo nativo](N%C3%BAcleo)**, para quem mexe no Bunny
