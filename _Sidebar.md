@@ -17,6 +17,7 @@
 - [11. Conversa entre mods](Conversa-entre-mods)
 - [12. Globais e o mundo](Globais-e-mundo)
 - [13. A página do pacote](P%C3%A1gina-do-pacote)
+- [14. Opções do mod](Op%C3%A7%C3%B5es-do-mod)
 
 **Referência**
 
@@ -41,3 +42,4 @@
 - [45 fps em tela de 90 Hz](Hist%C3%B3rico-FPS-45-em-tela-de-90-Hz)
 - [Fundo sumindo com nuvem de mod](Hist%C3%B3rico-fundo-sumindo-com-nuvem-de-mod)
 - [Travamento no save do mapa](Hist%C3%B3rico-travamento-no-save-do-mapa)
+- [Desempenho do loader](Hist%C3%B3rico-desempenho-do-loader)
