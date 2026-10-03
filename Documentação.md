@@ -46,6 +46,8 @@ ordem de leitura.
   segurados pelo coletor.
 - [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo): tabelas por tipo, limites
   compilados, saves.
+- [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders): base interna de investigação,
+  com evidências, limitações e próximos experimentos; suporte ainda não validado.
 
 [**Histórico**](Hist%C3%B3rico): as decisões de arquitetura, as
 investigações de crash e as rodadas de otimização, com os dados medidos.

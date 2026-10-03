@@ -32,6 +32,7 @@
 - [Threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS)
 - [A ponte JS ↔ jogo](N%C3%BAcleo-ponte)
 - [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo)
+- [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders)
 
 **Histórico**
 

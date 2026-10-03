@@ -12,6 +12,7 @@ motor JS entre as threads e como põe conteúdo novo num jogo compilado. Para
 | [Threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS) | Quem roda código de mod, a trava do motor, a pilha por thread, `ifBusy`. |
 | [A ponte JS ↔ jogo](N%C3%BAcleo-ponte) | Nomes, tipos, structs, chamadas, âncoras do coletor, identidade dos objetos. |
 | [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo) | Tabelas por tipo, limites compilados, instalação, saves. |
+| [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders) | Evidências sobre efeitos do Terraria e materiais Unity, hipóteses de carregamento e critérios para provas práticas. |
 
 ## O que é o núcleo
 
