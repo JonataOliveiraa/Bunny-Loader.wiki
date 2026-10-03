@@ -18,6 +18,7 @@
 - [12. Globais e o mundo](Globais-e-mundo)
 - [13. A página do pacote](P%C3%A1gina-do-pacote)
 - [14. Opções do mod](Op%C3%A7%C3%B5es-do-mod)
+- [15. Classes de dano](Classes-de-dano)
 
 **Referência**
 

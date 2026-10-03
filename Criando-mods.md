@@ -55,6 +55,7 @@ Leia na ordem; cada um usa o anterior.
 | [8. Jogador e buffs](Jogador-e-buffs) | `ModPlayer` (dash, dados salvos) e `ModBuff`. |
 | [9. Blocos](Blocos) | `ModTile`: blocos e móveis (`TileObjectData`), e como o mundo salvo continua abrindo sem o mod. |
 | [10. Sons e música](Sons-e-m%C3%BAsica) | `SoundStyle`, `SoundEngine.PlaySound`, música de chefe. |
+| [15. Classes de dano](Classes-de-dano) | `DamageClass`: a classe de uma arma, bônus por classe no jogador e classes novas. |
 | **Entre mods** | |
 | [11. Conversa entre mods](Conversa-entre-mods) | Achar outro mod e chamar o que ele oferece (`ModLoader.TryGetMod` + `Call`). |
 | [12. Globais e o mundo](Globais-e-mundo) | Mexer no que o jogo já tem (`GlobalItem`, `GlobalNPC`, `GlobalProjectile`), drops, e o `ModSystem` com os dados do mundo. |
