@@ -24,12 +24,26 @@ ordem de leitura.
 10. [Sons e música](Sons-e-m%C3%BAsica)
 11. [Conversa entre mods](Conversa-entre-mods)
 
+[Pacotes de textura](Pacotes-de-textura): substituição de sprites usando PNGs, sem scripts.
+
 ## Para consultar
 
+- [Métodos por classe](M%C3%A9todos-por-classe): índice completo gerado da API
+  JavaScript, com assinaturas, herança, retorno da implementação base e limites.
+  A [planilha Excel](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx) e o [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv)
+  permitem filtrar os mesmos registros por classe e método.
 - [O que cada classe tem hoje](Refer%C3%AAncia-das-classes): `ModItem`, `ModNPC`,
   `ModProjectile`, `ModPlayer`, `ModBuff`, `ModTile`... campo a campo, com o
   método do jogo por trás de cada um e o que ainda falta em relação ao
   tModLoader.
+- [Hooks de ModPlayer](Hooks-de-ModPlayer): contratos de combate,
+  itens, saltos, desenho, inventário, save e rede.
+- [PlayerDrawLayer](PlayerDrawLayer): camadas personalizadas e inserção no cache de desenho.
+- [Hooks de ModSystem](Hooks-de-ModSystem): geração, etapas GenPass, atualização, iluminação e rede.
+- [Uso e munição de ModItem](ModItem-uso-e-muni%C3%A7%C3%A3o): animação, frames, seleção, consumo e diferenças do jogo móvel.
+- [Cura de ModItem](ModItem-cura): cura normal e rápida, refs, atraso de poções e composição com ModPlayer.
+- [Combate de ModItem](ModItem-combate): modificadores, permissões,
+  hitbox, PvP, ordem entre classes e filtros nativos.
 - [A ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl): a sintaxe para falar com o
   jogo e todas as funções `bl.*`.
 

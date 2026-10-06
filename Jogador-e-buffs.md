@@ -10,6 +10,9 @@ Antes, leia as [ideias do guia 4](Conte%C3%BAdo-novo). A lista completa está
 na referência: [`ModPlayer`](Refer%C3%AAncia-das-classes#modplayer) e
 [`ModBuff`](Refer%C3%AAncia-das-classes#modbuff).
 
+Combate, disparos, mana, saltos, desenho, pesca, serviços, crafting e rede
+estão na [referência dos hooks adicionais de ModPlayer](Hooks-de-ModPlayer).
+
 ## ModPlayer
 
 Cada jogador tem a **própria instância** de cada `ModPlayer` registrado,
@@ -88,6 +91,7 @@ flowchart TD
 | `UpdateEquips(player)` (ou `PostUpdateEquips`) | Depois dos equipamentos e acessórios. |
 | `UpdateBadLifeRegen(player)`, `UpdateLifeRegen(player)` | Antes e depois da regeneração de vida. |
 | `UpdateManaRegen(player)` | Depois da regeneração de mana. |
+| `PreModifyLuck(player, luck)`, `ModifyLuck(player, luck)` | A sorte (`luck` é um `Ref`: `luck.value`), recalculada todo quadro. `PreModifyLuck` false pula a soma do jogo (joaninha, tochas, poção, pipa, moedas); o `ModifyLuck` mexe no resultado. |
 | `UpdateMovement(player)` | Movimento próprio (dash): perto do fim do quadro. |
 | `PostUpdate(player)` | Fim do quadro. |
 | `UpdateDead(player)` | Todo quadro morto (no lugar dos outros). |

@@ -63,7 +63,10 @@ Tudo em [`docs/`](Documenta%C3%A7%C3%A3o):
       "Config. dos Mods" do menu de pausa.
   15. [Classes de dano](Classes-de-dano): o `DamageClass`, os
       bônus por classe no jogador e as classes novas.
-- **Referência**: [o que cada classe tem hoje](Refer%C3%AAncia-das-classes) e
+  - [Pacotes de textura](Pacotes-de-textura): sprites em PNG, importação e prioridade entre pacotes.
+- **Referência**: [métodos por classe](M%C3%A9todos-por-classe), com
+  [planilha Excel](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx) e [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv);
+  [o que cada classe tem hoje](Refer%C3%AAncia-das-classes) e
   [a ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl).
 - **[O núcleo nativo](N%C3%BAcleo)**, para quem mexe no Bunny
   Loader: [hooks](N%C3%BAcleo-hooks), [threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS),

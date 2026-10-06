@@ -19,10 +19,18 @@
 - [13. A página do pacote](P%C3%A1gina-do-pacote)
 - [14. Opções do mod](Op%C3%A7%C3%B5es-do-mod)
 - [15. Classes de dano](Classes-de-dano)
+- [Pacotes de textura](Pacotes-de-textura)
 
 **Referência**
 
 - [O que cada classe tem hoje](Refer%C3%AAncia-das-classes)
+- [Métodos por classe e planilhas](M%C3%A9todos-por-classe)
+- [Hooks de ModPlayer](Hooks-de-ModPlayer)
+- [ModItem: combate](ModItem-combate)
+- [ModItem: uso e munição](ModItem-uso-e-muni%C3%A7%C3%A3o)
+- [ModItem: cura](ModItem-cura)
+- [Camadas de desenho do jogador](PlayerDrawLayer)
+- [Hooks de ModSystem e geração](Hooks-de-ModSystem)
 - [A ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl)
 
 **O núcleo nativo**
