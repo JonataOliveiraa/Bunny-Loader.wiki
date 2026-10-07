@@ -63,6 +63,8 @@ Tudo em [`docs/`](Documenta%C3%A7%C3%A3o):
       "Config. dos Mods" do menu de pausa.
   15. [Classes de dano](Classes-de-dano): o `DamageClass`, os
       bônus por classe no jogador e as classes novas.
+  16. [Golpes](Golpes): `CanHit`, `ModifyHit` e `OnHit` de
+      item, projétil, NPC e jogador; `HitModifiers` e `HurtModifiers`.
   - [Pacotes de textura](Pacotes-de-textura): sprites em PNG, importação e prioridade entre pacotes.
 - **Referência**: [métodos por classe](M%C3%A9todos-por-classe), com
   [planilha Excel](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx) e [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv);

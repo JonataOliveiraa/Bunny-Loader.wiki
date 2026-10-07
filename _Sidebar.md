@@ -19,6 +19,7 @@
 - [13. A página do pacote](P%C3%A1gina-do-pacote)
 - [14. Opções do mod](Op%C3%A7%C3%B5es-do-mod)
 - [15. Classes de dano](Classes-de-dano)
+- [16. Golpes](Golpes)
 - [Pacotes de textura](Pacotes-de-textura)
 
 **Referência**
@@ -40,6 +41,7 @@
 - [Threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS)
 - [A ponte JS ↔ jogo](N%C3%BAcleo-ponte)
 - [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo)
+- [Multijogador](N%C3%BAcleo-multijogador)
 - [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders)
 
 **Histórico**

@@ -23,6 +23,11 @@ ordem de leitura.
 9. [Blocos](Blocos)
 10. [Sons e música](Sons-e-m%C3%BAsica)
 11. [Conversa entre mods](Conversa-entre-mods)
+12. [Globais e o mundo](Globais-e-mundo)
+13. [A página do pacote](P%C3%A1gina-do-pacote)
+14. [Opções do mod](Op%C3%A7%C3%B5es-do-mod)
+15. [Classes de dano](Classes-de-dano)
+16. [Golpes](Golpes)
 
 [Pacotes de textura](Pacotes-de-textura): substituição de sprites usando PNGs, sem scripts.
 
@@ -60,6 +65,8 @@ ordem de leitura.
   segurados pelo coletor.
 - [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo): tabelas por tipo, limites
   compilados, saves.
+- [Entrada num servidor](N%C3%BAcleo-multijogador): sincronização de mods e
+  texturas pela tela de Host, a conversa na entrada e a volta automática.
 - [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders): base interna de investigação,
   com evidências, limitações e próximos experimentos; suporte ainda não validado.
 
