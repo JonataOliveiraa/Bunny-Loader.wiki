@@ -42,6 +42,7 @@
 - [A ponte JS ↔ jogo](N%C3%BAcleo-ponte)
 - [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo)
 - [Multijogador](N%C3%BAcleo-multijogador)
+- [Localização dos menus](N%C3%BAcleo-localiza%C3%A7%C3%A3o-dos-menus)
 - [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders)
 - [Contratos do tModLoader](N%C3%BAcleo-contratos-do-tModLoader)
 

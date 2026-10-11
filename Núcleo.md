@@ -13,6 +13,7 @@ motor JS entre as threads e como põe conteúdo novo num jogo compilado. Para
 | [A ponte JS ↔ jogo](N%C3%BAcleo-ponte) | Nomes, tipos, structs, chamadas, âncoras do coletor, identidade dos objetos. |
 | [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo) | Tabelas por tipo, limites compilados, instalação, saves. |
 | [Entrada num servidor](N%C3%BAcleo-multijogador) | Sincronização de mods e texturas pela tela de Host, a conversa na entrada e a volta automática. |
+| [Localização dos menus](N%C3%BAcleo-localiza%C3%A7%C3%A3o-dos-menus) | Idioma do launcher e do Mod Menu, catálogo compartilhado e traduções. |
 | [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders) | Evidências sobre efeitos do Terraria e materiais Unity, hipóteses de carregamento e critérios para provas práticas. |
 | [Contratos do tModLoader](N%C3%BAcleo-contratos-do-tModLoader) | Análise da implementação de desenho de itens, CloneDefaults e banners; fronteiras nativas, persistência, rede e limites de combate. |
 
