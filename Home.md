@@ -35,9 +35,9 @@ IL2CPP e roda mods escritos em **JavaScript**, no formato do tModLoader
 </p>
 
 > Este repositório **não** inclui os binários nem os assets do Terraria
-> (`libil2cpp.so`, `libunity.so`, os dados do jogo): eles ficam fora do Git e
-> são integrados localmente, e o jogo só abre para quem tem o Terraria oficial
-> da Play instalado. Os dumps em `refs/` são gerados localmente e nunca
+> (`libil2cpp.so`, `libunity.so`, os dados do jogo), as classes Java da Unity
+> nem a fonte Andy: eles ficam fora do Git e são integrados localmente, e o
+> jogo só abre para quem tem o Terraria oficial da Play instalado. Os dumps em `refs/` são gerados localmente e nunca
 > publicados. Algumas texturas da interface (fundos, ícones do menu, capas dos
 > mods de exemplo) são recortes da arte do Terraria, gerados por
 > `tools/ui-sprites.py` e `tools/mod-art.py`.
@@ -134,6 +134,10 @@ Gradle e oferece instalar a plataforma SDK que faltar.
    dados em `terraria1456_assets/`) não está no repositório; ver o
    [README da pasta](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/jniLibs/arm64-v8a/README.md). Sem ele, o app
    compila e instala, e a `GameActivity` diz que o runtime falta.
+4. As classes da Unity (`app/libs/unity-classes.jar`) e a fonte Andy
+   (`app/src/main/res/font/bunny.ttf`) também ficam fora do Git, por serem de
+   terceiros. Sem o jar o jogo não sobe ([`app/libs/README.md`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/libs/README.md));
+   sem a fonte o app usa a Comic Neue ([`app/src/fontFallback`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/fontFallback/README.md)).
 
 Atalhos:
 
@@ -141,6 +145,19 @@ Atalhos:
 |---|---|
 | `-Pbl.nativeBuild=false` | Só o launcher, sem NDK nem CMake. |
 | `-Pbl.uiOnly=true` | Sem os assets e as `.so` do jogo: o ciclo de interface cai para ~6 s ([`tools/ui.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/ui.sh)). |
+
+### APK de release
+
+`assembleRelease` assina com a chave de `keystore.properties`, na raiz (copie
+[`keystore.properties.example`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/keystore.properties.example), que traz também o
+comando do `keytool` para criar a chave). Também valem as variáveis
+`BL_RELEASE_STORE_FILE`, `BL_RELEASE_STORE_PASSWORD`, `BL_RELEASE_KEY_ALIAS` e
+`BL_RELEASE_KEY_PASSWORD`. A chave e o arquivo ficam fora do Git. Sem eles, o
+APK de release sai sem assinatura.
+
+Guarde a chave: o Android só atualiza o app por cima com a mesma assinatura.
+Quem instalou um APK de debug precisa desinstalar antes de passar para o de
+release.
 
 ### Dump do jogo
 
@@ -157,6 +174,26 @@ Os testes são mods em [`tools/tests/`](https://github.com/JonataOliveiraa/Bunny
 [`tools/bench/run.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/bench/run.sh). Ver [`tools/README.md`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/README.md).
 O desenvolvimento é feito no MuMu Player (que roda o ARM do jogo por tradução,
 e onde os hooks funcionam) e conferido em aparelho ARM de verdade.
+
+## License
+
+Bunny Loader is **source-available for noncommercial use** under the
+[PolyForm Noncommercial License 1.0.0](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/LICENSE.md): use it, study it, modify it
+and share it for free, but not to make money. Selling it, putting ads in it, or
+locking features behind payment needs written permission.
+
+- [LICENSING.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/LICENSING.md): what applies to each part, what counts as
+  commercial use, and the clause that keeps mods under their authors' own
+  licenses.
+- [TRADEMARKS.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/TRADEMARKS.md): forks need their own name, icon and
+  `applicationId`.
+- [THIRD_PARTY_NOTICES.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/THIRD_PARTY_NOTICES.md): QuickJS-ng, ShadowHook,
+  tModLoader, AndroidX and the parts this license does not cover (Terraria,
+  Unity, the Andy font).
+- [CONTRIBUTING.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/CONTRIBUTING.md) and [SECURITY.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/SECURITY.md).
+
+The only official builds are the ones in this repository's
+[Releases](https://github.com/JonataOliveiraa/Bunny-Loader/releases).
 
 ---
 

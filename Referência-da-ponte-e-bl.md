@@ -19,6 +19,7 @@ no [guia 1](Hooks-do-zero); as classes de mod estão em
 | `obj.position.X = 1` | Struct dentro de objeto é **vista**: escrever muda o jogo. |
 | `proj.ai[0]`, `proj.oldPos[3].X` | Struct de campos numerados aceita índice. |
 | `arr[i]`, `arr.length` | Array do jogo. |
+| `arr[x * colunas + y]` | Array `T[,]` do jogo (`TextureAssets.Players`): uma fila só, linha por linha, e `length` é o total. `arr[x, y]` em JS é o operador vírgula e vira `arr[y]`. As dimensões: `System.Array['int GetLength(int dimension)'](arr, 1)`. |
 | `arr.cloneResized(n)` | Cópia do array com `n` posições. |
 | `arr.fill(v, início?, fim?)` | Preenche o próprio array (muda o jogo) e devolve ele. |
 | `arr.empty()` | Array novo do mesmo tipo, sem posições. |
@@ -65,10 +66,15 @@ assinatura do jogo.
 | `field: 'array[indice].campo'` | Lê um campo inteiro do elemento de um array de referências. O índice vem de um campo `int` do objeto, ou de um campo de uma struct embutida: `inventory[selectedItemState.selected].type`. Metadados e offsets são resolvidos ao instalar; array nulo, índice fora da faixa e elemento nulo não entram no JS. |
 | `tile: i` | O parâmetro `i` é um `Tile`; o filtro olha o tipo do bloco. |
 | `tileAt: [i, j]` | Os parâmetros `i` e `j` são a posição; o filtro olha o bloco do mundo. |
-| `whileIn: metodo` | Só entra no JS dentro do hook JS de `metodo`. |
+| `whileIn: metodo` | Só entra no JS dentro do hook JS (ou do `scope()`) de `metodo`. |
 | `ifBusy: 'wait' \| 'original' \| 'skip'` | Com o motor JS noutra thread: esperar até 3 s, rodar só o jogo, ou nada. |
 
 Detalhes no [guia de custo](Custo-e-desempenho#filtros-nativos).
+
+`metodo.scope()` instala um hook sem callback: marca no nativo que a thread
+está dentro do método e guarda o objeto da chamada, sem entrar no JS.
+`metodo.scopeSelf()` devolve esse objeto (o da chamada mais interna), ou
+`null` fora dela. Serve de `whileIn` para outros hooks.
 
 ## `bl`: geral
 
@@ -138,6 +144,8 @@ diretamente.
 | `bl.items.isModItem(t)`, `bl.projectiles.isModProjectile(t)`, `bl.npcs.isModNpc(t)`, `bl.buffs.isModBuff(t)`, `bl.tiles.isModTile(t)` | É de mod? |
 | `bl.items.typeOf('Classe')` (e os outros) | O tipo de um conteúdo **deste** mod pelo nome; -1 se não há. |
 | `bl.items.modItemsIn(player)` | Os itens de mod nos 58 espaços do inventário do jogador. |
+| `bl.items.worldItemOf(item)` | A `WorldItem` de `Main.item` que guarda este `Item` (o `inner`), ou `null`. Varredura nativa dos 400 espaços. |
+| `bl.projectiles.latchedHooks(dono, exceto)` | Os ganchos (`aiStyle` 7) presos (`ai[0] == 2`) do jogador `dono`, menos o de `whoAmI == exceto` (-1: todos). Varredura nativa dos 1000 projéteis. |
 | `bl.npcs.freeSlot()` | O próximo slot livre de `Main.npc`. |
 | `bl.tiles.typeAt(x, y)` | O tipo do tile ativo numa posição (-1 se não há). |
 | `bl.tiles.find(marcas, x0, y0, x1, y1[, quadros])` | Os tiles do retângulo cujo tipo está marcado em `marcas`: `[i, j, ...]`, ou `[i, j, frameX, frameY, ...]` com `quadros`, lidos direto da memória do mundo. |

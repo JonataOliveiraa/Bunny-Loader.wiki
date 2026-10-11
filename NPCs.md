@@ -55,7 +55,55 @@ export class ExampleSlimeNPC extends ModNPC {
 - `AnimationType` faz o NPC animar como um do jogo. Para uma animação sua,
   escreva `FindFrame(npc, frameHeight)` e mude `npc.frame.Y`.
 
+## Bandeiras de inimigos
+
+Uma bandeira de inimigo liga o contador de abates ao item e ao bônus do
+tile colocado. No NPC representante, configure no `SetDefaults`:
+
+```js
+this.Banner = this.Type;
+this.BannerItem = ModContent.ItemType('ExampleSlimeBanner');
+```
+
+Para outro NPC compartilhar o contador e o bônus, atribua a seu `Banner`
+o tipo do representante. O item fica definido no representante.
+
+```js
+export class ExampleSlimeBanner extends ModItem {
+    SetDefaults() {
+        this.DefaultToPlaceableTile(ModContent.TileType('ExampleEnemyBannerTile'), 1);
+        this.Item.width = 10;
+        this.Item.height = 24;
+    }
+}
+
+export class ExampleEnemyBannerTile extends ModBannerTile {}
+```
+
+O estilo `1` identifica a coluna correspondente na textura do tile 1x3.
+O tile base prepara âncoras de teto e plataforma, identifica o item que
+coloca cada estilo e ativa o bônus nativo em `SceneMetrics.NPCBannerBuff`.
+O desenho usa o balanço do renderer nativo `MultiTileVine`, respeitando a
+opção de vento do jogo. Preserve os métodos base ao sobrescrever `PreDraw`
+ou `SetDrawPositions`.
+
+O padrão libera uma bandeira a cada 50 abates pelo sistema de resgate do
+Terraria 1.4.5. No `SetStaticDefaults` do item, personalize
+`ItemID.Sets.KillsToBanner[this.Type]` ou `ItemID.Sets.BannerStrength[this.Type]`.
+Contagem, quantidade resgatável e notificação são salvas por UID/nome do
+NPC, para resistir à troca dos IDs de carga dos mods.
+
+O Example Mod inclui esses três componentes. O estandarte largo de
+decoração `ExampleWideBannerTile` continua sendo outro exemplo de móvel.
+
 ## A IA
+
+`this.CloneDefaults(NPCID.BlueSlime)` no `SetDefaults` copia os atributos
+de base de um NPC do jogo. Também aceita o tipo de outro ModNPC. A cópia
+preserva a identidade, a instância, os globais e a participação dos jogadores;
+o loader aplica a dificuldade do mundo depois. Não substitui `AIType`:
+configure esse campo para que as verificações de tipo dentro da IA vejam
+o NPC vanilla que você está reutilizando.
 
 Como no projétil ([guia 6](Proj%C3%A9teis#a-ia-do-jogo-ou-sua)): o `aiStyle`
 dá a IA de uma família do jogo (1 é slime, 3 é zumbi, 7 é morador), e
@@ -196,6 +244,13 @@ SetBestiary(database, bestiaryEntry) {
 
 O retrato, os drops e a contagem de mortes o Bestiário monta sozinho.
 `HideFromBestiary = true` tira o NPC do Bestiário.
+
+Para mostrar uma **imagem fixa** no lugar do NPC animado (na lista e no
+retrato), ponha o arquivo `<Textura>_BestiaryIcon.png` ao lado da textura
+(`ExampleBoss_BestiaryIcon.png`), ou o caminho em `BestiaryIcon`. O jeito do
+tModLoader também vale: o `CustomTexturePath` do `NPCBestiaryDrawModifiers`
+apontando para um arquivo do mod. A imagem é desenhada no tamanho original,
+centrada no quadro; o `Scale` do modificador a aumenta ou diminui.
 
 ## Morador
 
@@ -381,6 +436,61 @@ noite pelo `ExampleBossSummonItem`.
   Ele aparece na barra de vida de chefe e no mapa. **Sem ele, o chefe fica sem
   a barra grande e sem o ícone no mapa** (o jogo só mostra a barra de quem tem
   ícone).
+- um **segundo ícone** (outra fase, por exemplo) se registra com
+  `Mod.AddBossHeadTexture`, que devolve a vaga, e entra pelo `BossHeadSlot`.
+  `BossHeadRotation` e `BossHeadSpriteEffects` giram e espelham o ícone do
+  mapa:
+
+  ```js
+  static segundaFase = -1;
+
+  SetStaticDefaults() {
+      ExampleBoss.segundaFase = this.Mod.AddBossHeadTexture(this.Texture + '_Head_Boss_2');
+  }
+  BossHeadSlot(npc, index) {
+      if (npc.ai[0] === 1 && ExampleBoss.segundaFase !== -1) index.value = ExampleBoss.segundaFase;
+  }
+  ```
+
+  `ModContent.GetModBossHeadSlot(caminho)` devolve a vaga de um ícone já
+  registrado (ou -1), também o de outro mod (`'idDoMod/Content/...'`).
+
+### Barra própria (ModBossBar)
+
+Uma `ModBossBar` troca a barra grande de um NPC de mod e a dá a quem não a
+teria (sem ser chefe, sem ícone de chefe). O NPC a pede no `SetDefaults`:
+
+```js
+export class FortressBar extends ModBossBar {
+    // O ícone; `frame` (Ref) pode recortar uma parte da textura.
+    GetIconTexture(frame) {
+        return ModContent.Request('Content/NPCs/Fortress_Icon');
+    }
+
+    // Um chefe de várias partes soma a vida delas; o escudo aparece em outra cor.
+    ModifyInfo(info, life, lifeMax, shield, shieldMax) {
+        const npc = Terraria.Main.npc[info.npcIndexToAimAt];
+        if (!npc.active) return false;   // false: sem barra
+        life.value = npc.life;
+        lifeMax.value = npc.lifeMax;
+        shield.value = npc.ai[3];
+        shieldMax.value = 300;
+        return true;                     // null: a vida do NPC, sem escudo
+    }
+}
+
+export class Fortress extends ModNPC {
+    SetDefaults(npc) {
+        // ...
+        this.BossBar = ModContent.GetInstance(FortressBar);
+    }
+}
+```
+
+`PreDraw(spriteBatch, npc, drawParams)` recebe `{ IconTexture, IconFrame,
+Life, LifeMax, Shield, ShieldMax }`, que valem para o desenho (devolvendo
+`false`, a barra do jogo não sai); `PostDraw` vem depois. O desenho é o do
+jogo: no celular a barra fica embaixo, e posição e escala não mudam.
 
 Sacola de tesouro e a marca de chefe derrotado ainda não têm atalho no Bunny
 Loader.

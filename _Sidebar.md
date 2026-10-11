@@ -43,6 +43,7 @@
 - [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo)
 - [Multijogador](N%C3%BAcleo-multijogador)
 - [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders)
+- [Contratos do tModLoader](N%C3%BAcleo-contratos-do-tModLoader)
 
 **Histórico**
 

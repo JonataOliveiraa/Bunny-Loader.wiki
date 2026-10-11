@@ -146,9 +146,9 @@ própria instância, com `this.Item` apontando para ele.
 | `ModifyItemScale(item, player, scale)` | `scale` é `Ref<number>` do multiplicador, incluindo a luva nativa. | `Player.GetAdjustedItemScale` e `ItemCheck_GetMeleeHitbox`, marcas por tipo |
 | `CanHitNPC(item, player, target)` | `false` veta; `true` permite a elegibilidade; `null` mantém o jogo. | `Player.ProcessHitAgainstNPC` e `CanNPCBeHitByPlayerOrPlayerProjectile` |
 | `ModifyHitNPC(item, player, target, modifiers)` | `modifiers` é um `HitModifiers` ([Golpes](Golpes)). | `NPC.StrikeNPC`, contexto do item |
-| `CanHitPvp(item, player, target)` | `false` impede o golpe corpo a corpo. | `Player.ItemCheck_MeleeHitPVP` e `Hurt` |
-| `ModifyHitPvp(item, player, target, modifiers)` | `modifiers` é um `HurtModifiers` ([Golpes](Golpes)). | `Player.Hurt`, contexto do ataque corpo a corpo |
-| `OnHitPvp(item, player, target, hurtInfo)` | Só após dano positivo, com `HurtInfo` do resultado aplicado. | retorno de `Player.Hurt`, contexto do ataque corpo a corpo |
+| `CanHitPvp(item, player, target)` | No atacante; `false` impede o golpe antes de status e envio. | `Player.CanHit`, durante `ItemCheck_MeleeHitPVP` |
+| `ModifyHitPvp(item, player, target, modifiers)` | Na vítima; `modifiers` é um `HurtModifiers` ([Golpes](Golpes)). | `Player.Hurt`, inclusive recebido pela rede |
+| `OnHitPvp(item, player, target, hurtInfo)` | Na vítima, só após dano positivo, com `HurtInfo` do resultado aplicado. | retorno de `Player.Hurt`, inclusive recebido pela rede |
 | `CanMeleeAttackCollideWithNPC(item, player, hitbox, target)` | `false` veta; `true` permite a colisão; `null` mantém o jogo. | `Player.ProcessHitAgainstNPC`, `Rectangle.Intersects` com flag e `whileIn` |
 | `MeleeEffects(item, player, hitbox)` | Depois dos efeitos visuais nativos de uso. | `Player.ItemCheck_EmitUseVisuals`, marcas por tipo |
 | `UseItemHitbox(item, player, hitbox, noHitbox)` | `Ref<Rectangle>` e `Ref<boolean>` depois da hitbox nativa. | `Player.ItemCheck_GetMeleeHitbox`, marcas por tipo |
@@ -170,7 +170,16 @@ própria instância, com `this.Item` apontando para ele.
 | `UpdateInventory(item, player)` | Todo quadro, no inventário. | `Player.UpdateEquips`, sem filtro (percorre só os itens de mod do jogador) |
 | `GetAlpha(item, lightColor)` | Devolva a `Color` do desenho. No chão o `item` é a `WorldItem` (com `Center`); no inventário, o `Item`, sem posição. | `Item.GetAlpha`, filtro `tipo` |
 | `PostUpdate(item)` | A cada quadro, com o item no chão (`item` é a `WorldItem`). Luz, poeira. | `WorldItem.UpdateItem`, filtro `inner.type` |
+| `PreDrawInWorld(item, spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI)` | `item` é `WorldItem`; rotação e escala são `Ref`. `false` pula o desenho vanilla. | etapa interna de `Main.DrawItem`, filtro `inner.type` |
+| `PostDrawInWorld(item, spriteBatch, lightColor, alphaColor, rotation, scale, whoAmI)` | Depois do desenho, inclusive com veto; rotação e escala são números. | etapa final de `Main.DrawItem` |
+| `PreDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale)` | Recebe o quadro e a escala calculados pelo jogo; `false` pula o desenho vanilla. | etapa interna de `ItemSlot.DrawItemIcon`, filtro `type` |
+| `PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale)` | Depois do desenho, inclusive com veto. | etapa final de `ItemSlot.DrawItemIcon` |
 | `ModifyFishingLine(item, bobber, lineOriginOffset, lineColor)` | Vara na mão, a cada boia: de onde a linha sai e a cor (dois `Ref`). | `Main.DrawProj_FishingLine`, sem filtro |
+| `CanPickup(worldItem, player)` | `false`: o jogador não pega nem puxa o item do chão. | `Player.CanAcceptItemIntoInventory(Item)`, que o `GrabItems` e a reserva (`WorldItem.FindOwner`, pelo `CanPullItem`) chamam; filtro `tipo` |
+| `OnPickup(worldItem, player)` | Ao pegar, no aparelho de quem pega; `false`: o item some sem entrar no inventário (coração, orbe). | `Player.PickupItem`, filtro `inner.type` |
+| `ItemSpace(item, player)` | `true`: pega mesmo com o inventário cheio (junto do `OnPickup`, que consome). | `Player.ItemSpace(Item, ref status)` (o `GrabItems`) e `Player.ItemSpace(Item)` (a reserva), filtro `tipo` |
+| `GrabRange(worldItem, player, grabRange)` | O alcance da coleta em pixels (`Ref`, sobre o do jogo). | `Player.GetItemGrabRange(WorldItem)` (a reserva) e, dentro do `GrabItems`, o `CanAcceptItemIntoInventory`: no celular a conta do alcance está embutida no `GrabItems`, então o alcance maior puxa por fora dele e o menor recusa o item (encostar ainda pega) |
+| `GrabStyle(worldItem, player)` | `true`: o mod move o item até o jogador (mexa no `velocity`) e o jogo não puxa. | `Player.PullItem_Common`/`PullItem_Pickup`, filtro `inner.type` |
 | `MeleePrefix(item)`, `WeaponPrefix(item)`, `RangedPrefix(item)`, `MagicPrefix(item)`, `SummonPrefix(item)` | As categorias de prefixo do item (padrão: `melee` sem `noUseGraphic`, `melee` com, `ranged`, `magic`, `summon`). Só vale para item com dano, sem ser munição nem consumível. Lido uma vez por tipo. | `Item.GetRollablePrefixes`, sem filtro |
 | `ChoosePrefix(item, rand)` | Um prefixo forçado ao rolar (> 0), ou -1. | `Item.RollAPrefix`, sem filtro |
 | `PrefixChance(item, pre, rand)` | `false` impede, `true` força um prefixo; `null` = o do jogo (`pre`: -1 criar/baú, -2 reforja). | `Item.Prefix`, sem filtro |
@@ -213,10 +222,8 @@ as adaptações móveis estão em [Uso e munição de ModItem](ModItem-uso-e-mun
 
 ### Ainda não
 
-Do `ModItem` do tModLoader, entre outros: `PreDrawInWorld`/`PostDrawInInventory`,
-`OnPickup`, `GrabRange`,
-`DrawArmorColor`/`ArmorArmGlowMask`, `WingGlidingSpeeds`,
-`ModifyEquipTextureDraw`. As camadas de desenho próprias
+Do `ModItem` do tModLoader, entre outros: `DrawArmorColor`/`ArmorArmGlowMask`,
+`WingGlidingSpeeds`, `ModifyEquipTextureDraw`. As camadas de desenho próprias
 ([`PlayerDrawLayer`](PlayerDrawLayer)) já podem ser registradas e desenhadas.
 
 ### Texturas vestidas: EquipLoader e EquipTexture
@@ -367,6 +374,12 @@ Um projétil novo. Como o item: molde e uma instância por projétil
 | `CanUseGrapple(player, type)` | No **molde**, antes de lançar o gancho; `false` impede. | `Player.FireGrapple`, filtro pelo `item.shoot` |
 | `UseGrapple(player, type)` | No molde: devolva o tipo a lançar. | idem |
 | `GrappleCanLatchOnTo(proj, player, tile)` | `true`/`false`: agarra neste bloco. | `Projectile.AI_007_GrapplingHooks_CanTileBeLatchedOnTo`, filtro `tipo` |
+| `GrappleRange(proj)` | Gancho (aiStyle 7): a distância em pixels em que ele volta. Padrão 300, como no tModLoader; com o `AIType` de um gancho do jogo, vale o alcance dele. | antes do `AI_007_GrapplingHooks`, no hook da IA dos projéteis de mod |
+| `NumGrappleHooks(proj, player, numHooks)` | Quantos ficam presos (`Ref`; o jogo dá 3 a um gancho de mod). Acima disso, o mais velho solta. | idem: durante a IA, os outros ganchos ficam fora da conta do jogo, e o limite do mod vale ao prender (`bl.projectiles.latchedHooks`) |
+| `GrappleRetreatSpeed(proj, player, speed)` | A velocidade da volta (`Ref`; o jogo: 11). | depois do `AI_007_GrapplingHooks` |
+| `GrapplePullSpeed(proj, player, speed)` | A velocidade com que o gancho preso puxa o jogador (`Ref`; o jogo: 11). Vale a do primeiro gancho preso. | `Player.GetGrapplingForces`, sem filtro (só roda com gancho preso) |
+| `GrappleTargetPoint(proj, player, grappleX, grappleY)` | O ponto para onde o gancho puxa (`Ref`): a soma dos centros dos ganchos presos até este, como no tModLoader. | idem |
+| `ShouldUpdatePosition(proj)` | `false`: o jogo não soma a velocidade à posição (o mod põe a posição: projétil segurado, laser). | `Projectile.UpdatePosition`, filtro `tipo` |
 
 Sempre instalado, para todo projétil de mod: o `originalDamage` (o dano base
 de lacaio e sentinela) vem do item que criou o projétil
@@ -391,8 +404,7 @@ do projétil. Use os leitores e escritores do loader descritos em [Rede](#rede).
 
 ### Ainda não
 
-`ShouldUpdatePosition`, `NumGrappleHooks`, `GrappleRetreatSpeed`,
-`GrapplePullSpeed`, `GrappleTargetPoint`, `FlailStats`.
+`FlailStats`; os métodos de gancho no `GlobalProjectile`.
 
 ---
 
@@ -410,7 +422,10 @@ Um NPC novo: inimigo, chefe ou morador. Molde e uma instância por NPC
 | `DisplayName` | texto ou `{ cultura: texto }` | Vazio: `NPCName.<Classe>`. |
 | `AIType` | número | Tipo vanilla usado só durante a IA do jogo; `0` desliga. Configure `npc.aiStyle` separadamente. Vale no `SetDefaults` e pode mudar por instância. |
 | `AnimationType` | número | Anima como este NPC do jogo (0 = não). Vale no `SetDefaults`. |
+| `Banner`, `BannerItem` | número | ID do banner (o tipo do NPC representante) e item liberado pelo BannerSystem. `0` desliga. Veja [banners](NPCs#bandeiras-de-inimigos). |
 | `HideFromBestiary` | `boolean` | Sem entrada no Bestiário. |
+| `BestiaryIcon` | texto | Imagem fixa da entrada no Bestiário (lista e retrato), no lugar do NPC animado. Padrão: `<Texture>_BestiaryIcon`; sem o arquivo, o NPC. O `CustomTexturePath` do `NPCBestiaryDrawModifiers` com um caminho do mod tem prioridade. |
+| `BossHeadTexture` | texto | Ícone de chefe (barra de chefe e mapa). Padrão: `<Texture>_Head_Boss`; sem o arquivo, sem barra grande e sem ícone. Outros ícones: `Mod.AddBossHeadTexture`. |
 | `HideFromModMenu` | `boolean` | Fora do Mod Menu. |
 | `HeadTexture`, `ShimmerHeadTexture` | texto | Morador: a cabeça no mapa. Padrão: `<Texture>_Head`, `<Texture>_Shimmer_Head`. |
 | `Music` | número | A música enquanto ele está perto da tela (`MusicLoader.GetMusicSlot` ou `MusicID`); -1 = a do jogo. |
@@ -425,6 +440,7 @@ Um NPC novo: inimigo, chefe ou morador. Molde e uma instância por NPC
 | `SetDefaults(npc)` | Todo NPC deste tipo que nasce. A escala de Expert/Mestre vem depois. | nativo (`NPC.SetDefaults`) |
 | `PostStaticDefaults()`, `PostSetDefaults(npc)`, `PostSetupContent()` | | nativo / conteúdo pronto |
 | `Clone(newNPC)` | Cópia da instância. | |
+| `CloneDefaults(type)` | Copia defaults clássicos de um NPC vanilla ou de mod; conserva tipo, netID, ModNPC, globais e participação dos jogadores. A dificuldade do mundo é aplicada depois. | `NPC.SetDefaults` com parâmetros de cópia |
 | `ApplyBuffImmunity(npc)` | Depois do `SetDefaults`: `npc.buffImmune[id] = true`. | nativo |
 | `ModifyNPCLoot(npcLoot)` | Uma vez: os drops. | nativo |
 | `SetBestiary(database, bestiaryEntry)` | Uma vez: a entrada do Bestiário. | conteúdo pronto |
@@ -506,6 +522,23 @@ marca de chefe derrotado, `CanGoToStatue` e os ataques de morador além
 do projétil.
 
 ---
+
+## ModBossBar
+
+A barra grande de um NPC de mod (`ModNPC.BossBar = ModContent.GetInstance(Barra)`,
+no `SetDefaults`). Dá a barra também a quem não é chefe nem tem ícone de chefe.
+Ver o [guia 7](NPCs#barra-própria-modbossbar).
+
+| | | |
+|---|---|---|
+| `GetIconTexture(iconFrame)` | O ícone (`Asset<Texture2D>` ou `Texture2D`); `iconFrame` (`Ref`) recorta. `null`: o "?" do jogo. | |
+| `ModifyInfo(info, life, lifeMax, shield, shieldMax)` | `null`: a vida do NPC; `true`: os valores dados (`Ref`); `false`: sem barra (o jogo procura outra). `info.npcIndexToAimAt` muda o NPC. | `BigProgressBarSystem.Update` (no `Main.UpdateUIStates`) |
+| `PreDraw(spriteBatch, npc, drawParams)`, `PostDraw(...)` | `drawParams`: `{ IconTexture, IconFrame, Life, LifeMax, Shield, ShieldMax }`; `false` tira o desenho do jogo. | `BigProgressBarSystem.Draw` → `BigProgressBarHelper.DrawFancyBar` |
+| `Life`, `LifeMax`, `Shield`, `ShieldMax` | Os valores do último quadro. | |
+| `SetStaticDefaults()` | No registro. | |
+
+Sem `ModBossBarStyle` e sem `GlobalBossBar`; a posição e a escala da barra são
+as do jogo.
 
 ## ModPlayer
 
@@ -615,6 +648,7 @@ métodos recebem o jogador ou o NPC e a posição do buff na lista dele.
 | `ReApplyPlayer(player, time, i)`, `ReApplyNPC(npc, time, i)` | Quando entra de novo; `false` impede renovar o tempo. | `Player.AddBuff_TryUpdatingExistingBuffTime`, `NPC.AddBuff` |
 | `CanRemove(player, time, i, debuff)` | Ao tocar no ícone: `true`/`false` decide; `null`, o jogo. | `GUIBuffs.RemoveBuff` |
 | `OnRemove(player, time, i)` | Depois de tirado pelo toque. | idem |
+| `ModifyBuffText(buffName, tip, rare)` | O nome e a dica do buff na barra (três `Ref`; o `rare` não muda a cor no celular). | `Lang.GetBuffName` (desenhado pelo `GUIBuffs.Draw`) e `Main.GetBuffTooltip` (o `GUIBuffs.ChangeBuffString`), filtro `tipo` |
 
 ### Estáticos
 
@@ -622,7 +656,7 @@ métodos recebem o jogador ou o NPC e a posição do buff na lista dele.
 
 ### Ainda não
 
-`ModifyBuffText`, `PreDraw`/`PostDraw` do ícone, `RightClick`.
+`PreDraw`/`PostDraw` do ícone, `RightClick`.
 
 ---
 
@@ -742,7 +776,7 @@ Uma nuvem, como o `ModCloud` do tModLoader. Tipo depois do `CloudID.Count`.
 |---|---|
 | `Texture` | Padrão: ao lado do arquivo (`Content/Clouds/X.js` → `Content/Clouds/X.png`). |
 | `RareCloud` | `true`: sorteada entre as raras (getter). |
-| `SpawnChance()` | O peso: as comuns contra as 22 do jogo (peso 1 cada), as raras contra as 18 raras do jogo. |
+| `SpawnChance()` | O peso: as comuns contra as 22 do jogo (peso 1 cada), as raras contra as 18 raras do jogo. O das comuns é relido a cada 60 tentativas de nuvem nova (cerca de um segundo: o jogo tenta uma por quadro), não em todas; o das raras, a cada sorteio. |
 | `OnSpawn(cloud)` | A nuvem nasceu (o `Cloud` do jogo: `spriteDir`, `scale`...). |
 
 `CloudLoader.AddCloudFromTexture('Clouds/X', peso, rara)`, no `Mod.Load`,
@@ -854,11 +888,27 @@ cada móvel do Example Mod usa, está no [guia 9](Blocos).
 
 ### Ainda não
 
-`ModWall`, `ModTree`/`ModPalmTree`/`ModCactus`, `ModPylon`, o balanço ao vento
-(`MultiTileVine`), `ModifyFrameMerge`/`PostTileFrame`, `SwitchTiles`,
+`ModPalmTree`/`ModCactus`,
+`ModifyFrameMerge`/`PostTileFrame`, `SwitchTiles`,
 `HasSmartInteract`, `GetTorchLuck`; NPC da vila não abre porta de mod.
 
 ---
+
+## ModBannerTile
+
+Base para bandeiras de inimigos 1x3, derivada de `ModTile`. Configure um
+item com `DefaultToPlaceableTile(tipoDoTile, estilo)` e atribua esse item a
+`ModNPC.BannerItem`. O tile identifica automaticamente o banner pelo item
+que coloca seu estilo e ativa `SceneMetrics.NPCBannerBuff` na área de buffs.
+O padrão é `KillsToBanner = 50`, com `BannerStrength` habilitado.
+
+`SetStaticDefaults` prepara o objeto para teto e plataforma. Se sobrescrever,
+chame `super.SetStaticDefaults()`. `NearbyEffects` aplica o bônus; ao
+sobrescrever, chame o método base. `PreDraw` enfileira o balanço pelo renderer
+nativo `MultiTileVine`; `SetDrawPositions` ajusta o deslocamento vertical.
+Ao sobrescrever esses métodos, preserve a chamada base para manter o efeito.
+
+Exemplo completo: [Bandeiras de inimigos](NPCs#bandeiras-de-inimigos).
 
 ## ModWall
 
@@ -879,6 +929,76 @@ A parede nova. Ver o [guia 9](Blocos#paredes-modwall).
 | `WallFrame(i, j, randomizeFrame, style, frameNumber)` | O quadro da moldura; `false` mantém o anterior. | `Framing.WallFrame`, filtro pela parede, marca `wall.frame` |
 | `ModWall.isModType`, `getTypeByName`, `getModWall` | Como no tile. | |
 | `item.DefaultToPlaceableWall(tipo)` (`ModItem`) | O item que coloca a parede. | |
+
+## ModTree
+
+A árvore nova: o tile 5 do jogo, decidido pelo chão debaixo do tronco. Ver o
+[guia 9](Blocos#árvores-modtree).
+
+| | | |
+|---|---|---|
+| `GrowsOnTileId` | Os chãos dela (no `SetStaticDefaults`). | |
+| `SetStaticDefaults()` | Na carga do conteúdo, na thread do jogo (pode pedir textura). | |
+| `GetTexture()`, `GetTopTextures()`, `GetBranchTextures()` | O tronco (uma faixa de 176 de largura), as copas (3 de 80x80) e os galhos (2x3 de 40x40). O padrão: `<Classe>.png`, `_Tops`, `_Branches`. | nativo: `SpriteBatch.Draw` do `TileDrawing.DrawTiles` e `WorldGen.GetCommonTreeFoliageData` |
+| `CountsAsTreeType` | O `TreeTypes` que o jogo enxerga; o padrão é `TreeTypes.Custom`. | `WorldGen.GetTreeType` |
+| `SaplingGrowthType(style)` | A muda que a bolota vira no chão dela (`style`: `Ref`). | `TileObject.CanPlace` |
+| `DropWood()`, `CanDropAcorn()` | A madeira ao cortar; a bolota da copa. | `WorldGen.KillTile_GetTreeDrops` |
+| `TreeLeaf()` | A gore das folhas; `-1` nenhuma. | `WorldGen.GetTreeLeaf` |
+| `CreateDust()` | A poeira ao bater. | `WorldGen.KillTile_MakeTileDust` |
+| `Shake(x, y, createLeaves)` | Ao sacudir (a copa em `(x, y)`); `false` tira as quedas do jogo. | `WorldGen.ShakeTree` |
+| `ModTile.GrowSapling(i, j, underground, treeHeightAddon, ignoreWalls)` | Na muda de mod (`TileID.Sets.TreeSapling`): o padrão faz a árvore crescer. | `WorldGen.AttemptToGrowTreeFromSapling` |
+| `TreeTypes` | O enum do jogo mais o `Custom`. | |
+
+Não há `SetTreeFoliageSettings` nem a tinta na árvore de mod.
+
+## ModPylon e TEModdedPylon
+
+Um pilar de teletransporte novo: um `ModTile` (3x4, como o do jogo) com uma
+`TEModdedPylon` (a classe do mod pode ser vazia). O `PylonType` vem depois dos
+do jogo (`TeleportPylonType.Count`, 11). Ver o
+[guia 9](Blocos#pilares-modpylon).
+
+| | | |
+|---|---|---|
+| `PylonType` | O tipo no sistema de pilares (11, 12...). | |
+| `CanPlacePylon()` | O padrão: um só por tipo no mundo. | `TileObject.CanPlace` |
+| `ValidTeleportCheck_NPCCount(pylonInfo, defaultNecessaryNPCCount)` | NPCs em volta (o destino e o pilar de onde se sai). O padrão é o do jogo (2 moradores). | `TeleportPylonsSystem.DoesPositionHaveEnoughNPCs` dentro do `HandleTeleportRequest` |
+| `ValidTeleportCheck_BiomeRequirements(pylonInfo, sceneData)` | O bioma em volta (`SceneMetrics` já varrido). | `TeleportPylonsSystem.DoesPylonAcceptTeleportation` |
+| `DrawMapIcon(context, mouseOverText, pylonInfo, isNearPylon, drawColor, deselectedScale, selectedScale)` | O ícone no mapa. O padrão: `<Texture>_MapIcon.png` (sem ele, o do pilar do jogo) e o toque teletransporta. | `TeleportPylonsMapLayer.Draw` |
+| `DefaultDrawMapIcon(context, mapIcon, drawCenter, drawColor, deselectedScale, selectedScale)`, `DefaultMapClickHandle(mouseOver, pylonInfo, hoveringTextKey, mouseOverText)` | Os ajudantes do tModLoader (desenhar; nome e toque). | |
+| `DefaultDrawPylonCrystal(spriteBatch, i, j, crystal, crystalHighlight, crystalOffset, shadowColor, dustColor, dustChance, frames)` | O cristal flutuando, no `SpecialDraw` (sem o contorno do cursor esperto). | |
+| `RightClick`, `HasSmartInteract`, `DrawEffects` | O padrão: tocar abre o mapa; o `SpecialDraw` pela célula de cima à esquerda. | |
+| `TEModdedPylon`: `IsTileValidForEntity`, `TryGetModPylon()`, `Hook_AfterPlacement` | A entidade no canto de cima à esquerda; colocar e tirar refazem a lista do jogo. | `TeleportPylonsSystem.UpdatePylonsListAndBroadcastChanges` |
+
+Não há `ValidTeleportCheck_DestinationPostCheck`, `ValidTeleportCheck_NearbyPostCheck`,
+`ModifyTeleportationPosition`, `GetNPCShopEntry` nem `TileID.Sets.CountsAsPylon`.
+
+## ModTileEntity
+
+Dados e código presos a um bloco colocado (o barril que enche na chuva, a
+máquina que conta tempo). O molde (`ModContent.GetInstance(Classe)`) coloca,
+acha e tira; cada objeto colocado tem a sua instância. Ver o
+[guia 9](Blocos#tile-entity-modtileentity).
+
+O jogo não sabe delas: moram no Bunny Loader, salvas no `<mundo>.wld.bl.json`
+e mandadas pela rede de mod. O `ID` começa em `0x40000000`, longe dos do jogo.
+
+| | | |
+|---|---|---|
+| `Type`, `ID`, `Position` (`X`, `Y`, `ToWorldCoordinates(x = 8, y = 8)`, `ToVector2()`), `Mod`, `Name`, `FullName` | Campos. `Position` é o canto de cima à esquerda do objeto. | |
+| `RequiresUpdates` | `false` tira do laço de atualização (o padrão é "sobrescreveu `Update`"). | |
+| `IsTileValidForEntity(x, y)` | **Obrigatório**: o bloco em `(x, y)` ainda é desta entidade? A que não passa é descartada. | ao carregar o mundo, na colocação pelo servidor |
+| `Update()`, `PreGlobalUpdate()`, `PostGlobalUpdate()` | A cada atualização do mundo, no servidor ou sozinho (nunca no cliente). | `TileEntity.PerformUpdates` |
+| `SaveData(tag)`, `LoadData(tag)` | `TagCompound`. | `WorldFile.InternalSaveWorld`/`LoadWorld` |
+| `NetSend(writer)`, `NetReceive(reader)` | O que vai do servidor para os clientes. Para mandar de novo: `NetMessage.SendData(86, -1, -1, null, this.ID, ...)` (o `TileEntitySharing` do tModLoader). | quem entra recebe as do pedaço do mundo (`NetMessage.SendSection`) |
+| `OnNetPlace()` | No servidor, colocada a pedido de um cliente, antes de ir para todos. | |
+| `OnKill()` | Só pelo `Kill(i, j)`. | |
+| `Load()` | No registro. | |
+| `Place(i, j)`, `Kill(i, j)`, `Find(i, j)` | No molde: põe (devolve o `ID`), tira, e o `ID` da deste tipo em `(i, j)` (ou `-1`). | |
+| `Generic_HookPostPlaceMyPlayer` | Para o `TileObjectData.newTile.HookPostPlaceMyPlayer`: a entidade nasce no canto de cima à esquerda do que o jogador colocou (no cliente, o servidor coloca e manda). | `TileObjectData.CallPostPlacementPlayerHook` |
+| `PlacementHook(processedCoordinates)`, `Hook_AfterPlacement(i, j, type, style, direction, alternate)` | O mesmo com um gancho próprio. | |
+| `ModTileEntity.TryGet(i, j, Classe)` | A entidade do objeto em `(i, j)` (qualquer célula) se for daquela classe; senão `null`. | |
+| `ModTileEntity.ByID`, `ModTileEntity.ByPosition`, `ModTileEntity.CountInWorld()` | As que existem (`Map`). | |
 
 ---
 
@@ -921,6 +1041,8 @@ devolve `true`/`false`. `npc.GetGlobalNPC` e `proj.GetGlobalProjectile`, igual.
 | `Shoot(item, player, position, velocity, type, damage, knockBack, source)` | `false`: o projétil do jogo não sai. | idem |
 | `CanHitNPC`, `ModifyHitNPC`, `OnHitNPC(item, player, target, hit, damageDone)`, `CanMeleeAttackCollideWithNPC` | O golpe corpo a corpo, como no `ModItem` ([Golpes](Golpes)). | `Player.ProcessHitAgainstNPC` + `NPC.StrikeNPC` |
 | `CanHitPvp`, `ModifyHitPvp`, `OnHitPvp` | O golpe corpo a corpo PvP. | `Player.ItemCheck_MeleeHitPVP` + `Hurt` |
+| `PreDrawInWorld`, `PostDrawInWorld` | Mesmos argumentos de ModItem. Pre e Post locais rodam antes dos globais; todo Pre aplicável roda mesmo após veto. | etapas internas de `Main.DrawItem` |
+| `PreDrawInInventory`, `PostDrawInInventory` | Mesmos argumentos de ModItem. Pre global roda antes do local; Post local roda antes do global. Post permanece após veto. | etapas internas de `ItemSlot.DrawItemIcon` |
 | `ModifyWeaponCrit`, `ModifyWeaponKnockback`, `ModifyItemScale`, `UseItemHitbox`, `MeleeEffects`, `UseAnimation`, `UseItemFrame`, `HoldItemFrame` | Como no `ModItem`, depois dele, para qualquer item. | os do `ModItem` |
 | `NeedsAmmo`, `CanChooseAmmo`, `CanBeChosenAsAmmo`, `CanConsumeAmmo`, `CanBeConsumedAsAmmo`, `OnConsumeAmmo`, `OnConsumedAsAmmo`, `PickAmmo(weapon, ammo, player, type, speed, damage, knockback)` | Munição; um `false` veta, nos de `null` um `true` força. | idem |
 | `GetHealLife`, `GetHealMana`, `ModifyPotionDelay`, `ApplyPotionDelay` | Cura e atraso de poção. | idem |
@@ -935,6 +1057,7 @@ devolve `true`/`false`. `npc.GetGlobalNPC` e `proj.GetGlobalProjectile`, igual.
 | `SetMatch(armorSlot, type, male, equipSlot, robes)` | O slot desenhado de uma parte (0 cabeça, 1 corpo, 2 pernas). | `Player.SetMatch` |
 | `VerticalWingSpeeds(item, player, ...)`, `HorizontalWingSpeeds(item, player, speed, acceleration)`, `WingUpdate(wings, player, inUse)` | Asas, também as do jogo. | `Player.WingMovement`, `WingAirLogicTweaks`, `WingFrame` |
 | `ChoosePrefix(item, rand)`, `PrefixChance(item, pre, rand)`, `AllowPrefix(item, pre)`, `ApplyPrefix(item, pre)` | Os de prefixo do `ModItem`, para qualquer item (o global vem antes no `ChoosePrefix`). | `Item.RollAPrefix`, `Prefix`, `GetRollablePrefixes` |
+| `CanPickup`, `OnPickup(worldItem, player)`, `ItemSpace(item, player)`, `GrabRange(worldItem, player, grabRange)`, `GrabStyle(worldItem, player)` | A coleta do chão, como no `ModItem`, para qualquer item. Os Globais vêm antes do `ModItem` (no `GrabRange`, depois), como no tModLoader. Sem filtro nativo: todo item no alcance entra no JS. | os do `ModItem` |
 
 ### GlobalNPC
 
@@ -1015,6 +1138,7 @@ export class MaisInimigosNoBioma extends GlobalNPC {
 | `CanUseGrapple(type, player)` | No template, filtrado por amostra do tipo; última resposta booleana global decide. | `Player.FireGrapple` |
 | `UseGrapple(player, type)` | Tipo em `Ref<number>`, depois do método local, para todos os templates que implementam o método. | `Player.FireGrapple` |
 | `GrappleCanLatchOnTo(projectile, player, tile)` | Recebe o bloco nativo; `false` global veta, `true` global permite. | `Projectile.AI_007_GrapplingHooks_CanTileBeLatchedOnTo` |
+| `ShouldUpdatePosition(projectile)` | `false`: o jogo não soma a velocidade à posição. Depois do método local; um `false` basta. | `Projectile.UpdatePosition` |
 | `NetSend(projectile, writer)`, `NetReceive(projectile, reader)` | Rede: junto com cada projétil sincronizado, de quem o controla. | `NetMessage.SendData` (27) |
 
 O [catálogo](M%C3%A9todos-por-classe#globalprojectile) inclui as assinaturas completas e
@@ -1402,6 +1526,7 @@ No `ModNPC` e no `ModProjectile`: `SendExtraAI(writer)` e
 | `Load()` | Na carga, depois do registro do conteúdo. |
 | `AddRecipeGroups()`, `AddRecipes()`, `PostSetupContent()` | Como no `ModSystem`. |
 | `GetContent(Base)` | Os modelos deste mod que estendem `Base`, na ordem do registro: `this.GetContent(ModItem).map((i) => i.Type)` dá os tipos de todos os itens. Não vale para `ModPlayer` (um por jogador: `player.GetModPlayer`). |
+| `AddBossHeadTexture(caminho, tipo = -1)` | Registra mais um ícone de chefe (a 2ª fase, por exemplo) e devolve a vaga, para o `BossHeadSlot`. Com `tipo`, vira o ícone padrão desse NPC. -1 sem o arquivo. Chame no registro (`Load`, `SetStaticDefaults`). |
 | `Call(...args)` | Quando outro mod chama. |
 | `export default class X extends Mod` | Obrigatória, no arquivo de entrada; uma por pacote. O Bunny Loader a cria (é o `bl.mod` do pacote). |
 
@@ -1432,6 +1557,7 @@ mod, pela **classe**, pelo **nome** ou por `'mod/Nome'`.
 | `Request(caminho)` | `Asset<Texture2D>` do jogo, carregado uma vez (`.Value` é a textura). Thread do jogo. |
 | `Texture(caminho)` | A `Texture2D` (o `.Value` do `Request`). |
 | `HasAsset(caminho)` | A textura existe? |
+| `GetModBossHeadSlot(caminho)` | A vaga de um ícone de chefe registrado (o `_Head_Boss` de um chefe ou um `AddBossHeadTexture`), ou -1. |
 | `SoundStyle(caminho, opções)` | O mesmo que `new SoundStyle(...)`. |
 
 Pelo nome puro vale o do seu mod; se não houver, o único mod que tem um

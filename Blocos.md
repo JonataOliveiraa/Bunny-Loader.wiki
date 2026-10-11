@@ -205,9 +205,207 @@ tModLoader: o jogo do celular não os tem, e o Bunny Loader os põe no lugar
 fazem os structs do `TileObjectData`.
 
 Não há: o balanço ao vento (`MultiTileVine`, `AdjustMultiTileVineParameters`),
-as árvores, palmeiras e cactos de mod (`ModTree`, `ModPalmTree`, `ModCactus`),
-os pilares (`ModPylon`), `ModifyFrameMerge`/`PostTileFrame`, a placa de
-pressão (`SwitchTiles`) e o `HasSmartInteract` (no celular se toca no tile).
+as palmeiras e os cactos de mod (`ModPalmTree`, `ModCactus`),
+`ModifyFrameMerge`/`PostTileFrame`, a placa de pressão (`SwitchTiles`) e o
+`HasSmartInteract` (no celular se toca no tile). Árvores: ver
+[Árvores](#árvores-modtree).
+
+### Tile entity (ModTileEntity)
+
+Um tile não guarda dados nem roda código a cada quadro. Para isso existe a
+tile entity: um objeto preso a um móvel colocado. O barril que enche na chuva
+do Example Mod do tModLoader fica assim:
+
+```js
+const { TileObjectData } = Terraria.ObjectData;
+
+export class WaterBarrelEntity extends ModTileEntity {
+    Fill = 0;
+
+    // Obrigatório: o bloco ainda é o barril? A entidade sem barril é descartada.
+    IsTileValidForEntity(x, y) {
+        return bl.tiles.typeAt(x, y) === ModContent.TileType(WaterBarrel);
+    }
+
+    // No servidor (ou sozinho), a cada atualização do mundo.
+    Update() {
+        if (!Terraria.Main.raining || this.Fill >= 3600) return;
+        this.Fill++;
+        // Os clientes recebem pelo NetSend; aqui, a cada 10%.
+        if (this.Fill % 360 === 0 && (Terraria.Main.netMode & 2)) {
+            Terraria.NetMessage.SendData(86, -1, -1, null, this.ID, 0, 0, 0, 0, 0, 0);
+        }
+    }
+
+    SaveData(tag) { tag.Fill = this.Fill; }
+    LoadData(tag) { this.Fill = tag.Fill ?? 0; }
+    NetSend(writer) { writer.Write(this.Fill); }
+    NetReceive(reader) { this.Fill = reader.ReadInt32(); }
+}
+
+export class WaterBarrel extends ModTile {
+    SetStaticDefaults() {
+        Terraria.Main.tileFrameImportant[this.Type] = true;
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style2x2);
+        // A entidade nasce quando o jogador coloca o barril.
+        TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance(WaterBarrelEntity).Generic_HookPostPlaceMyPlayer;
+        TileObjectData.addTile(this.Type);
+    }
+
+    // E sai com ele.
+    KillMultiTile(i, j, frameX, frameY) {
+        ModContent.GetInstance(WaterBarrelEntity).Kill(i, j);
+    }
+
+    RightClick(i, j) {
+        const barrel = ModTileEntity.TryGet(i, j, WaterBarrelEntity);
+        if (barrel) Terraria.Main['void NewText(string newText, byte R, byte G, byte B, bool onlyCurrentPlayer)'](Math.floor(barrel.Fill / 36) + '%', 255, 255, 255, false);
+        return true;
+    }
+}
+```
+
+- A entidade mora no canto de cima à esquerda do objeto (`Position`);
+  `ModTileEntity.TryGet(i, j, Classe)` acha a partir de qualquer célula.
+- `Update` roda no servidor ou sozinho, nunca no cliente: o que o cliente
+  precisa saber vai pelo `NetSend`/`NetReceive`. O servidor manda ao colocar,
+  a quem entra no mundo e quando o mod pede (`NetMessage.SendData(86, ...)`
+  com o `ID`). No celular, quem hospeda e joga tem `Main.netMode` 3: teste o
+  servidor com `Main.netMode & 2`.
+- No cliente, colocar pede ao servidor, que confere o `IsTileValidForEntity`,
+  chama o `OnNetPlace` e manda a entidade de volta.
+- A entidade é salva no `<mundo>.wld.bl.json`. Ao abrir o mundo, a que não
+  passa no `IsTileValidForEntity` é descartada; a de um mod ausente fica
+  guardada no arquivo até ele voltar.
+- O jogo não sabe delas (não dá para criar uma classe C# nova): os `ID`
+  começam em `0x40000000` e o `TileEntity.ByID` do jogo não as tem. Use
+  `ModTileEntity.ByID`.
+
+### Árvores (ModTree)
+
+A árvore de mod cresce como a do jogo (é o mesmo tile 5) e é o **chão**
+debaixo do tronco que diz de quem ela é: converter o chão troca a árvore, como
+no jogo. Ela precisa de um bloco de mod para o chão e, para plantar, de uma
+muda de mod:
+
+```js
+const { TileObjectData } = Terraria.ObjectData;
+const { TileID } = Terraria.ID;
+
+export class FrostSoil extends ModTile {
+    SetStaticDefaults() {
+        Terraria.Main.tileSolid[this.Type] = true;
+        this.AddMapEntry(Color.new(120, 160, 200));
+    }
+}
+
+// A muda: 1x2, presa no chão da árvore.
+export class FrostSapling extends ModTile {
+    SetStaticDefaults() {
+        Terraria.Main.tileFrameImportant[this.Type] = true;
+        const d = TileObjectData.newTile;
+        d.Width = 1;
+        d.Height = 2;
+        d.Origin = Point16.new(0, 1);
+        d.AnchorBottom = AnchorData.new(1, 1, 0);   // AnchorType.SolidTile
+        d.UsesCustomCanPlace = true;
+        d.CoordinateHeights = [16, 18];
+        d.AnchorValidTiles = [ModContent.TileType(FrostSoil)];
+        TileObjectData.addTile(this.Type);
+        TileID.Sets.TreeSapling[this.Type] = true;
+        TileID.Sets.CommonSapling[this.Type] = true;
+    }
+
+    // A muda cresce sozinha, como a do jogo.
+    RandomUpdate(i, j) {
+        if (Math.random() < 1 / 20) Terraria.WorldGen.AttemptToGrowTreeFromSapling(i, j, false, 0, false);
+    }
+}
+
+// Texturas ao lado da classe: FrostTree.png, FrostTree_Tops.png, FrostTree_Branches.png.
+export class FrostTree extends ModTree {
+    SetStaticDefaults() {
+        this.GrowsOnTileId = [ModContent.TileType(FrostSoil)];
+    }
+
+    // A bolota plantada no chão dela vira esta muda.
+    SaplingGrowthType(style) {
+        style.value = 0;
+        return ModContent.TileType(FrostSapling);
+    }
+
+    DropWood() { return Terraria.ID.ItemID.BorealWood; }
+}
+```
+
+- As texturas seguem as do jogo: o tronco é **uma faixa** da folha do tile 5
+  (176 de largura), as copas são 3 quadros de 80x80 com 2 de espaço e os
+  galhos são 2 colunas (esquerda, direita) de 3 quadros de 40x40. Os nomes
+  padrão são `<Classe>.png`, `<Classe>_Tops.png` e `<Classe>_Branches.png`; para
+  outros, sobrescreva `GetTexture`/`GetTopTextures`/`GetBranchTextures`
+  (devolvendo `ModContent.Request(caminho)`).
+- `SetStaticDefaults` roda na carga do conteúdo, na thread do jogo.
+- A muda de mod cresce pelo `WorldGen.AttemptToGrowTreeFromSapling` (o
+  fertilizante também usa ele), que chama o `GrowSapling(i, j, underground,
+  treeHeightAddon, ignoreWalls)` dela: o padrão faz a árvore crescer.
+- `CountsAsTreeType` (o padrão é `TreeTypes.Custom`), `CreateDust`, `TreeLeaf`
+  (a gore das folhas, ao crescer, ao sacudir e no vento), `CanDropAcorn` e
+  `Shake(x, y, createLeaves)`: `false` tira as quedas do jogo ao sacudir.
+- O desenho do tronco e da copa é nativo: não custa JS por quadro. Não há o
+  `SetTreeFoliageSettings` nem a tinta (a árvore de mod pintada sai sem a cor).
+
+### Pilares (ModPylon)
+
+Um pilar de teletransporte é um `ModPylon` (um `ModTile` 3x4) com uma
+`TEModdedPylon`. O sistema de pilares do jogo passa a enxergá-lo: entra na
+lista, aparece no mapa, conta como "perto de um pilar" e o toque no ícone
+teletransporta. No multijogador, a lista vai aos clientes pela mensagem do
+próprio jogo (testado só sozinho, por enquanto).
+
+```js
+const { TileObjectData } = Terraria.ObjectData;
+
+export class FrostPylonEntity extends TEModdedPylon {}
+
+// Texturas: FrostPylon.png (o 3x4), FrostPylon_Crystal.png (8 quadros na
+// vertical) e FrostPylon_MapIcon.png.
+export class FrostPylon extends ModPylon {
+    SetStaticDefaults() {
+        Terraria.Main.tileFrameImportant[this.Type] = true;
+        Terraria.Main.tileLighted[this.Type] = true;
+        TileObjectData.newTile.CopyFrom(TileObjectData.Style3x4);
+        TileObjectData.newTile.LavaDeath = false;
+        TileObjectData.newTile.DrawYOffset = 2;
+        TileObjectData.newTile.StyleHorizontal = true;
+        TileObjectData.newTile.HookPostPlaceMyPlayer = ModContent.GetInstance(FrostPylonEntity).PlacementHook(false);
+        TileObjectData.addTile(this.Type);
+        this.AddMapEntry(Color.White, 'Frost Pylon');
+        this.crystal = ModContent.Request(this.Texture + '_Crystal');
+    }
+
+    KillMultiTile(i, j, frameX, frameY) {
+        ModContent.GetInstance(FrostPylonEntity).Kill(i, j);
+    }
+
+    // Só funciona no gelo (sceneData é o SceneMetrics varrido em volta do pilar).
+    ValidTeleportCheck_BiomeRequirements(pylonInfo, sceneData) {
+        return sceneData.EnoughTilesForSnow;
+    }
+
+    SpecialDraw(i, j, spriteBatch) {
+        this.DefaultDrawPylonCrystal(spriteBatch, i, j, this.crystal, this.crystal,
+            Vector2.new(0, -12), Color.new(25, 25, 25, 25), Color.White, 1, 8);
+    }
+}
+```
+
+- `PylonType` é 11, 12... na ordem de carga (os do jogo vão até 10). Um só por
+  tipo no mundo, como os do jogo (`CanPlacePylon`).
+- `ValidTeleportCheck_NPCCount` e `ValidTeleportCheck_BiomeRequirements`
+  decidem para o pilar de destino e para o de onde se sai.
+- No mapa, o ícone é `<Texture>_MapIcon.png`; sem ele, o do pilar do jogo.
+  `DrawMapIcon` troca o desenho (os ajudantes `DefaultDrawMapIcon` e
+  `DefaultMapClickHandle` são os do tModLoader).
 
 ### Custo por quadro
 
