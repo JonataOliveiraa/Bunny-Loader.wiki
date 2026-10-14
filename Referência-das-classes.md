@@ -39,6 +39,7 @@ others extend); each one's `register` is for registering by hand, in the mod's
 | [`ModBuff`](#modbuff) | A new buff or debuff. | [8](Jogador-e-buffs) |
 | [`ModMount`](#modmount) | A new mount (car, minecart). | — |
 | [`ModCommand`](#modcommand) | A chat command (`/name args`). | — |
+| [`ModTouchButton`](#modtouchbutton) | A button of your own in the game's touch controls (tModLoader's `ModKeybind`). | [18](Bot%C3%B5es-de-toque) |
 | [`ModHair`](#modhair) | A new hairstyle (character creation and the Stylist). | — |
 | [`ModCloud`](#modcloud) | A new cloud in the sky (common or rare). | — |
 | [`ModEmoteBubble`](#modemotebubble) | A new emote (bubble and emote menu). | — |
@@ -60,6 +61,7 @@ others extend); each one's `register` is for registering by hand, in the mod's
 | [`ModConfig`](#modconfig) | The mod's persistent options, changed in the pause menu and in the main menu's Settings. | [14](Op%C3%A7%C3%B5es-do-mod) |
 | [`DamageClass`, `StatModifier`, `StatInheritanceData`](#damageclass) | Damage classes, stat modifiers and bonus inheritance. | [15](Classes-de-dano) |
 | [`HitModifiers`, `HitInfo`, `HurtModifiers`, `HurtInfo`](#hits) | The hit on an NPC or a player, before (`ModifyHit*`) and after (`OnHit*`). | [16](Golpes) |
+| [`ModScreenEffect`, `ScreenEffects`](#screen-effects) | A screen effect (GLSL post-processing between the world and the interface) and the manager of the live ones; `ScreenPresets`, `ScreenGraphics` and `ScreenUtils` are its tools. | [17](Efeitos-de-tela) |
 | [`ModRecipe`](#modrecipe) | Recipes and recipe groups. | [5](Itens#recipes) |
 | [`NPCLoot`, `NPCSpawnInfo`, `NPCShop`, `NPCHappiness`, `ModGore`](#npc-helpers) | Drops, spawning, shop, happiness, gore. | [7](NPCs) |
 | [`TooltipLine`, `DrawableTooltipLine`](#tooltipline) | A tooltip line, and the line while drawing. | [5](Itens#tooltip) |
@@ -736,6 +738,30 @@ with the slash, and the mod's runs in its place.
 
 `/mod:name` picks the mod when two have the same name. The game's `/help`
 lists the mod ones at the end.
+
+---
+
+## ModTouchButton
+
+A mod action in the game's touch controls, placed by the player in the
+controls editor like Jump or Heal: tModLoader's `ModKeybind` (which is an
+alias of this class). Created by
+`TouchButtonLoader.RegisterButton(mod, name, options)` in `Load()`, or by
+`KeybindLoader.RegisterKeybind(mod, name, defaultKey)` (the key is ignored).
+
+| | |
+|---|---|
+| `JustPressed`, `Current`, `JustReleased`, `Old` | The state in the current update. Read them in `ModPlayer.ProcessTriggers`. |
+| `RetroCurrent` | `Current`, false with the chat, a conversation or a sign open. |
+| `IsBound` | Whether it is in the layout in use. |
+| `Mod`, `Name`, `FullName` | `FullName` is `'modid/Name'`, the saved name. |
+| `DisplayName` | `{ Key, Value }`, from `TouchButtons.<Name>.DisplayName` (or `Keybinds.`). |
+| `GetAssignedKeys()` | The button's name when it is in the layout, or `[]`. |
+
+The options (`icon`, `label`, `visible`, `enabled`, `onPress`) and what the
+player sees are in [guide 18](Bot%C3%B5es-de-toque). Cost: while some
+mod has a button, the controls' `Update` and `Draw` enter JS every frame; the
+drawing and editor hooks only enter for mod actions (native filter).
 
 ---
 
@@ -1796,6 +1822,35 @@ Its fields are mutable in JavaScript. `ApplyTo`, `CombineWith`, `Scale`,
 `Full` and `None` return new instances. See the
 [damage classes guide](Classes-de-dano) to combine these stats.
 
+## Screen effects
+
+A screen effect redraws part of what is already on screen with a GLSL
+shader, between the world and the interface. Everything is in
+[guide 17](Efeitos-de-tela); this is the summary.
+
+**`ModScreenEffect`** (extend it; in `Content/` it registers on its own, and
+its shader is the `.frag` next to the `.js` or `static Source`):
+
+| | |
+|---|---|
+| `Center`, `Follow`, `Radius`, `Intensity`, `Color` | Where (world), what it follows, size (world pixels), strength, color (`uColor`). |
+| `Duration`, `FadeIn`, `FadeOut`, `Age`, `Progress`, `TimeLeft`, `Opacity` | Time in ticks. |
+| `Key`, `Layer`, `Order`, `Fullscreen`, `CaptureMargin`, `Mask`, `Uniforms`, `Shader` | Renewal by key, World/Screen layer, draw order, area, extra pixels read, where it applies, values for the shader, the shader. |
+| `SetDefaults()`, `OnSpawn()`, `Update()`, `ShouldDraw()`, `DrawDistortion(d)`, `Draw(cmd)`, `OnKill()` | The life cycle. |
+| `Kill()`, `Tween(property, to, ticks, easing, options)`, `Active` | |
+| `static Spawn(center, options)` | `center`: a position, an entity (followed) or `null` (whole screen); options in camelCase. |
+
+**`ScreenEffects`**: `Spawn(Class, center, options)`, `Find(key)`,
+`Kill(key)`, `KillAll()`, `Active`, `Classes`, `Register(Class)`, `Layer`,
+`Enabled` (the player's "Screen Effects" setting), `Debug`, `HotReload`,
+`Reload()`.
+
+**Tools**: `ScreenPresets` (18 ready-made effects, extendable classes),
+`ScreenGraphics` (`Shader`, `Texture`, `Passes`, `Sources`, `BlendMode`,
+`Array`) and `ScreenUtils` (`Space`, `Easing`, `Mask`, `Tween`, `Curve`,
+`ColorMath`). In `Draw(cmd)`: `cmd.DrawShader`, `cmd.Target`, `cmd.Blit`; in
+`DrawDistortion(d)`: `d.Radial`, `d.Swirl`, `d.Ring`, `d.Haze`, `d.Push`.
+
 ## Helpers
 
 Globals, with tModLoader's names:
@@ -1820,7 +1875,7 @@ tModLoader classes with no equivalent today. You can get the effect with
 direct hooks ([guide 1](Hooks-do-zero)), but with no shortcut:
 
 - `GlobalTile`, `GlobalBuff`, `GlobalWall`;
-- `ModDust` and `ModKeybind`;
+- `ModDust`;
 - custom UI (`UIState`, `ModifyInterfaceLayers`);
 - `ModTree`, `ModPalmTree`, `ModCactus` and pylons (`ModPylon`).
 

@@ -60,6 +60,8 @@ Read them in order; each one builds on the previous.
 | [10. Sounds and music](Sons-e-m%C3%BAsica) | `SoundStyle`, `SoundEngine.PlaySound`, boss music. |
 | [15. Damage classes](Classes-de-dano) | `DamageClass`: a weapon's class, per-class bonuses on the player and new classes. |
 | [16. Hits](Golpes) | `CanHit`, `ModifyHit` and `OnHit` for items, projectiles, NPCs and players (also in the Globals); `HitModifiers` and `HurtModifiers`. |
+| [17. Screen effects](Efeitos-de-tela) | Post-processing between the world and the interface: the 18 presets, `ModScreenEffect` with your own GLSL (`.frag`), multi-pass drawing, distortion, masks, LUT grading, `/fx` and hot reload. |
+| [18. Touch buttons](Bot%C3%B5es-de-toque) | `ModTouchButton`: your own buttons in the game's controls editor, read with `JustPressed`/`Current`/`JustReleased` (tModLoader's `ModKeybind`). |
 | **Between mods** | |
 | [11. Talking between mods](Conversa-entre-mods) | Finding another mod and calling what it offers (`ModLoader.TryGetMod` + `Call`). |
 | [12. Globals and the world](Globais-e-mundo) | Changing what the game already has (`GlobalItem`, `GlobalNPC`, `GlobalProjectile`), drops, and `ModSystem` with world data. |
@@ -83,7 +85,7 @@ The mods in [`samples/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/ma
 | [`DobroDeDano`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/DobroDeDano) | The smallest mod that does something: a hook on `Item.SetDefaults`. |
 | [`VidaCheia`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/VidaCheia), [`SemQueda`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/SemQueda) | A hook on `Player.Update`, changing the player's fields. |
 | [`HelloMod`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/HelloMod) | A faster Minishark; the comment at the top documents the whole API. |
-| [`ExampleMod`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleMod) | tModLoader's `ExampleMod`, ported: dozens of items, projectiles, NPCs, a town NPC, a boss, tiles, buffs, recipes, localization, sound and music. |
+| [`ExampleMod`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleMod) | tModLoader's `ExampleMod`, ported: dozens of items, projectiles, NPCs, a town NPC, a boss, tiles, buffs, recipes, localization, sound, music and screen effects. |
 
 ---
 

@@ -28,6 +28,8 @@ reading order.
 14. [Mod options](Op%C3%A7%C3%B5es-do-mod)
 15. [Damage classes](Classes-de-dano)
 16. [Hits](Golpes)
+17. [Screen effects](Efeitos-de-tela)
+18. [Touch buttons](Bot%C3%B5es-de-toque)
 
 [Texture packs](Pacotes-de-textura): replacing sprites with PNGs, no scripts.
 

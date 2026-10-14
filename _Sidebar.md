@@ -20,6 +20,8 @@
 - [14. Opções do mod](Op%C3%A7%C3%B5es-do-mod)
 - [15. Classes de dano](Classes-de-dano)
 - [16. Golpes](Golpes)
+- [17. Efeitos de tela](Efeitos-de-tela)
+- [18. Botões de toque](Bot%C3%B5es-de-toque)
 - [Pacotes de textura](Pacotes-de-textura)
 
 **Referência**
