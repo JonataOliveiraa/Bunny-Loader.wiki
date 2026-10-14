@@ -45,37 +45,66 @@ and runs mods written in **JavaScript**, in the tModLoader style
 
 ## Documentation
 
-Everything is in [`docs/`](Documenta%C3%A7%C3%A3o):
+Everything lives in [`docs/`](Documenta%C3%A7%C3%A3o) (also on the
+[wiki](https://github.com/JonataOliveiraa/Bunny-Loader/wiki)). New to modding?
+Start with [Making mods](Criando-mods), then read the guides in order:
+each one builds on the previous.
 
-- **[Making mods](Criando-mods)**: from the first hook to a boss with
-  music and publishing the package.
-  1. [Hooks: changing what the game already has](Hooks-do-zero)
-  2. [`ref` and `out`](ref-e-out)
-  3. [Cost and performance](Custo-e-desempenho)
-  4. [New content: the ideas](Conte%C3%BAdo-novo)
-  5. [Items](Itens) · 6. [Projectiles](Proj%C3%A9teis) ·
-     7. [NPCs](NPCs) · 8. [Player and buffs](Jogador-e-buffs) ·
-     9. [Tiles](Blocos) · 10. [Sounds and music](Sons-e-m%C3%BAsica)
-  11. [Talking between mods](Conversa-entre-mods)
-  12. [Globals and the world](Globais-e-mundo)
-  13. [The package page](P%C3%A1gina-do-pacote): description and
-      changelog in Markdown, license, and authors with photos in `authors/`.
-  14. [Mod options](Op%C3%A7%C3%B5es-do-mod): `ModConfig` and the
-      "Mod Configuration" screen in the pause menu.
-  15. [Damage classes](Classes-de-dano): `DamageClass`, the
-      per-class bonuses on the player and new classes.
-  16. [Hits](Golpes): `CanHit`, `ModifyHit` and `OnHit` for
-      items, projectiles, NPCs and players; `HitModifiers` and `HurtModifiers`.
-  - [Texture packs](Pacotes-de-textura): PNG sprites, importing and priority between packs.
-- **Reference**: [methods by class](M%C3%A9todos-por-classe), with an
-  [Excel spreadsheet](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx) and a [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv);
-  [what each class has today](Refer%C3%AAncia-das-classes) and
-  [the bridge and `bl`](Refer%C3%AAncia-da-ponte-e-bl).
-- **[The native core](N%C3%BAcleo)**, for people working on Bunny
-  Loader itself: [hooks](N%C3%BAcleo-hooks), [threads and the JS engine](N%C3%BAcleo-threads-e-motor-JS),
-  [the bridge](N%C3%BAcleo-ponte), [new content](N%C3%BAcleo-conte%C3%BAdo).
-- **[History](Hist%C3%B3rico)**: decisions, investigations and
-  measurements.
+### Making mods
+
+| Guide | What you learn |
+|---|---|
+| **The bridge to the game** | |
+| [0. How it works](Como-funciona) | The whole flow, from boot to `UseItem`: what is C++, what is JS. Optional. |
+| [1. Hooks](Hooks-do-zero) | Your first mod: classes, fields, methods, structs and hooks on anything in the game. |
+| [2. `ref` and `out`](ref-e-out) | Calling and hooking methods that return through parameters. |
+| [3. Cost and performance](Custo-e-desempenho) | What each thing costs and how to keep a mod light. |
+| **New content** | |
+| [4. New content: the ideas](Conte%C3%BAdo-novo) | Template and instance, `ModContent`, textures, localization, saves. |
+| [5. Items](Itens) | `ModItem`: weapons, accessories, tooltips, recipes, prefixes. |
+| [6. Projectiles](Proj%C3%A9teis) | `ModProjectile`: AI, collision, drawing, pets, minions. |
+| [7. NPCs](NPCs) | `ModNPC`: enemies, drops, spawning, Bestiary, town NPCs, bosses. |
+| [8. Player and buffs](Jogador-e-buffs) | `ModPlayer` (dash, saved data) and `ModBuff`. |
+| [9. Tiles](Blocos) | `ModTile` and `ModWall`: blocks, furniture, and worlds that open without the mod. |
+| [10. Sounds and music](Sons-e-m%C3%BAsica) | `SoundStyle`, `SoundEngine.PlaySound`, boss music. |
+| [15. Damage classes](Classes-de-dano) | `DamageClass`, per-class bonuses and new classes. |
+| [16. Hits](Golpes) | `CanHit`, `ModifyHit`, `OnHit`; `HitModifiers` and `HurtModifiers`. |
+| [17. Screen effects](Efeitos-de-tela) | Post-processing with GLSL: 18 presets, `ModScreenEffect`, `/fx` and hot reload. |
+| [18. Touch buttons](Bot%C3%B5es-de-toque) | `ModTouchButton` (tModLoader's `ModKeybind`): your own buttons in the game's controls. |
+| **Between mods and the world** | |
+| [11. Talking between mods](Conversa-entre-mods) | `ModLoader.TryGetMod` and `Call`. |
+| [12. Globals and the world](Globais-e-mundo) | `GlobalItem`/`GlobalNPC`/`GlobalProjectile`, `ModSystem`, world data, networking. |
+| **Publishing** | |
+| [13. The package page](P%C3%A1gina-do-pacote) | Description, changelog, license and authors with photos. |
+| [14. Mod options](Op%C3%A7%C3%B5es-do-mod) | `ModConfig` and the "Mod Configuration" screen. |
+| [Texture packs](Pacotes-de-textura) | Replacing sprites with PNGs, no code. |
+
+The [Example Mod](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleMod) is a port of tModLoader's ExampleMod
+with working examples of what the guides teach.
+
+### Reference
+
+| Page | What it has |
+|---|---|
+| [Methods by class](M%C3%A9todos-por-classe) | Every method of the JavaScript API, also as an [Excel spreadsheet](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx) and a [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv). |
+| [What each class has today](Refer%C3%AAncia-das-classes) | `ModItem`, `ModNPC`, `ModPlayer`... field by field, and what is still missing from tModLoader. |
+| [The bridge and `bl`](Refer%C3%AAncia-da-ponte-e-bl) | The syntax for talking to the game and every `bl.*` function. |
+| [ModPlayer hooks](Hooks-de-ModPlayer) · [ModSystem hooks](Hooks-de-ModSystem) | When each hook runs, for combat, items, drawing, saving, world generation and networking. |
+| [ModItem: use and ammo](ModItem-uso-e-muni%C3%A7%C3%A3o) · [healing](ModItem-cura) · [combat](ModItem-combate) | The detailed contracts and how the mobile game differs. |
+| [PlayerDrawLayer](PlayerDrawLayer) | Custom layers on the player. |
+
+### Working on Bunny Loader itself
+
+- [The native core](N%C3%BAcleo): [hooks](N%C3%BAcleo-hooks),
+  [threads and the JS engine](N%C3%BAcleo-threads-e-motor-JS),
+  [the bridge](N%C3%BAcleo-ponte), [new content](N%C3%BAcleo-conte%C3%BAdo),
+  [multiplayer sync](N%C3%BAcleo-multijogador),
+  [menu localization](N%C3%BAcleo-localiza%C3%A7%C3%A3o-dos-menus),
+  [shader research](N%C3%BAcleo-pesquisa-de-shaders) and
+  [tModLoader contracts](N%C3%BAcleo-contratos-do-tModLoader).
+- [History](Hist%C3%B3rico): the decisions, investigations and
+  measurements behind the design (hosting Unity, the architecture choice,
+  bridge performance, crashes and freezes that were solved).
 
 Installed mods live in `Android/data/com.bunnyloader/bunny_packs/<uid>/`, and
 the game loads them from there: you can edit a mod right on the device and just
