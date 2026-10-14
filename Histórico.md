@@ -1,22 +1,23 @@
-# Histórico
+# History
 
-Registros de como o Bunny Loader chegou onde está: decisões, investigações e
-medições. Ficam aqui como foram escritos, com o que se sabia **na época**. Onde
-algo mudou depois, há uma nota no próprio documento; para o estado atual, vale
-a [documentação do núcleo](N%C3%BAcleo).
+Records of how Bunny Loader got where it is: decisions, investigations and
+measurements. They stay here as they were written, with what was known **at
+the time**. Where something changed later, there is a note in the document
+itself; for the current state, the [core documentation](N%C3%BAcleo)
+applies.
 
-| Documento | O que registra |
+| Document | What it records |
 |---|---|
-| [UNITY-HOSTING.md](Hist%C3%B3rico-Unity-hosting) | O que o `classes.dex` do Terraria revelou sobre hospedar a `UnityPlayer`, e o muro do PairIP. |
-| [DECISAO-ARQUITETURA.md](Hist%C3%B3rico-decis%C3%A3o-de-arquitetura) | Os caminhos avaliados para pôr a `libbunny.so` dentro do jogo, e o que foi medido em cada um (inclusive a descoberta de que o hook funciona no emulador). O desenho final foi outro: o runtime do jogo integrado ao próprio app (ver [núcleo](N%C3%BAcleo#o-processo)). |
-| [AVALIACAO-PONTE-E-CRASH.md](Hist%C3%B3rico-avalia%C3%A7%C3%A3o-da-ponte-e-crash) | A primeira medição da ponte JS → IL2CPP, a comparação com o V8, e a caça ao crash ao criar mundo. |
-| [PONTE-OTIMIZACAO.md](Hist%C3%B3rico-otimiza%C3%A7%C3%A3o-da-ponte) | A otimização da ponte passo a passo (raízes, identidade, cache de método, índice rápido, wrapper barato), a causa real do crash ao criar mundo, e a pilha por thread do motor JS. |
-| [FPS-45-TELA-90HZ.md](Hist%C3%B3rico-FPS-45-em-tela-de-90-Hz) | Os 45 fps cravados numa tela de 90 Hz: o arredondamento do `targetFrameRate` do Unity, a lista de jogos da Samsung (que ignora o manifest) e o alvo de 61. |
-| [FUNDO-SUMINDO-NUVEM-DE-MOD.md](Hist%C3%B3rico-fundo-sumindo-com-nuvem-de-mod) | O fundo que sumia no celular: a máscara de nuvem do horizonte (`CloudMasks`) sem os tipos de mod, lida sem conferir o limite. **Confirmação no celular pendente.** |
-| [DESEMPENHO-LOADER.md](Hist%C3%B3rico-desempenho-do-loader) | Quanto o loader dos mods custa por quadro (o custo fixo de entrar no JS, os hooks de métodos que a classe não escreve, o desenho em duas partes) e as três otimizações: marcas por tipo, o filtro `flag` e o JS de todo quadro sem closure. **Medição no celular pendente.** |
-| [TRAVAMENTO-SAVE-DO-MAPA.md](Hist%C3%B3rico-travamento-no-save-do-mapa) | O jogo congelando ao entrar no mundo: o hook do save do mapa segurava o `LockObject` por fora da trava de cada pedaço, invertendo a ordem das travas com a thread do jogo. |
+| [UNITY-HOSTING.md](Hist%C3%B3rico-Unity-hosting) | What Terraria's `classes.dex` revealed about hosting `UnityPlayer`, and the PairIP wall. |
+| [DECISAO-ARQUITETURA.md](Hist%C3%B3rico-decis%C3%A3o-de-arquitetura) | The paths evaluated for putting `libbunny.so` inside the game, and what was measured on each (including the discovery that the hook works on the emulator). The final design was a different one: the game runtime integrated into the app itself (see the [core](N%C3%BAcleo#the-process)). |
+| [AVALIACAO-PONTE-E-CRASH.md](Hist%C3%B3rico-avalia%C3%A7%C3%A3o-da-ponte-e-crash) | The first measurement of the JS → IL2CPP bridge, the comparison with V8, and the hunt for the crash when creating a world. |
+| [PONTE-OTIMIZACAO.md](Hist%C3%B3rico-otimiza%C3%A7%C3%A3o-da-ponte) | Optimizing the bridge step by step (roots, identity, method cache, fast index, cheap wrapper), the real cause of the crash when creating a world, and the JS engine's per-thread stack. |
+| [FPS-45-TELA-90HZ.md](Hist%C3%B3rico-FPS-45-em-tela-de-90-Hz) | The fps stuck at 45 on a 90 Hz screen: Unity's `targetFrameRate` rounding, Samsung's game list (which ignores the manifest) and the target of 61. |
+| [FUNDO-SUMINDO-NUVEM-DE-MOD.md](Hist%C3%B3rico-fundo-sumindo-com-nuvem-de-mod) | The background that vanished on the phone: the horizon cloud mask (`CloudMasks`) without the mod types, read without checking bounds. **Confirmation on the phone pending.** |
+| [DESEMPENHO-LOADER.md](Hist%C3%B3rico-desempenho-do-loader) | How much the mod loader costs per frame (the fixed cost of entering JS, hooks for methods the class does not write, two-part drawing) and the three optimizations: per-type marks, the `flag` filter and per-frame JS without closures. **Measurement on the phone pending.** |
+| [TRAVAMENTO-SAVE-DO-MAPA.md](Hist%C3%B3rico-travamento-no-save-do-mapa) | The game freezing when entering the world: the map save hook held `LockObject` outside each chunk's lock, inverting the lock order with the game thread. |
 
-Os dados brutos (logs de crash, tentativas, rodadas de benchmark) estão em
+The raw data (crash logs, attempts, benchmark rounds) is in
 [`dados/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/docs/historico/dados).
 
 ---

@@ -1,79 +1,80 @@
-# Documentação do Bunny Loader
+# Bunny Loader documentation
 
-O Bunny Loader é um loader de mods para o **Terraria Mobile**: um app Android
-que sobe o jogo e roda mods escritos em JavaScript dentro dele, no formato do
-tModLoader.
+Bunny Loader is a mod loader for **Terraria Mobile**: an Android app that
+boots the game and runs mods written in JavaScript inside it, in the
+tModLoader style.
 
-A documentação tem três partes, para três leitores:
+The documentation has three parts, for three kinds of readers:
 
-## Para quem faz mods
+## For mod makers
 
-[**Guias de mod**](Criando-mods): do primeiro hook ao chefe com música, na
-ordem de leitura.
+[**Mod guides**](Criando-mods): from the first hook to a boss with music, in
+reading order.
 
-0. [Como funciona: do TL Pro ao Bunny Loader](Como-funciona)
-1. [Hooks: mudar o que o jogo já tem](Hooks-do-zero)
-2. [`ref` e `out`](ref-e-out)
-3. [Custo e desempenho](Custo-e-desempenho)
-4. [Conteúdo novo: as ideias](Conte%C3%BAdo-novo)
-5. [Itens](Itens)
-6. [Projéteis](Proj%C3%A9teis)
-7. [NPCs: inimigos, moradores e chefes](NPCs)
-8. [Jogador e buffs](Jogador-e-buffs)
-9. [Blocos](Blocos)
-10. [Sons e música](Sons-e-m%C3%BAsica)
-11. [Conversa entre mods](Conversa-entre-mods)
-12. [Globais e o mundo](Globais-e-mundo)
-13. [A página do pacote](P%C3%A1gina-do-pacote)
-14. [Opções do mod](Op%C3%A7%C3%B5es-do-mod)
-15. [Classes de dano](Classes-de-dano)
-16. [Golpes](Golpes)
+0. [How it works: from TL Pro to Bunny Loader](Como-funciona)
+1. [Hooks: changing what the game already has](Hooks-do-zero)
+2. [`ref` and `out`](ref-e-out)
+3. [Cost and performance](Custo-e-desempenho)
+4. [New content: the ideas](Conte%C3%BAdo-novo)
+5. [Items](Itens)
+6. [Projectiles](Proj%C3%A9teis)
+7. [NPCs: enemies, town NPCs and bosses](NPCs)
+8. [Player and buffs](Jogador-e-buffs)
+9. [Tiles](Blocos)
+10. [Sounds and music](Sons-e-m%C3%BAsica)
+11. [Talking between mods](Conversa-entre-mods)
+12. [Globals and the world](Globais-e-mundo)
+13. [The package page](P%C3%A1gina-do-pacote)
+14. [Mod options](Op%C3%A7%C3%B5es-do-mod)
+15. [Damage classes](Classes-de-dano)
+16. [Hits](Golpes)
 
-[Pacotes de textura](Pacotes-de-textura): substituição de sprites usando PNGs, sem scripts.
+[Texture packs](Pacotes-de-textura): replacing sprites with PNGs, no scripts.
 
-## Para consultar
+## Reference
 
-- [Métodos por classe](M%C3%A9todos-por-classe): índice completo gerado da API
-  JavaScript, com assinaturas, herança, retorno da implementação base e limites.
-  A [planilha Excel](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx) e o [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv)
-  permitem filtrar os mesmos registros por classe e método.
-- [O que cada classe tem hoje](Refer%C3%AAncia-das-classes): `ModItem`, `ModNPC`,
-  `ModProjectile`, `ModPlayer`, `ModBuff`, `ModTile`... campo a campo, com o
-  método do jogo por trás de cada um e o que ainda falta em relação ao
+- [Methods by class](M%C3%A9todos-por-classe): the complete generated index of
+  the JavaScript API, with signatures, inheritance, the base implementation's
+  return value and limits. The [Excel spreadsheet](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.xlsx)
+  and the [CSV](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/referencia/metodos.csv) let you filter the same records by
+  class and method.
+- [What each class has today](Refer%C3%AAncia-das-classes): `ModItem`, `ModNPC`,
+  `ModProjectile`, `ModPlayer`, `ModBuff`, `ModTile`... field by field, with
+  the game method behind each one and what is still missing compared to
   tModLoader.
-- [Hooks de ModPlayer](Hooks-de-ModPlayer): contratos de combate,
-  itens, saltos, desenho, inventário, save e rede.
-- [PlayerDrawLayer](PlayerDrawLayer): camadas personalizadas e inserção no cache de desenho.
-- [Hooks de ModSystem](Hooks-de-ModSystem): geração, etapas GenPass, atualização, iluminação e rede.
-- [Uso e munição de ModItem](ModItem-uso-e-muni%C3%A7%C3%A3o): animação, frames, seleção, consumo e diferenças do jogo móvel.
-- [Cura de ModItem](ModItem-cura): cura normal e rápida, refs, atraso de poções e composição com ModPlayer.
-- [Combate de ModItem](ModItem-combate): modificadores, permissões,
-  hitbox, PvP, ordem entre classes e filtros nativos.
-- [A ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl): a sintaxe para falar com o
-  jogo e todas as funções `bl.*`.
+- [ModPlayer hooks](Hooks-de-ModPlayer): contracts for combat,
+  items, jumps, drawing, inventory, saving and networking.
+- [PlayerDrawLayer](PlayerDrawLayer): custom layers and inserting into the draw cache.
+- [ModSystem hooks](Hooks-de-ModSystem): world generation, GenPass steps, updates, lighting and networking.
+- [ModItem use and ammo](ModItem-uso-e-muni%C3%A7%C3%A3o): animation, frames, selection, consumption and how the mobile game differs.
+- [ModItem healing](ModItem-cura): normal and quick heal, refs, potion delay and composition with ModPlayer.
+- [ModItem combat](ModItem-combate): modifiers, permissions,
+  hitbox, PvP, ordering between classes and native filters.
+- [The bridge and `bl`](Refer%C3%AAncia-da-ponte-e-bl): the syntax for talking to
+  the game and every `bl.*` function.
 
-## Para quem mexe no Bunny Loader
+## For people working on Bunny Loader
 
-[**O núcleo nativo**](N%C3%BAcleo): o C++ que roda dentro do jogo.
+[**The native core**](N%C3%BAcleo): the C++ that runs inside the game.
 
-- [Visão geral e boot](N%C3%BAcleo)
-- [Hooks por dentro](N%C3%BAcleo-hooks): ShadowHook, a cadeia, os slots, o
-  despachante.
-- [Threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS): a trava do motor, a
-  pilha por thread, `ifBusy`.
-- [A ponte JS ↔ jogo](N%C3%BAcleo-ponte): nomes, tipos, structs, objetos
-  segurados pelo coletor.
-- [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo): tabelas por tipo, limites
-  compilados, saves.
-- [Entrada num servidor](N%C3%BAcleo-multijogador): sincronização de mods e
-  texturas pela tela de Host, a conversa na entrada e a volta automática.
-- [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders): base interna de investigação,
-  com evidências, limitações e próximos experimentos; suporte ainda não validado.
+- [Overview and boot](N%C3%BAcleo)
+- [Hooks under the hood](N%C3%BAcleo-hooks): ShadowHook, the chain, the slots,
+  the dispatcher.
+- [Threads and the JS engine](N%C3%BAcleo-threads-e-motor-JS): the engine lock,
+  the per-thread stack, `ifBusy`.
+- [The JS ↔ game bridge](N%C3%BAcleo-ponte): names, types, structs, objects
+  pinned against the garbage collector.
+- [New content under the hood](N%C3%BAcleo-conte%C3%BAdo): per-type tables, compiled
+  limits, saves.
+- [Joining a server](N%C3%BAcleo-multijogador): syncing mods and textures from
+  the Host screen, the handshake on join and the automatic return.
+- [Shader research](N%C3%BAcleo-pesquisa-de-shaders): internal investigation notes,
+  with evidence, limitations and next experiments; support not validated yet.
 
-[**Histórico**](Hist%C3%B3rico): as decisões de arquitetura, as
-investigações de crash e as rodadas de otimização, com os dados medidos.
+[**History**](Hist%C3%B3rico): the architecture decisions, the crash
+investigations and the optimization rounds, with the measured data.
 
-As ferramentas de PC (build rápido, dump do jogo, testes, benchmark) estão em
+The PC tools (fast build, game dump, tests, benchmark) are in
 [`tools/`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/README.md).
 
 ---
