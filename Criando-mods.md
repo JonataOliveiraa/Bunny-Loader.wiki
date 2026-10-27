@@ -38,7 +38,12 @@ flowchart LR
 
 ## The guides
 
-Packages without code: [Texture packs](Pacotes-de-textura).
+Packages without code: [Texture packs](Pacotes-de-textura) and [Font packs](Pacotes-de-fonte).
+
+Mods can also be written in **C#**, compiled on a PC: typed, with
+autocomplete, tModLoader-style `On_` hooks and much faster code. Today C# has
+hooks and full access to the game, but not the content classes below. See
+[Making mods in C#](Mods-em-CSharp).
 
 Read them in order; each one builds on the previous.
 
@@ -62,6 +67,8 @@ Read them in order; each one builds on the previous.
 | [16. Hits](Golpes) | `CanHit`, `ModifyHit` and `OnHit` for items, projectiles, NPCs and players (also in the Globals); `HitModifiers` and `HurtModifiers`. |
 | [17. Screen effects](Efeitos-de-tela) | Post-processing between the world and the interface: the 18 presets, `ModScreenEffect` with your own GLSL (`.frag`), multi-pass drawing, distortion, masks, LUT grading, `/fx` and hot reload. |
 | [18. Touch buttons](Bot%C3%B5es-de-toque) | `ModTouchButton`: your own buttons in the game's controls editor, read with `JustPressed`/`Current`/`JustReleased` (tModLoader's `ModKeybind`). |
+| [19. Dust](Poeiras) | `ModDust`: new dust types with their own texture or a frame of the game's sheet, `OnSpawn`/`Update`/`MidUpdate`/`UpdateType`/`GetAlpha`/`PreDraw`, killing dusts on a phone, cost. |
+| [20. Interface](Interface) | tModLoader's UI (`UIState`, `UserInterface`, `UIPanel`, `UIText`, `UIImageButton`, `UIList`...), touch on a phone, `ModifyInterfaceLayers`, a resource bar and `ModResourceOverlay` for hearts and stars. |
 | **Between mods** | |
 | [11. Talking between mods](Conversa-entre-mods) | Finding another mod and calling what it offers (`ModLoader.TryGetMod` + `Call`). |
 | [12. Globals and the world](Globais-e-mundo) | Changing what the game already has (`GlobalItem`, `GlobalNPC`, `GlobalProjectile`), drops, and `ModSystem` with world data. |
@@ -192,7 +199,7 @@ export class Sword extends ModItem {
 | `authors` | Who made the mod: plain names or objects with a photo (`authors/`), role, color and link. `author`, a single name, still works. See [guide 13](P%C3%A1gina-do-pacote#the-authors). |
 | `category` | Free text. `Textura`, `Armas`, `Jogabilidade`, `Cheat`, `Utilidade` and `Itens` (texture, weapons, gameplay, cheat, utility, items) get their own color and icon. |
 | `type` | Optional. The launcher list the package shows up in (Explore and Packages): `"mod"` (the default), `"texture"` or `"font"`. Portuguese and plurals are accepted (`"textura"`, `"fontes"`). Without the field, or with any other value, it is a mod. It only separates the lists: every package installs and loads the same way. |
-| `summary`, `updated` | The list card's line and the date of the latest version (`YYYY-MM-DD`). The long description goes in `description.md` ([guide 13](P%C3%A1gina-do-pacote)); the old `description` field only applies without it. |
+| `summary`, `updated` | The list card's line and the date of the latest version (`YYYY-MM-DD`). Translate the line with `localizedSummaries` ([guide 13](P%C3%A1gina-do-pacote#localized-name-summary-description-and-changelog)). The long description goes in `description.md` ([guide 13](P%C3%A1gina-do-pacote)); the old `description` field only applies without it. |
 | `license`, `links`, `pages`, `theme` | The license, link buttons, extra tabs and the page theme: text, panel and button colors, and a custom background (color or image, GIF animates). See [guide 13](P%C3%A1gina-do-pacote#the-colors-theme). |
 | `blVersion` | The package format. Today, `2`: the layout above, with the `Mod` class in the entry file. `1` (without the `Mod` class) no longer loads: the app shows it as "Legacy format" and refuses it on import, just like a package that asks for a newer version than the app's. |
 | `entry` | The entry file, relative to `content/`. Default: `main.js`. |

@@ -30,8 +30,23 @@ reading order.
 16. [Hits](Golpes)
 17. [Screen effects](Efeitos-de-tela)
 18. [Touch buttons](Bot%C3%B5es-de-toque)
+19. [Dust](Poeiras)
+20. [Interface: panels, buttons and resource bars](Interface)
 
 [Texture packs](Pacotes-de-textura): replacing sprites with PNGs, no scripts.
+
+[**Mods in C#**](Mods-em-CSharp): hooks and full access to the game
+in typed, compiled C#, with tabs comparing it to JS and tModLoader, measured
+performance, and the path to moving Bunny Loader to C#.
+
+1. [Your first C# mod](CSharp-primeiro-mod)
+2. [Hooks](CSharp-hooks)
+3. [`ref`, `out` and `Nullable`](CSharp-ref-out-e-Nullable)
+4. [Values and objects](CSharp-valores-e-objetos)
+5. [C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o)
+6. [Performance](CSharp-desempenho)
+7. [Moving to C#](CSharp-migra%C3%A7%C3%A3o)
+8. [Under the hood](CSharp-por-baixo-dos-panos)
 
 ## Reference
 

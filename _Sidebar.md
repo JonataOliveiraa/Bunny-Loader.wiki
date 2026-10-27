@@ -22,7 +22,22 @@
 - [16. Golpes](Golpes)
 - [17. Efeitos de tela](Efeitos-de-tela)
 - [18. Botões de toque](Bot%C3%B5es-de-toque)
+- [19. Poeiras](Poeiras)
+- [20. Interface](Interface)
 - [Pacotes de textura](Pacotes-de-textura)
+- [Pacotes de fonte](Pacotes-de-fonte)
+
+**Mods em C#**
+
+- [Visão geral](Mods-em-CSharp)
+- [1. Primeiro mod](CSharp-primeiro-mod)
+- [2. Hooks](CSharp-hooks)
+- [3. `ref`, `out` e `Nullable`](CSharp-ref-out-e-Nullable)
+- [4. Valores e objetos](CSharp-valores-e-objetos)
+- [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o)
+- [6. Desempenho](CSharp-desempenho)
+- [7. Migração para C#](CSharp-migra%C3%A7%C3%A3o)
+- [8. Por baixo dos panos](CSharp-por-baixo-dos-panos)
 
 **Referência**
 
