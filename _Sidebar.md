@@ -38,6 +38,14 @@
 - [6. Desempenho](CSharp-desempenho)
 - [7. Migração para C#](CSharp-migra%C3%A7%C3%A3o)
 - [8. Por baixo dos panos](CSharp-por-baixo-dos-panos)
+- [9. Classes de conteúdo](CSharp-classes-de-conte%C3%BAdo)
+- [10. Tiles](CSharp-tiles)
+- [11. Sistemas](CSharp-sistemas)
+- [12. Geração de mundo](CSharp-gera%C3%A7%C3%A3o-de-mundo)
+- [13. Biomas e cenas](CSharp-biomas)
+- [14. Temas do menu](CSharp-temas-do-menu)
+- [15. Sons](CSharp-sons)
+- [16. Configs](CSharp-configs)
 
 **Referência**
 
@@ -62,6 +70,8 @@
 - [Localização dos menus](N%C3%BAcleo-localiza%C3%A7%C3%A3o-dos-menus)
 - [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders)
 - [Contratos do tModLoader](N%C3%BAcleo-contratos-do-tModLoader)
+- [Custo do C# por quadro](N%C3%BAcleo-custo-do-CSharp)
+- [O plano C#](N%C3%BAcleo-plano-CSharp)
 
 **Histórico**
 

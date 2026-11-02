@@ -1,6 +1,6 @@
 # 8. Under the hood
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · **8. Under the hood**
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · **8. Under the hood** · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 You do not need this page to write mods. It explains how C# mods work inside
 the game, for the curious and for whoever works on Bunny Loader itself.
@@ -194,11 +194,43 @@ loads `libSystem.Security.Cryptography.Native.Android.so` from Java, so its
 
 - Only the types listed in `ProxyGen/types.txt` have members and hooks; the
   others are handles (see [guide 4](CSharp-valores-e-objetos#what-is-in-bunnyloaderdll-today)).
-- Generic methods (`T Get<T>()`) are not generated.
-- Methods with more than eight `float`/`double` arguments are skipped (42 of
-  them, listed in `skipped.txt` by the generator).
+- Generic types (`Asset<T>`, `List<T>`) and generic methods (`T Get<T>()`)
+  are not generated: a generic type is a plain handle. `Asset<T>` is written by
+  hand for now ([guide 9](CSharp-classes-de-conte%C3%BAdo#textures-and-files)).
+- Methods with more than eight `float`/`double` arguments are skipped.
 - A struct with a field the generator cannot describe is not mirrored, and
   methods that use it are skipped.
+- Every type and member the generator leaves out is in
+  `app/build/generated/csharp/skipped.txt`, one per line with the reason
+  (`type X: not found in Assembly-CSharp`, `Player.Foo: parameter 'bar': ...
+  has no C# mapping`, `generic methods are not generated yet`...).
+
+### Growing `types.txt`
+
+`types.txt` lists the types that get members and hooks. A listed type that is
+not in the game is skipped (and written to `skipped.txt`); the build only
+fails if none is found, which means the dump is wrong. A nested type can be
+written with a dot (`Terraria.NPC.Spawner`) or a slash (`Terraria.NPC/Spawner`).
+
+`tools/proxygen/js_types.py` writes `ProxyGen/types-js.txt`: the game types the
+JS loaders call by signature (`Type['void Foo(int a)']`, `Type.new(...)`,
+`bl.classOf`) that are not in `types.txt` yet. A name that reads like a type
+but is a member (`Terraria.Main.ItemDropsDB`) is left out by checking
+`refs/dump.cs`; without the dump the script guesses by the name and says
+which ones it left out. To try them, with the dump in `refs/DummyDll`:
+
+```bash
+python3 tools/proxygen/js_types.py
+dotnet build app/src/main/csharp/ProxyGen/ProxyGen.csproj -c Release
+dotnet app/src/main/csharp/ProxyGen/bin/Release/net10.0/ProxyGen.dll --dummy refs/DummyDll --types app/src/main/csharp/ProxyGen/types.txt --types app/src/main/csharp/ProxyGen/types-js.txt --out /tmp/proxies
+```
+
+Then read `/tmp/proxies/skipped.txt`, move to `types.txt` the types that
+generate, and build `BunnyLoader.dll` to see that the generated code
+compiles. A member whose type is not generated (a type nested in one that is
+not listed, a struct without a layout) is left out and written to
+`skipped.txt` as `type X is not generated`, so the generated code always
+compiles; a listed nested type brings the types around it along.
 - .NET cannot unload an assembly: a new build of your mod needs a game
   restart.
 
@@ -214,7 +246,7 @@ loads `libSystem.Security.Cryptography.Native.Android.so` from Java, so its
 | The compiler of mods with sources | `app/src/main/csharp/BunnyLoader.Compiler/` |
 | The compiler in the catalog app | `catalog/src/main/cpp/CompilerHost.cpp`, `CompilerRuntime.kt`, `CSharpBuild.kt` |
 | The compiler on a PC | `tools/mods/csbuild/`, `tools/mods/csharp_build.py` |
-| Tests and benchmarks | `tools/tests/hookcs`, `benchcs`, `benchjs`, `cssource`, `compilebench` |
+| Tests and benchmarks | `tools/tests/hookcs`, `benchcs`, `benchjs`, `cssource`, `compilebench`, `csitems`, `csload`, `csassets`, `csmodtarget`, `csmodref`, `cssourceref`, `csloc`, `csinstances`, `csglobals`, `cssave`, `csnet`, `csuse`, `csheal`, `cspickup`, `csdraw`, `csopen`, `csnetitem`, `cstooltip`, `csrarity`, `csprefix` |
 
 ---
 

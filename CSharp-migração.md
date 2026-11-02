@@ -1,6 +1,6 @@
 # 7. Moving to C#
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · **7. Moving to C#** · [8. Under the hood](CSharp-por-baixo-dos-panos)
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · **7. Moving to C#** · [8. Under the hood](CSharp-por-baixo-dos-panos) · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 Bunny Loader started as a JavaScript mod loader. C# arrived next to it, and
 the measurements in [Performance](CSharp-desempenho) raise an obvious
@@ -36,7 +36,8 @@ flowchart TB
 | `On_` hooks with `ref`, `out`, `Nullable`, structs | ✅ done, 43/43 checks |
 | Fast calls for XNA math and getters | ✅ done |
 | Turning QuickJS off (*Settings → Developer → QuickJS*) | ✅ done: JS mods stop loading, C# mods keep working |
-| **C# loaders**: `ModItem`, `ModNPC`, `ModProjectile`, `ModTile`, `ModBuff`, `ModPlayer`, `ModSystem`, `Global*` | ❌ not started |
+| **C# loaders**: the load order, `ModItem` ([guide 9](CSharp-classes-de-conte%C3%BAdo)) | ⚠️ started: items have defaults, texture, name and tooltip |
+| **C# loaders**: `ModNPC`, `ModProjectile`, `ModTile`, `ModBuff`, `ModPlayer`, `ModSystem`, `Global*` | ❌ not started |
 | Textures, sounds, music, localization, config and UI for C# mods | ❌ come with the loaders |
 | A ready template / NuGet package for C# mods | ❌ for now, the `.dll` comes from the APK |
 | C# mods in the online catalog | ⚠️ they install like any package; the catalog has not been tested with them |

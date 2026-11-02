@@ -1,6 +1,6 @@
 # 3. `ref`, `out` and `Nullable`
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · **3. `ref`, `out`, `Nullable`** · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos)
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · **3. `ref`, `out`, `Nullable`** · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos) · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 Some game methods hand back more than one value, and some values may be
 missing. C# has words for both, and in Bunny Loader they work exactly as in
@@ -24,7 +24,7 @@ The game uses `out` a lot for "try to get" methods:
 ```csharp
 // bool TryGetBuffTime(int buffSlotOnPlayer, out int buffTimeValue)
 if (Main.TryGetBuffTime(0, out int time))
-    Log.Info($"the first buff has {time} ticks left");
+    Logger.Info($"the first buff has {time} ticks left");
 ```
 
 And XNA uses `ref` and `out` to avoid copying structs:
@@ -134,7 +134,7 @@ Reading one:
 // Vector2? Player.HandPosition (a property)
 GameNullable<Vector2> hand = player.HandPosition;
 if (hand.HasValue)
-    Log.Info($"hand at {hand.Value}");
+    Logger.Info($"hand at {hand.Value}");
 
 Vector2? asCSharp = hand;                          // to a normal C# nullable
 Vector2 orZero = hand.GetValueOrDefault();          // or a fallback

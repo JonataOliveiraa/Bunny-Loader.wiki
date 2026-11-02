@@ -16,6 +16,7 @@ are enough.
 | [Joining a server](N%C3%BAcleo-multijogador) | Syncing mods and textures from the Host screen, the handshake on join and the automatic return. |
 | [Menu localization](N%C3%BAcleo-localiza%C3%A7%C3%A3o-dos-menus) | The launcher's and the Mod Menu's language, the shared catalog and translations. |
 | [Shader research](N%C3%BAcleo-pesquisa-de-shaders) | Evidence about Terraria's effects and Unity materials, loading hypotheses and criteria for practical proofs. |
+| [The C# plan](N%C3%BAcleo-plano-CSharp) | Every loader in C#, the tModLoader-shaped API, the phases and the removal of JavaScript. |
 | [tModLoader contracts](N%C3%BAcleo-contratos-do-tModLoader) | Analysis of the item drawing, CloneDefaults and banner implementation; native boundaries, persistence, networking and combat limits. |
 
 ## What the core is

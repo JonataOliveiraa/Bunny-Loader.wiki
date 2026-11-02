@@ -1,6 +1,6 @@
 # 6. Performance
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · **6. Performance** · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos)
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · **6. Performance** · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos) · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 Measured, not guessed: the same cases written in C# and in JavaScript, run in
 the same game session on a **Samsung Galaxy A15 (SM-A156M, Android 16)**.
@@ -151,7 +151,7 @@ using System.Diagnostics;
 long t0 = Stopwatch.GetTimestamp();
 // ...the code you want to measure, many times...
 double us = Stopwatch.GetElapsedTime(t0).TotalMicroseconds;
-Log.Info($"took {us:0.0} µs");
+Logger.Info($"took {us:0.0} µs");
 ```
 
 The benchmark above is in the repository: `tools/tests/benchcs` and

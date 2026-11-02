@@ -1,6 +1,6 @@
 # 5. C# × JS × tModLoader
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · **5. C# × JS × tModLoader** · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos)
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · **5. C# × JS × tModLoader** · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos) · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 ## The same mod, four ways
 
@@ -9,8 +9,8 @@
 **Bunny Loader, C# (a hook):**
 
 ```csharp
-using BunnyLoader;
 using Terraria;
+using Terraria.ModLoader;
 
 public class DoubleDamage : Mod
 {
@@ -133,8 +133,13 @@ Content (`ModItem` & co.) cannot be ported to C# yet.
 | `export default class M extends Mod { Load() {} }` | `public class M : Mod { public override void Load() {} }` |
 | `const F = Terraria.Item['void SetDefaults(int Type, ItemVariant variant)']` | nothing: use `On_Item.SetDefaults` or `item.SetDefaults(...)` |
 | `F.hook((original, self, a) => { original(self, a); })` | `On_Item.SetDefaults += (orig, self, a, v) => { orig(self, a, v); };` |
-| `bl.log('x')` | `Log.Info("x")` |
-| `bl.error('x')` | `Log.Error("x")` |
+| `bl.log('x')` | `Mod.Logger.Info("x")` |
+| `bl.error('x')` | `Mod.Logger.Error("x")` |
+| `bl.loadTextureAsset('Content/X.png')` | `Mod.Assets.Request<Texture2D>("Content/X")` |
+| `bl.vanillaTexture('Images/Item_1')` | `ModContent.Request<Texture2D>("Terraria/Images/Item_1")` |
+| `bl.textureSize(asset).Width` | `asset.Value.Width` |
+| `bl.readJson('data.json')`, `bl.file(...)` | `Mod.GetFileBytes("data.json")`, `Mod.GetFileStream(...)` |
+| `bl.items.typeOf(MyItem)` | `ModContent.ItemType<MyItem>()` |
 | `Terraria.Main.player[Terraria.Main.myPlayer]` | `Main.player[Main.myPlayer]` |
 | `Terraria.ID.ItemID.Minishark` | `ItemID.Minishark` (`using Terraria.ID;`) |
 | `Vector2.new(1, 2)` | `new Vector2(1, 2)` |
@@ -146,7 +151,8 @@ Content (`ModItem` & co.) cannot be ported to C# yet.
 ## Which one should I use?
 
 - **Changing the game's behavior, especially every frame:** C#.
-- **New items, NPCs, tiles, UI:** JS for now.
+- **New items:** C# ([guide 9](CSharp-classes-de-conte%C3%BAdo)) or JS.
+- **New NPCs, tiles, UI:** JS for now.
 - **Both in one mod idea?** Two packages work fine together: the content in
   JS, the heavy logic as C# hooks.
 

@@ -1,6 +1,6 @@
 # 2. Hooks
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · **2. Hooks** · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos)
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · **2. Hooks** · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · [4. Values and objects](CSharp-valores-e-objetos) · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos) · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 A hook is how a C# mod changes Terraria. This page teaches hooks from zero,
 one idea at a time, with an example for each.
@@ -258,7 +258,7 @@ On_Collision.CanHit_Entity_Entity += (orig, source, target) =>
     try { return orig(source, target); }
     catch (GameException e)
     {
-        Log.Warn($"CanHit failed: {e.Message}");
+        Logger.Warn($"CanHit failed: {e.Message}");
         return false;
     }
 };

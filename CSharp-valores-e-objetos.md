@@ -1,6 +1,6 @@
 # 4. Values and objects
 
-> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · **4. Values and objects** · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos)
+> [Overview](Mods-em-CSharp) · [1. First mod](CSharp-primeiro-mod) · [2. Hooks](CSharp-hooks) · [3. `ref`, `out`, `Nullable`](CSharp-ref-out-e-Nullable) · **4. Values and objects** · [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o) · [6. Performance](CSharp-desempenho) · [7. Moving to C#](CSharp-migra%C3%A7%C3%A3o) · [8. Under the hood](CSharp-por-baixo-dos-panos) · [9. Content classes](CSharp-classes-de-conte%C3%BAdo)
 
 Everything in the game is one of two kinds of thing, and the kind decides how
 you create it. Get this page right and the rest is just reading the game's
@@ -105,7 +105,7 @@ An object handle can be empty. Check before using it:
 ```csharp
 Item maybe = player.inventory[10];
 if (!maybe.IsNull && maybe.type > 0)
-    Log.Info($"slot 10 has {Lang.GetItemNameValue(maybe.type)}");
+    Logger.Info($"slot 10 has {Lang.GetItemNameValue(maybe.type)}");
 ```
 
 `==` compares addresses: `a == b` means "the same object".
@@ -208,9 +208,9 @@ Indexes (`Main.npc[i]`) and IDs need none of this: store the number.
 ## Talking to the player
 
 ```csharp
-Log.Info("goes to the mod log");
-Log.Warn("a warning");
-Log.Error("an error: also opens the error panel");
+Logger.Info("goes to the mod log");
+Logger.Warn("a warning");
+Logger.Error("an error: also opens the error panel");
 Main.NewText("goes to the in-game chat", 255, 240, 120);
 ```
 
@@ -220,9 +220,9 @@ Every member and hook exists for these game types (and their nested types):
 
 `Main`, `Entity`, `Player`, `Item`, `NPC`, `Projectile`, `WorldGen`,
 `WorldItem`, `Dust`, `Collision`, `Utils`, `Lang`, `ItemID`, `NPCID`,
-`ProjectileID`, `BuffID`, `DustID`, and from XNA `Vector2`, `Vector3`,
-`Vector4`, `Rectangle`, `Point`, `Color`, `Matrix`, `Quaternion`, `Plane`,
-`MathHelper`.
+`ProjectileID`, `BuffID`, `DustID`, `ItemUseStyleID`, `SoundID`, and from XNA
+`Vector2`, `Vector3`, `Vector4`, `Rectangle`, `Point`, `Color`, `Matrix`,
+`Quaternion`, `Plane`, `MathHelper`, `Texture2D`.
 
 Any other game type that appears in their signatures (`ItemVariant`,
 `IEntitySource`, `SpriteBatch`...) exists as a handle, so you can pass it
