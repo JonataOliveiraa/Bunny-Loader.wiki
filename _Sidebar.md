@@ -1,86 +1,135 @@
-**[Início](Home)** · [Documentação](Documentação)
+<p align="center"><a href="Home"><img src="images/brand/bunny-loader.png" alt="Bunny Loader" width="200"></a></p>
 
-**Criando mods**
+**[Home](Home)** · **[FAQ](FAQ)**
 
-- [Visão geral](Criando-mods)
-- [0. Como funciona](Como-funciona)
-- [1. Hooks](Hooks-do-zero)
-- [2. `ref` e `out`](ref-e-out)
-- [3. Custo e desempenho](Custo-e-desempenho)
-- [4. Conteúdo novo](Conte%C3%BAdo-novo)
-- [5. Itens](Itens)
-- [6. Projéteis](Proj%C3%A9teis)
-- [7. NPCs](NPCs)
-- [8. Jogador e buffs](Jogador-e-buffs)
-- [9. Blocos](Blocos)
-- [10. Sons e música](Sons-e-m%C3%BAsica)
-- [11. Conversa entre mods](Conversa-entre-mods)
-- [12. Globais e o mundo](Globais-e-mundo)
-- [13. A página do pacote](P%C3%A1gina-do-pacote)
-- [14. Opções do mod](Op%C3%A7%C3%B5es-do-mod)
-- [15. Classes de dano](Classes-de-dano)
-- [16. Golpes](Golpes)
-- [17. Efeitos de tela](Efeitos-de-tela)
-- [18. Botões de toque](Bot%C3%B5es-de-toque)
-- [19. Poeiras](Poeiras)
-- [20. Interface](Interface)
-- [Pacotes de textura](Pacotes-de-textura)
-- [Pacotes de fonte](Pacotes-de-fonte)
+<details open>
+<summary><b>Playing</b></summary>
 
-**Mods em C#**
+- [Installing Bunny Loader](Installing-Bunny-Loader)
+- [Launcher tour](Launcher-Tour)
+- [Installing mods](Installing-Mods)
+- [Mod Menu](Mod-Menu)
+- [Mod settings](Mod-Settings)
+- [Touch controls](Touch-Controls)
+- [Multiplayer](Multiplayer)
+- [Texture and font packs](Texture-and-Font-Packs)
+- [Saves and backups](Saves-and-Backups)
+- [Troubleshooting](Troubleshooting)
 
-- [Visão geral](Mods-em-CSharp)
-- [1. Primeiro mod](CSharp-primeiro-mod)
-- [2. Hooks](CSharp-hooks)
-- [3. `ref`, `out` e `Nullable`](CSharp-ref-out-e-Nullable)
-- [4. Valores e objetos](CSharp-valores-e-objetos)
-- [5. C# × JS × tModLoader](CSharp-compara%C3%A7%C3%A3o)
-- [6. Desempenho](CSharp-desempenho)
-- [7. Migração para C#](CSharp-migra%C3%A7%C3%A3o)
-- [8. Por baixo dos panos](CSharp-por-baixo-dos-panos)
-- [9. Classes de conteúdo](CSharp-classes-de-conte%C3%BAdo)
-- [10. Tiles](CSharp-tiles)
-- [11. Sistemas](CSharp-sistemas)
-- [12. Geração de mundo](CSharp-gera%C3%A7%C3%A3o-de-mundo)
-- [13. Biomas e cenas](CSharp-biomas)
-- [14. Temas do menu](CSharp-temas-do-menu)
-- [15. Sons](CSharp-sons)
-- [16. Configs](CSharp-configs)
+</details>
 
-**Referência**
+<details open>
+<summary><b>Getting started</b></summary>
 
-- [O que cada classe tem hoje](Refer%C3%AAncia-das-classes)
-- [Métodos por classe e planilhas](M%C3%A9todos-por-classe)
-- [Hooks de ModPlayer](Hooks-de-ModPlayer)
-- [ModItem: combate](ModItem-combate)
-- [ModItem: uso e munição](ModItem-uso-e-muni%C3%A7%C3%A3o)
-- [ModItem: cura](ModItem-cura)
-- [Camadas de desenho do jogador](PlayerDrawLayer)
-- [Hooks de ModSystem e geração](Hooks-de-ModSystem)
-- [A ponte e o `bl`](Refer%C3%AAncia-da-ponte-e-bl)
+- [Making mods](Making-Mods)
+- [Setup on your phone](Setup-on-Your-Phone)
+- [Setup on PC](Setup-on-PC)
+- [Your first mod](Your-First-Mod)
+- [Mod structure](Mod-Structure)
+- [Testing and errors](Testing-and-Errors)
+- [Sharing your mod](Sharing-Your-Mod)
+- [C# for modders](CSharp-for-Modders)
 
-**O núcleo nativo**
+</details>
 
-- [Visão geral e boot](N%C3%BAcleo)
-- [Hooks por dentro](N%C3%BAcleo-hooks)
-- [Threads e o motor JS](N%C3%BAcleo-threads-e-motor-JS)
-- [A ponte JS ↔ jogo](N%C3%BAcleo-ponte)
-- [Conteúdo novo por dentro](N%C3%BAcleo-conte%C3%BAdo)
-- [Multijogador](N%C3%BAcleo-multijogador)
-- [Localização dos menus](N%C3%BAcleo-localiza%C3%A7%C3%A3o-dos-menus)
-- [Pesquisa de shaders](N%C3%BAcleo-pesquisa-de-shaders)
-- [Contratos do tModLoader](N%C3%BAcleo-contratos-do-tModLoader)
-- [Custo do C# por quadro](N%C3%BAcleo-custo-do-CSharp)
-- [O plano C#](N%C3%BAcleo-plano-CSharp)
+<details>
+<summary><b>Basics</b></summary>
 
-**Histórico**
+- [Items](Items)
+- [Weapons](Weapons)
+- [Accessories and armor](Accessories-and-Armor)
+- [Recipes](Recipes)
+- [Projectiles](Projectiles)
+- [NPCs](NPCs)
+- [Buffs](Buffs)
+- [Players](Players)
+- [Tiles](Tiles)
+- [Walls](Walls)
+- [Dust and gore](Dust-and-Gore)
+- [Sounds](Sounds)
+- [Localization](Localization)
+- [Global classes](Global-Classes)
 
-- [Índice](Hist%C3%B3rico)
-- [Unity hosting](Hist%C3%B3rico-Unity-hosting)
-- [Decisão de arquitetura](Hist%C3%B3rico-decis%C3%A3o-de-arquitetura)
-- [Avaliação da ponte e crash](Hist%C3%B3rico-avalia%C3%A7%C3%A3o-da-ponte-e-crash)
-- [Otimização da ponte](Hist%C3%B3rico-otimiza%C3%A7%C3%A3o-da-ponte)
-- [45 fps em tela de 90 Hz](Hist%C3%B3rico-FPS-45-em-tela-de-90-Hz)
-- [Fundo sumindo com nuvem de mod](Hist%C3%B3rico-fundo-sumindo-com-nuvem-de-mod)
-- [Travamento no save do mapa](Hist%C3%B3rico-travamento-no-save-do-mapa)
-- [Desempenho do loader](Hist%C3%B3rico-desempenho-do-loader)
+</details>
+
+<details>
+<summary><b>Intermediate</b></summary>
+
+- [Content loading](Content-Loading)
+- [Systems](Systems)
+- [Saving data](Saving-Data)
+- [Mod configs](Mod-Configs)
+- [Town NPCs](Town-NPCs)
+- [Bosses](Bosses)
+- [Biomes](Biomes)
+- [Mounts, pets and minions](Mounts-Pets-and-Minions)
+- [Damage classes](Damage-Classes)
+- [Chat commands](Chat-Commands)
+- [Achievements](Achievements)
+- [Title menu themes](Title-Menu-Themes)
+- [Touch buttons](Touch-Buttons)
+- [Networking](Networking)
+- [Cross-mod content](Cross-Mod-Content)
+
+</details>
+
+<details>
+<summary><b>Advanced</b></summary>
+
+- [Hooks](Hooks)
+- [`ref`, `out` and `Nullable`](Ref-Out-and-Nullable)
+- [Values and objects](Values-and-Objects)
+- [World generation](World-Generation)
+- [User interface](User-Interface)
+- [Drawing](Drawing)
+- [Screen effects](Screen-Effects)
+- [Invasions](Invasions)
+- [Dimensions](Dimensions)
+- [Performance](Performance)
+- [Under the hood](Under-the-Hood)
+
+</details>
+
+<details>
+<summary><b>Texture and font packs</b></summary>
+
+- [Making texture packs](Making-Texture-Packs)
+- [Making font packs](Making-Font-Packs)
+
+</details>
+
+<details>
+<summary><b>Reference</b></summary>
+
+- [API reference](API-Reference)
+  - [Items](API-Items)
+  - [NPCs](API-NPCs)
+  - [Projectiles](API-Projectiles)
+  - [Players, buffs and mounts](API-Players)
+  - [Tiles and world](API-Tiles)
+  - [Mods, systems and network](API-Systems)
+  - [Interface, input and config](API-Interface)
+  - [Talking to the game](API-Interop)
+  - [Everything else](API-Other)
+- [Bunny Loader vs tModLoader](Bunny-Loader-vs-tModLoader)
+- [Manifest reference](Manifest-Reference)
+- [Log messages](Log-Messages)
+- [Migrating from 0.3](Migrating-From-0.3)
+
+</details>
+
+<details>
+<summary><b>Contributing</b></summary>
+
+- [Contributing](Contributing)
+- [Building from source](Building-From-Source)
+- [Native core](Native-Core)
+- [Native hooks](Native-Hooks)
+- [Native content](Native-Content)
+- [Server join flow](Server-Join-Flow)
+- [C# hook cost](CSharp-Hook-Cost)
+- [Translating the app](Translating-the-App)
+- [Tools and tests](Tools-and-Tests)
+- [Releases and signing](Releases-and-Signing)
+
+</details>
