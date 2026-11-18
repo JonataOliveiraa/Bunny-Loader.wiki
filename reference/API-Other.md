@@ -1333,6 +1333,18 @@ Represents an informational display toggle typically provided by informational a
 | `InfoDisplay DepthMeter` | static property | **not here** | The game's displays are not exposed as objects here. |
 | `int Type` | property | **not here** | This is the internal ID of this InfoDisplay. Also serves as the index for `hideInfo`. |
 
+## JITWhenModsEnabledAttribute
+
+`class Terraria.ModLoader.JITWhenModsEnabledAttribute` : `MemberJitAttribute`
+
+Compiles a member ahead only when all the named mods are enabled. Put it on code that touches a mod that may be missing.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `string[] Names` | field | same | The mods that must be enabled. |
+| `new JITWhenModsEnabledAttribute(params string[] names)` | constructor | same | Creates an instance. |
+| `bool ShouldJIT(MemberInfo member)` | override | same | Whether all the named mods are enabled. |
+
 ## LeadingConditionRule
 
 `class Terraria.GameContent.ItemDropRules.LeadingConditionRule` : `NativeDropRule`
@@ -1460,6 +1472,16 @@ One of the game's damage classes. Reach it with `DamageClass.X`.
 | `StatInheritanceData GetModifierInheritance(DamageClass damageClass)` | override | same | This lets you define the classes that this `DamageClass` will benefit from (other than itself) for the purposes of stat bonuses, such as damage and crit chance. This is used to allow extensive specifications for what your damage class can and can't benefit from in terms of other classes' stat bonuses. |
 | `bool GetEffectInheritance(DamageClass damageClass)` | override | same | This lets you define the classes that this `DamageClass` will count as (other than itself) for the purpose of armor and accessory effects, such as Spectre armor's bolts on magic attacks, or Magma Stone's Hellfire debuff on melee attacks. For a more in-depth explanation and demonstration, see ExampleMod's ExampleDamageClass.cs This method is only meant to be overridden. Modders should call `CountsAsClass` to query effect inheritance. |
 
+## MemberJitAttribute
+
+`abstract class Terraria.ModLoader.MemberJitAttribute` : `Attribute`
+
+Base of the attributes that keep a member out of the compilation ahead of use.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool ShouldJIT(MemberInfo member)` | hook | same | Whether the member it marks is compiled ahead. |
+
 ## ModBackgroundStyle
 
 `abstract class Terraria.ModLoader.ModBackgroundStyle` : `ModType`
@@ -1527,6 +1549,16 @@ Correspond to `netMode` values.
 | `int MultiplayerClient` | const | same |  |
 | `int Server` | const | same |  |
 | `IdDictionary Search` | static field | **not here** | Not implemented. |
+
+## NoJITAttribute
+
+`class Terraria.ModLoader.NoJITAttribute` : `MemberJitAttribute`
+
+Leaves a class, method or property to be compiled at its first call.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool ShouldJIT(MemberInfo member)` | override | same | Always `false`. |
 
 ## NullAllowedAttribute
 
@@ -1691,6 +1723,16 @@ Reads a `PosData` array walking forward.
 | `new OrderedSparseLookupReader(PosData<T>[] data, bool hasEqualValueCompression)` | constructor | same | Creates an instance. |
 | `T Get(int x, int y)` | method | same | The value at a position. Positions must be read in order. |
 | `T Get(int pos)` | method | same | The value at a position. Positions must be read in order. |
+
+## PreJITFilter
+
+`class Terraria.ModLoader.PreJITFilter`
+
+Decides which members of a mod are compiled before their first call. Override `ShouldJIT` for other rules. **Phone:** The phone compiles them a little per frame from the title screen on, on the game thread, so a static initializer a method touches may run there.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool ShouldJIT(MemberInfo member)` | hook | same | Whether to compile this member ahead. By default, whether all its `MemberJitAttribute` agree. |
 
 ## PrefixCategory
 

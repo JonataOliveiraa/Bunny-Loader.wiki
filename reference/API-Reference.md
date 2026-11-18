@@ -137,7 +137,7 @@ The `tModLoader` column looks at signatures only. A member can be `same` and sti
 act differently on the phone, and an `only here` member can be a wrapper around
 something the PC game has under another shape, such as `GameList` for a `List<T>`.
 
-**601 classes, 5351 members:** 4311 the same as tModLoader or the PC game, 146 with a different signature, 566 only here, 328 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
+**605 classes, 5357 members:** 4319 the same as tModLoader or the PC game, 146 with a different signature, 566 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
 
 ## [Items](API-Items)
 
@@ -709,6 +709,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [ITree](API-Other#itree) | interface | yes | Common to mod trees and palm trees. |
 | [ImmunityCooldownID](API-Other#immunitycooldownid) | static class | yes | The kinds of immunity after a hit. |
 | [InfoDisplay](API-Other#infodisplay) | abstract class | yes | Represents an informational display toggle typically provided by informational accessories. |
+| [JITWhenModsEnabledAttribute](API-Other#jitwhenmodsenabledattribute) | class | yes | Compiles a member ahead only when all the named mods are enabled. |
 | [LeadingConditionRule](API-Other#leadingconditionrule) | class | yes | A condition with no drop, that leads a chain. |
 | [LegacyHairShaderData](API-Other#legacyhairshaderdata) | struct | yes | A hair dye made of a color method. |
 | [LegacyNameAttribute](API-Other#legacynameattribute) | class | yes | Allows for types to be registered with legacy/alias names for lookup via and similar methods. |
@@ -720,12 +721,14 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [MechBossSpawnersDropRule](API-Other#mechbossspawnersdroprule) | class | yes | The spawners of the mechanical bosses. |
 | [MeleeDamageClass](API-Other#meleedamageclass) | class | yes | One of the game's damage classes. |
 | [MeleeNoSpeedDamageClass](API-Other#meleenospeeddamageclass) | class | yes | One of the game's damage classes. |
+| [MemberJitAttribute](API-Other#memberjitattribute) | abstract class | yes | Base of the attributes that keep a member out of the compilation ahead of use. |
 | [ModBackgroundStyle](API-Other#modbackgroundstyle) | abstract class | yes | Base of the mod backgrounds. |
 | [ModSide](API-Other#modside) | enum | yes | A ModSide enum defines how mods are synced between clients and servers. |
 | [MultipliableFloat](API-Other#multipliablefloat) | struct | yes | A value that only multiplies, as in `StatModifier`. |
 | [NativeDropCondition](API-Other#nativedropcondition) | class | **no** | A condition of the mobile game, with a C# face. |
 | [NativeDropRule](API-Other#nativedroprule) | class | **no** | A rule of the mobile game, with a C# face. |
 | [NetmodeID](API-Other#netmodeid) | static class | yes | Correspond to `netMode` values. |
+| [NoJITAttribute](API-Other#nojitattribute) | class | yes | Leaves a class, method or property to be compiled at its first call. |
 | [NullAllowedAttribute](API-Other#nullallowedattribute) | class | yes | This attribute means the annotated item can possibly be null. |
 | [OneFromOptionsDropRule](API-Other#onefromoptionsdroprule) | class | yes | Drops one item from a list. |
 | [OneFromOptionsNotScaledWithLuckDropRule](API-Other#onefromoptionsnotscaledwithluckdroprule) | class | yes | Drops one item from a list, ignoring luck. |
@@ -739,6 +742,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [PosData](API-Other#posdata) | struct | yes | A value at a position, in a sorted array, for sparse data by tile. |
 | [PosData.OrderedSparseLookupBuilder](API-Other#posdataorderedsparselookupbuilder) | class | yes | Efficient builder for [] lookups covering the whole world. |
 | [PosData.OrderedSparseLookupReader](API-Other#posdataorderedsparselookupreader) | class | yes | Reads a `PosData` array walking forward. |
+| [PreJITFilter](API-Other#prejitfilter) | class | yes | Decides which members of a mod are compiled before their first call. |
 | [PrefixCategory](API-Other#prefixcategory) | enum | yes | The kind of item a prefix fits. |
 | [PrefixDefinition](API-Other#prefixdefinition) | class | yes | PrefixDefinition represents a Prefix identity. |
 | [ProjAIStyleID](API-Other#projaistyleid) | static class | yes | Values of `Projectile.aiStyle`. |
@@ -823,7 +827,6 @@ Public classes of tModLoader's mod API that Bunny Loader does not have. Names ar
 | `IO.UploadFile` | Part of tModLoader's mod browser. |
 | `IPylonTileEntity` | Mod pylons use `TEModdedPylon` directly. |
 | `InfoDisplayLoader` | Internal here. Mods subclass `InfoDisplay`. |
-| `JITWhenModsEnabledAttribute`, `MemberJitAttribute`, `NoJITAttribute`, `PreJITFilter` | tModLoader compiles mods at load time with the JIT. Here a mod's DLL runs on Mono with no such filters. |
 | `LocalizationLoader`, `LocalizationLoader.CommentedWscJsonObject`, `LocalizationLoader.LocalizationEntry`, `LocalizationLoader.LocalizationFile` | Internal here. Localization files load by themselves. |
 | `Logging`, `Logging.LogFile`, `Logging.QuietExceptionHandle` | tModLoader's log. Use `Mod.Logger`. |
 | `MapLegend` | Not implemented. Use `ModTile.AddMapEntry`. |

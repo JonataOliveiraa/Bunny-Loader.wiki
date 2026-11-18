@@ -42,7 +42,7 @@ A game table of assets, such as `TextureAssets.Item`.
 
 `enum ReLogic.Content.AssetRequestMode` · **only in Bunny Loader**
 
-Whether a request loads in the background or now.
+Whether a request loads in the background or now. **Phone:** For a mod's PNG, `AsyncLoad` decodes it on a background thread and uploads it within a frame budget, and `ImmediateLoad` on the game thread loads it at once.
 
 Values: `DoNotLoad`, `AsyncLoad`, `ImmediateLoad`
 
@@ -239,6 +239,8 @@ Mod is an abstract class that you will override. It serves as a central place fr
 | `ILog Logger` | property | same | A logger with this mod's name for easy logging. |
 | `string Folder` | property | **only here** | The folder of the installed pack. |
 | `ModAssets Assets` | property | differs | Provides access to assets (textures, sounds, shaders, etc) contained within this mod. The main usage is to call the method to retrieve an Asset<T> instance: Asset<Texture2D> balloonTexture = Mod.Assets.Request<Texture2D>("Content/Items/Armor/SimpleAccessory_Balloon"); Do not include the mod name in the Request method call, the path supplied should not include the mod name. This is different from using where the mod name is required. Read the Assets guide on the wiki for more information. tML: `AssetRepository Assets` |
+| `Assembly Code` | property | same | The mod's assembly. |
+| `PreJITFilter PreJITFilter` | property | same | Which members of this mod are compiled before their first call. |
 | `bool ContentAutoloadingEnabled` | property | same | Whether or not this mod will autoload content by default. Autoloading content means you do not need to manually add content through methods. |
 | `bool BackgroundAutoloadingEnabled` | property | same | Whether or not this mod will automatically add images in the "Backgrounds" folder as background textures to the game. This means you do not need to manually call `AddBackgroundTexture`. |
 | `bool CloudAutoloadingEnabled` | property | same | Whether or not this mod will automatically add images in the "Clouds" folder as clouds to the game. This means you do not need to manually call `AddCloudFromTexture` or make a `ModCloud` class to add them to the game, but they will have the default spawn chance and be counted as normal clouds if autoloaded in this manner. Defaults to true. |
@@ -265,7 +267,6 @@ Mod is an abstract class that you will override. It serves as a central place fr
 | `byte[] GetFileBytes(string name)` | method | same | Retrieves the contents of a file packaged within the .tmod file as a byte array. Should be used mainly for non- files. The `name` should be in the format of "Folders/FileNameWithExtension" starting from your mod's source code folder. Returns null if the file does not exist within the mod. A typical usage of this might be to load a text file containing structured data included within your mod. Make sure the txt file is UTF8 encoded and use the following to retrieve file's text contents: `string pointsFileContents = Encoding.UTF8.GetString(Mod.GetFileBytes("data/points.txt"));` |
 | `Stream GetFileStream(string name, bool newFileStream)` | method | same | Retrieve contents of files within the .tmod file. |
 | `List<string> GetFileNames()` | method | same | Retrieves the names of every file packaged into this mod. Note that this includes extensions, and for images the extension will always be `.rawimg`. |
-| `Assembly Code` | property | **not here** | The assembly code this is loaded when tModLoader loads this mod. Do NOT call `GetTypes` on this as it will error out if the mod uses the `ExtendsFromModAttribute` attribute to inherit from weakly referenced mods. Use `GetLoadableTypes` instead. |
 | `Version TModLoaderVersion` | property | **not here** | The version of tModLoader that was being used when this mod was built. |
 | `Asset<Texture2D> ModIcon` | property | **not here** | The icon for this mod, sourced from `icon.png`. Must be 80x80. |
 | `Asset<Texture2D> SmallModIcon` | property | **not here** | The small icon for this mod, sourced from `icon_small.png`. Must be 30x30. Will be null if a suitable icon doesn't exist. |
@@ -281,7 +282,6 @@ Mod is an abstract class that you will override. It serves as a central place fr
 | `short NetID` | property | **not here** | Internal here. |
 | `bool IsNetSynced` | property | **not here** | If true, this mod has a `NetID` assigned. This is mainly useful for checking if a `NoSync` mod is present on the server from a client to determine if a `ModPacket` can be sent to the server or not. |
 | `ModSourceBestiaryInfoElement ModSourceBestiaryInfoElement` | field | **not here** | Internal here. |
-| `PreJITFilter PreJITFilter` | property | **not here** | tModLoader compiles mods at load time with the JIT. Not used here. |
 | `void AddConfig(string name, ModConfig mc)` | method | **not here** | Configs are found by themselves. Use `ModContent.GetInstance<T>()`. |
 | `bool HasAsset(string assetName)` | method | **not here** | Not implemented. Use `ModContent.HasAsset`. |
 | `bool RequestAssetIfExists<T>(string assetName, out Asset<T> asset)` | method | **not here** | Not implemented. Use `ModContent.RequestIfExists`. |
