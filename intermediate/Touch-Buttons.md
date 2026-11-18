@@ -42,6 +42,7 @@ only the phone needs:
 | Property | What it does |
 | --- | --- |
 | `Icon` | the icon's path in the mod; by default `Assets/TouchButtons/<Name>.png`, then the mod's icon |
+| `Animation` | a `DrawAnimation` that turns the icon into an animated one (see below); `null` shows the whole image |
 | `Label` | a `Func<string>` for a name that changes |
 | `Visible` | a `Func<bool>`; `false` hides the button from the screen |
 | `Enabled` | a `Func<bool>`; `false` greys it out and it does not press |
@@ -53,6 +54,37 @@ ModTouchButton dash = TouchButtonLoader.RegisterButton(Mod, "Dash");
 dash.OnPress = player => player.velocity.X = 12 * player.direction;
 dash.Enabled = () => !Main.LocalPlayer.mount.Active;
 ```
+
+### Animated icon
+
+An animated icon is drawn like an animated item: the frames go one under the
+other in a single image, each followed by 2 empty pixels. A 48×48 icon with 16
+frames is an image 48 wide and 16 × 50 = 800 tall. Give the button a
+`DrawAnimationVertical` with the time of each frame in ticks (60 ticks are one
+second) and the number of frames, in `SetStaticDefaults`:
+
+```csharp
+public class SpinnerSystem : ModSystem
+{
+    public static ModTouchButton Spinner { get; private set; }
+
+    public override void Load() => Spinner = TouchButtonLoader.RegisterButton(Mod, "Spinner");
+
+    public override void SetStaticDefaults() => Spinner.Animation = new DrawAnimationVertical(3, 16);
+}
+```
+
+The animation runs on its own while the button is on the screen, in the
+controls editor too, at the same speed on any frame rate. The button shows one
+frame at a time, at the size of a whole icon, and the joystick does the same.
+`pingPong: true` plays the frames forwards and back, and
+`NotActuallyAnimating = true` stops it on the frame it is in.
+
+Example: `ExampleAnimatedButton` in
+`samples/ExampleModCSharp/Common/Systems/TouchButtonSystem.cs`, with its
+loading circle in `Assets/TouchButtons/ExampleAnimatedButton.png` (16 frames).
+`Common/Players/ExampleTouchButtonPlayer.cs` stops and starts it when it is
+tapped.
 
 ## `ModTouchJoystick`
 

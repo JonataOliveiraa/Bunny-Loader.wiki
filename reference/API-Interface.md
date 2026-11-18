@@ -563,6 +563,7 @@ A button on the screen, placed by the player in the game's controls editor. A `M
 | `string Name` | property | **only here** | The button's name. |
 | `string FullName` | property | **only here** | `Mod/Name`. |
 | `string Icon` | property | **only here** | The icon's path, or null for the default. |
+| `DrawAnimation Animation` | property | **only here** | Turns the icon into a vertical sprite sheet, like an animated item. Null shows the whole image. See [Touch buttons](Touch-Buttons). |
 | `Func<string> Label` | property | **only here** | The button's name in the editor list. |
 | `Func<bool> Visible` | property | **only here** | Whether it shows now. Null always shows. |
 | `Func<bool> Enabled` | property | **only here** | Whether it reacts now. Null always reacts. |
