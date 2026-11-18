@@ -138,13 +138,19 @@ The same path gives back the same `Asset`. A missing PNG throws right at the
 request; `Mod.Assets.HasAsset<Texture2D>(path)` and
 `ModContent.HasAsset("MyMod/...")` ask first.
 
-**The texture loads on the game thread only.** The game's engine (Unity)
-kills the app when a texture is created anywhere else, and mods load on
-another thread. So a request made in `Load` stays `NotLoaded`, and the
-texture loads the first time something reads `Value` (or calls `Wait()`) on
-the game thread: in `SetStaticDefaults`, `PostSetupContent`, a hook or a draw
-call. Reading `Value` in `Load` throws an `InvalidOperationException` that
-says so. Keep the `Asset` from `Load` in a field, and read `Value` later:
+**When does the texture load?** As in tModLoader, the request starts it.
+With the default mode, `AsyncLoad`, the PNG is decoded on a background thread
+and handed to the game a little each frame, so by the time your mod draws it,
+it is usually there. `AssetRequestMode.ImmediateLoad` loads it before the
+request returns when you ask on the game thread (`SetStaticDefaults`,
+`PostSetupContent`, a hook); from `Load` it starts like `AsyncLoad`.
+`DoNotLoad` waits for the first `Value`, and `IsLoaded` tells you whether it
+arrived. The texture itself is created on the game thread only, because the
+game's engine (Unity) kills the app when a texture is made anywhere else, and
+mods load on another thread. So `Value` on the game thread waits for the
+texture if it is not ready yet, and `Value` in `Load` throws an
+`InvalidOperationException` that says so. Request in `Load`, keep the `Asset`
+in a field, and read `Value` when you draw:
 
 ```csharp
 public static Asset<Texture2D> Glow;
@@ -155,6 +161,10 @@ public override void Load() => Glow = Mod.Assets.Request<Texture2D>("Content/Ite
 Texture2D texture = Glow.Value;
 int width = texture.Width;
 ```
+
+A request made inside a draw call works too, but then the first frame that
+draws it waits for the PNG. Requesting early is what keeps the first boss
+fight or the first swing of a weapon smooth.
 
 For now only `Texture2D` can be requested (sounds, effects and fonts come
 with their loaders), and a game image that the mobile version does not have

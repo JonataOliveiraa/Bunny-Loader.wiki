@@ -410,6 +410,45 @@ number.
   `JitStart()` in `Host.Initialize` and `JitDump()` at the end of
   `ContentReady`. `jitreport.py` reads the `files/jitprof.txt` it writes.
 
+## The first use of a texture, a sound or a method (2026-11-18)
+
+A log of a large mod on a phone showed a hitch the first time a boss, an item
+or a sound came up, even though the mod preloaded its assets. Three costs
+landed on the game thread at that first use. A mod texture was only read at
+its first `Value`: `Request` ignored its `AssetRequestMode`, and Unity's
+`LoadImage` then decoded the PNG into a texture with mipmaps, 3 to 64 ms each.
+A new mod sound read its length with `MediaMetadataRetriever` on the calling
+thread, which put up to about 100 ms on one frame. And Mono compiled each
+method at its first call, about 0.38 ms per method on that phone: the first
+hit on the boss took 85 ms, the following ones 8 ms.
+
+Textures now go through `content/common/ModTextures.cpp`. A request queues the
+PNG for two low-priority decoding threads (our own decoder on the system zlib,
+`PngDecode.cpp`), and the game thread uploads the pixels within a frame budget
+from `tickContentReady`: 10 ms while loading, 6 ms in the menu, 1.5 ms in the
+world. The game's IL2CPP has no `LoadRawTextureData` or `SetPixels32`, so the
+pixels are copied into `GetWritableImageData` and sent with `Apply`, without
+mipmaps, as tModLoader does on the PC. `adb shell setprop debug.bl.texcheck 1`
+compares every upload with `LoadImage`; the PNG formats of the `csprejit` test
+and the 178 textures ExampleModCSharp loads came out the same, byte for byte.
+On MuMu, ExampleModCSharp's 175 textures (25.5 MB) took 67 ms of uploads in
+all. Sound lengths are now read on their own thread.
+
+Mod methods are compiled ahead by `Terraria/ModLoader/Core/PreJit.cs`, the way
+tModLoader compiles mods while loading: overrides of the loader's hooks first,
+then the rest, then the loader methods each one calls, read from its IL.
+`PreJITFilter`, `[NoJIT]` and `[JITWhenModsEnabled]` work as in tModLoader.
+Two facts about Mono decided where this runs. `RuntimeHelpers.PrepareMethod`,
+which tModLoader uses, compiles nothing here, while
+`RuntimeMethodHandle.GetFunctionPointer` does. And compiling a method runs the
+static constructors of the `beforefieldinit` classes it touches, on the
+compiling thread. A background thread would run a mod's static initializers
+away from the game thread, so the work is cut into slices on the game thread,
+through `NativeApi.OnFrame`, from the title screen on. On MuMu,
+ExampleModCSharp's 3302 methods and the 2648 loader methods they call took 343
+frames, all on the title screen. The log says `pre-JIT: ...` when it is done,
+and `mod textures: ...` after the first batch of textures.
+
 ## Against the engine of 0.3.3
 
 Measured on the same phone on 2026-11-03: see
