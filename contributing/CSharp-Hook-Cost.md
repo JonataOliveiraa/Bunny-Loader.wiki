@@ -425,8 +425,8 @@ hit on the boss took 85 ms, the following ones 8 ms.
 Textures now go through `content/common/ModTextures.cpp`. A request queues the
 PNG for two low-priority decoding threads (our own decoder on the system zlib,
 `PngDecode.cpp`), and the game thread uploads the pixels within a frame budget
-from `tickContentReady`: 10 ms while loading, 6 ms in the menu, 1.5 ms in the
-world. The game's IL2CPP has no `LoadRawTextureData` or `SetPixels32`, so the
+from `tickContentReady`: 10 ms while loading, 8 ms in the menu, 50 ms on the
+screen that loads a world, 1 ms in the world. The game's IL2CPP has no `LoadRawTextureData` or `SetPixels32`, so the
 pixels are copied into `GetWritableImageData` and sent with `Apply`, without
 mipmaps, as tModLoader does on the PC. `adb shell setprop debug.bl.texcheck 1`
 compares every upload with `LoadImage`; the PNG formats of the `csprejit` test
@@ -447,7 +447,32 @@ away from the game thread, so the work is cut into slices on the game thread,
 through `NativeApi.OnFrame`, from the title screen on. On MuMu,
 ExampleModCSharp's 3302 methods and the 2648 loader methods they call took 343
 frames, all on the title screen. The log says `pre-JIT: ...` when it is done,
-and `mod textures: ...` after the first batch of textures.
+with how many of its frames fell in a world and what they cost, and
+`mod textures: ...` after the first batch of textures.
+
+A large mod tested on a phone showed the other side: entering a world quickly
+left the work running for about 50 s of play, and the update rose from about
+4 ms to 10 to 14 ms per frame. Three changes followed. The budget leans on the
+screens where it costs nothing (more in the menu, 50 ms while a world loads)
+and drops to 1 ms in the world, where a method is only started if the running
+average says it fits. The list of methods is built one type per step, so the
+reflection no longer runs for long stretches between two checks of the clock.
+And the reflection itself got lighter: the default filter only reads the JIT
+attributes of members that have one, and an IL token already seen is not
+resolved again. With that mod on MuMu and the quickest way into a world, the
+10561 frames that fell in the world cost 1.06 ms each, the worst 58 ms (one
+large method, which cannot be split). On a Galaxy A15 the same mod's 16752
+methods and the 3775 loader methods they call took 344 frames, all before the
+world.
+
+The same mod showed one more cost that only looked like a texture problem.
+Every draw asked `ModContent.RequestIfExists` for a premultiplied copy of the
+texture, which almost never exists, and the answer was never kept: each call
+made two `File.Exists`, 94 µs on MuMu. A mod's files do not change while the
+game runs, so `ModAssets` now keeps the path it found (or that there is none)
+and `ModContent.HasAsset` keeps its answer, which brings the call down to about
+0.3 µs. Game images are only remembered when asked on the game thread, the
+only place where the check can work.
 
 ## Against the engine of 0.3.3
 
