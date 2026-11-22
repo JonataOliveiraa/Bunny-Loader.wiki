@@ -301,6 +301,58 @@ bl.catalogClientId=Iv23li...
 gradle :catalog:testDebugUnitTest :catalog:assembleDebug
 ```
 
+### Precompiled mod code
+
+Big mods spend most of their start compiling: Mono turns each method into
+machine code the first time it runs. The catalog can carry that code already
+compiled (Mono AOT for arm64), one file per mod, so the phone skips the work.
+[`mods/aot_build.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/mods/aot_build.py)
+builds those files on the PC and publishes them.
+
+Why one set per release? A precompiled file checks the identity of every
+assembly it was compiled against, `BunnyLoader.dll` included. Every APK carries
+`assets/dotnet/aot-key.txt`, written by Gradle: the first 16 hex digits of the
+SHA-256 of `BunnyLoader.dll` and the Mono version, like
+`dc5e6e32d267ee2b-10.0.14`. A build with another `BunnyLoader.dll` has another
+key and needs its own set; until it exists, the mods fall back to compiling on
+the phone, and nothing breaks.
+
+The script takes `BunnyLoader.dll` and the base library from the APK you pass,
+downloads the catalog packages listed in `store/index.json` of the catalog
+clone (cached in `build/aot/packages/`), compiles the mods that ship as source
+with the same compiler the phone uses (the `.dll` comes out byte for byte the
+same), and runs `mono-aot-cross` from the NuGet package
+`Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64` (the version
+matches the runtime and its SHA-256 is pinned in the script), then the NDK
+`clang` and `ld.lld`. The output lands in `build/aot/<key>/`: one
+`<Mod>-<dll hash>.dll.so.gz` per mod and `<key>.json`, the list the app reads.
+
+```bash
+python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk                  # builds only
+python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --publish --dry-run
+python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --publish        # Release aot-<key> + store/aot/<key>.json
+python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --reuse --publish # publishes what is already built
+python tools/mods/aot_build.py --no-store --pack path/to/Mod.bl                 # one local mod, for tests
+```
+
+`--publish` uses the catalog clone's own `publish.py` (same token, the noreply
+address on the commit, the same checks before pushing) and only ever sends
+catalog mods, so it refuses `--pack`. All 52 catalog mods build in about
+12 minutes, 6.5 MB packed; most of that time is compiling the source mods.
+
+On the phone, the launcher does the rest on its own, on resume and after
+every package scan ([`AotImages.kt`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/kotlin/dev/bunnyloader/game/AotImages.kt)):
+it reads `store/aot/<key>.json`, hashes each installed mod's `.dll`, downloads
+the file made for that exact hash from the Release, checks its SHA-256 and
+keeps it in `files/aot/<key>/`, deleting other keys. The game registers those
+files with `mono_aot_register_module` before Mono starts. The log says
+`dotnet: N AOT image(s) registered from ...`.
+
+To test without publishing, put the contents of `build/aot/<key>/` in
+`Android/data/<package>/files/aotstore/` on the phone: a debug build reads the
+list and the files from there instead of the internet. Delete the folder when
+you are done.
+
 ## Tests
 
 The tests are **C# mods**: each folder in [`tests/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/tests) installs into the

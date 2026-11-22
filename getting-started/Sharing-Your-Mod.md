@@ -132,6 +132,13 @@ Remember that a mod runs code inside the game, and Bunny Loader says so to
 every player who imports one, so be clear about what yours does and only ever
 put in it what you say.
 
+Mods in the app's own catalog also open faster. For every Bunny Loader
+release, the catalog keeps a precompiled copy of each catalog mod's code, and
+the launcher quietly downloads the copy made for the exact `.dll` you have.
+A mod shared any other way works just the same; its code is simply compiled
+on the phone while the game starts, as it always was. Either way there is
+nothing to change in your project.
+
 Multiplayer takes care of itself: when a player joins a game hosted with your
 mod, Bunny Loader offers them the host's mods to download.
 

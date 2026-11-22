@@ -31,6 +31,20 @@ carries.
 `versionCode` is the number of commits on the branch, so each new build can
 update the previous one.
 
+What else does a release need? The precompiled code of the catalog mods. It
+only works with the exact `BunnyLoader.dll` it was built against, so a build
+that changes the C# API leaves every catalog mod compiling on the phone again:
+nothing breaks, the game just starts slower. Once the APK is final, build and
+publish the new set from that APK (about 12 minutes, most of it compiling the
+mods that ship as source):
+
+```bash
+python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --publish
+```
+
+[Precompiled mod code](Tools-and-Tests#precompiled-mod-code) explains what
+it builds and what it checks.
+
 <!-- nav -->
 
 ---

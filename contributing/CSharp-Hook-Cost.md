@@ -381,9 +381,7 @@ reports about 10700 methods and 3.2 to 3.8 s of JIT.
 
 - 7.9 s of JIT remain on MuMu, 2.9 s of it in the base library, and about 2.5 s
   on the phone by the same `JitInfo` count at the end of `LoadMod`. Only
-  precompiling would remove it: Mono AOT, with the package
-  `Microsoft.NETCore.App.Runtime.AOT.win-x64.Cross.android-arm64` 10.0.14.
-  Not tried; it adds a build step and grows the APK.
+  precompiling removes it: see [precompiled code](#precompiled-code-mono-aot-2026-11-22).
 - `Layouts.Verify` runs on every boot, about 0.2 s in `StructLayouts..cctor`.
 - The first time a mod compiles on the device costs about 77 s on MuMu on top
   of this (332 files, 21294 lines). The title came up at 109 s in that run. On
@@ -473,6 +471,60 @@ game runs, so `ModAssets` now keeps the path it found (or that there is none)
 and `ModContent.HasAsset` keeps its answer, which brings the call down to about
 0.3 µs. Game images are only remembered when asked on the game thread, the
 only place where the check can work.
+
+## Precompiled code (Mono AOT, 2026-11-22)
+
+After the texture work, about 70% of the black screen between the end of the
+logo and the title was Mono compiling: with Thorium, Consolaria and Split on a
+Galaxy A15, 29.4 thousand methods and 7.3 to 8.4 s of `JitInfo` time. Mono can
+load code compiled ahead of time instead, and the runtime already runs in the
+mode that allows it (`MONO_AOT_MODE_NORMAL`): it uses a precompiled method when
+there is one and compiles the rest. Precompiling does not change when static
+constructors run, so the rule about the game thread above still holds.
+
+Which code matters? A JIT recorder answered that (`setprop debug.bl.jitprofile 1`
+writes every compilation, with its assembly and self time, to
+`logs/jitprofile.txt`; `2` also turns on Mono's own AOT log in logcat). Most of
+the loader's and the base library's compilation happens while the logo is
+still up, where nobody waits for it. The black screen is the mods' own code,
+plus Mono resolving their references into the thousands of nested hook classes
+of `BunnyLoader.dll`. The phone, same APK, warm starts:
+
+| Three mods | Title | Black screen | Methods compiled before the title |
+|---|--:|--:|--:|
+| Nothing precompiled | 23.0 to 25.1 s | 7.1 to 8.1 s | 29.4 k |
+| Loader and base library only | 22.3 to 23.3 s | 7.1 to 7.4 s | 19.3 k |
+| Mods only | 20.6 to 20.9 s | 5.0 to 5.4 s | 15.5 k |
+| Both | 19.7 to 19.8 s | 4.9 to 5.0 s | 5.5 k |
+
+With Thorium alone, both together took the title from 17.2 to about 16 s and
+the black screen from 3.4 to 2.0 to 2.3 s. The pre-JIT that runs after the
+title dropped to 79 ms of compilation.
+
+So the mods are what pays, and they are also the hard part: a precompiled file
+checks the identity of every assembly it depends on, and a mod depends on
+`BunnyLoader.dll`, which changes with every release. The phone cannot build the
+files itself either: the runtime has the AOT compiler inside (`mono_main
+--aot`), but it only writes assembly text, and there is no assembler or linker
+on the device. The catalog builds them on the PC, once per release, and the
+launcher downloads them ([precompiled mod code](Tools-and-Tests#precompiled-mod-code)).
+The loader and the base library are not precompiled in the APK: about 32 MB on
+disk (6.4 MB packed in the APK) for roughly one second, almost all of it during
+the logo.
+
+Three details cost time to find:
+
+- `ld.lld` must link with `--no-relax`. Without it, it rewrites the `adrp`
+  and `add` of the PLT entries into `adr`, and Mono, which patches those
+  entries at run time, aborts with an assertion in `tramp-arm64.c`.
+- A mod's `.dll` lives on shared storage, where nothing can be loaded as code,
+  so the file can't sit next to it as Mono expects (`<dll>.so`). Mods are
+  compiled with the `static` option, which exports
+  `mono_aot_module_<name>_info`; the game opens the file with `dlopen` and
+  hands that symbol to `mono_aot_register_module` before `mono_jit_init`.
+- An `.aotprofile` for the loader (`profile=...,profile-only`, since all of
+  `BunnyLoader.dll` would be enormous) needs the full chain of nested classes,
+  like `Terraria.On_Main/__H38152/<>c`, or those methods quietly stay out.
 
 ## Against the engine of 0.3.3
 
