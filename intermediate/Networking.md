@@ -38,7 +38,7 @@ public override void HandlePacket(BinaryReader reader, int whoAmI)
   read in the same order.
 - `whoAmI` is the sender: on the server, the client's player index; on a
   client, `256` (the server).
-- `Send()` in single player throws. A packet holds at most 65,000 bytes.
+- `Send()` in single player throws. A packet holds at most 32,000 bytes; a larger one throws, because the game drops messages above 32 KB.
 - A packet for a mod that the other side does not have is dropped, with a
   line in the log.
 

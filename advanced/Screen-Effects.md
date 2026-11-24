@@ -11,7 +11,9 @@ are two layers:
 - **Bunny Loader's effects** (`BunnyLoader.ModScreenEffect` and the other
   `Screen*` classes), for everything else. tModLoader has no counterpart: on
   the PC a mod ships an HLSL `Effect`; the phone runs Unity and cannot compile
-  one, so Bunny Loader draws GLSL with its own renderer.
+  one, so Bunny Loader draws GLSL with its own renderer. A compiled HLSL
+  effect (`.fxc`) can still be used as a screen effect: see
+  [Compiled HLSL effects](#can-i-use-a-compiled-hlsl-effect-fxc).
 
 ```csharp
 using BunnyLoader;
@@ -44,9 +46,10 @@ as in tModLoader. Differences from the PC:
 
 - Game objects are created with `New`, not `new`:
   `Filter.New(ScreenShaderData.New("FilterMiniTower"), EffectPriority.High)`.
-- A mod's own HLSL (`new ScreenShaderData(ModContent.Request<Effect>(...))`) and
-  a mod's own `CustomSky` subclass do not exist on mobile: use a
-  `ModScreenEffect`.
+- `new ScreenShaderData(ModContent.Request<Effect>(...))` with a mod's own
+  effect and a mod's own `CustomSky` subclass do not exist on mobile. The
+  same `.fxc` runs through an `FxcScreenEffect` instead (see
+  [Compiled HLSL effects](#can-i-use-a-compiled-hlsl-effect-fxc)).
 - Extra activation arguments (`Activate(name, pos, args)`) are refused.
 - The mobile game draws its filters through Unity's post-processing, which
   the MuMu emulator does not show. Skies draw everywhere.
@@ -219,6 +222,132 @@ each other.
 Shaders from code: `ScreenGraphics.Shader.FromSource(glsl, name)` or
 `ScreenGraphics.Shader.FromFile(Mod, "Content/Effects/Rift.frag")`.
 
+## Can I use a compiled HLSL effect (`.fxc`)?
+
+> [!NOTE]
+> `.fxc` support is a first version (Bunny Loader 0.5.12-beta). Only screen
+> effects work, it was tested on the emulator before reaching phones, and
+> `FxcEffect` and `FxcScreenEffect` may still change. Report what breaks.
+
+Yes, as a screen effect. tModLoader mods ship their shaders as `.fxc` files:
+HLSL compiled on Windows by `fxc` with the `fx_2_0` profile. Bunny Loader reads
+the same file on the phone with [MojoShader](https://github.com/icculus/mojoshader),
+turns the pass's pixel shader into GLSL ES and draws it with the renderer
+every other screen effect uses. Pixel shaders `ps_2_0` and `ps_3_0` work, and
+the parts `fxc` moves out of the shader into a *preshader* (math that only
+depends on parameters, such as `uTime % 4`) run on the CPU before each draw.
+
+<p align="center"><img src="images/game/fxc-boss-aura.webp" alt="The Example Mod's Minion Boss in its second stage, with rings leaving it and the world tinted purple by a .fxc screen effect" width="420"></p>
+
+<p align="center"><sub>The Example Mod's Minion Boss aura, an <code>.fxc</code> compiled from HLSL, on the phone.</sub></p>
+
+The shader is written exactly as for a tModLoader screen filter. `uImage0` is
+the screen, the coordinates come in through `TEXCOORD0` with (0, 0) at the
+**top-left**, and the parameters have tModLoader's names:
+
+```hlsl
+sampler uImage0 : register(s0);
+float3 uColor;
+float uOpacity;
+float uProgress;
+float2 uScreenResolution;
+float2 uScreenPosition;
+float2 uTargetPosition;
+float uRingWidth;
+
+float4 Shockwave(float2 coords : TEXCOORD0) : COLOR0
+{
+    float2 target = (uTargetPosition - uScreenPosition) / uScreenResolution;
+    float2 d = coords - target;
+    d.x *= uScreenResolution.x / uScreenResolution.y;
+    float ring = saturate(1 - abs(length(d) - uProgress * 0.6) / uRingWidth);
+    float4 color = tex2D(uImage0, coords - normalize(d) * ring * 0.04);
+    color.rgb = lerp(color.rgb, dot(color.rgb, float3(0.3, 0.59, 0.11)) * uColor, uOpacity);
+    return color;
+}
+
+technique Technique1
+{
+    pass Shockwave
+    {
+        PixelShader = compile ps_2_0 Shockwave();
+    }
+}
+```
+
+Compile it on a Windows PC with the `fxc.exe` of the Windows SDK (for example
+`C:\Program Files (x86)\Windows Kits\10\bin\10.0.19041.0\x64\fxc.exe`)
+and put the `.fxc` in the mod; the phone does not compile `.fx` source:
+
+```
+fxc /T fx_2_0 /Fo Effects/Shockwave.fxc Shockwave.fx
+```
+
+On the C# side, extend `FxcScreenEffect`, a `ModScreenEffect` that loads the
+effect, picks the pass and fills the parameters the way the game's
+`ScreenShaderData.Apply` does before every draw:
+
+```csharp
+using BunnyLoader;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+
+namespace MyMod.Content.Effects;
+
+public class ShockwaveFilter : FxcScreenEffect
+{
+    public override void SetDefaults()
+    {
+        Effect = FxcEffect.Load(Mod, "Effects/Shockwave");
+        PassName = "Shockwave";
+        Duration = 90;
+        Color = new Color(255, 210, 150);
+        ShaderOpacity = 0.7f;
+    }
+
+    public override void SetParameters(FxcEffect effect) => effect.SetValue("uRingWidth", 0.06f);
+}
+```
+
+`ScreenEffects.Spawn<ShockwaveFilter>(npc.Center)` then plays it like any
+other effect. `FxcEffect.Load` keeps one effect per file, so calling it in
+`SetDefaults` (which runs at registration and on every spawn) is fine, and it
+converts every pass at once: a pass that cannot be used is logged with the
+file name, and a wrong `PassName` throws as soon as it is set. These are the
+parameters an `FxcScreenEffect` fills; a parameter the shader does not declare
+is skipped:
+
+| Parameter | Value |
+|---|---|
+| `uColor` | `Color` (white when null) |
+| `uSecondaryColor` | `SecondaryColor` (white) |
+| `uOpacity` | `ShaderOpacity` × the fades (`Opacity`) |
+| `uIntensity` | `Intensity` |
+| `uProgress` | `ShaderProgress`, or `Progress` (0 to 1 over `Duration`) |
+| `uTime` | `Main.GlobalTimeWrappedHourly` |
+| `uTargetPosition` | `Center`, or the middle of the screen |
+| `uScreenPosition`, `uScreenResolution` | The game's unscaled screen position and size |
+| `uDirection`, `uImageOffset` | `Direction` (0, 1) and `ImageOffset` |
+| `uZoom` | `Main.GameViewMatrix.RenderZoom` |
+| `uSceneSize`, `uSceneOffset`, `uImageSize0` | The screen size, (0, 0), the screen size |
+| `uImage1..3`, `uImageSize1..3` | `Images[1..3]` (a `ScreenGraphics.Texture` or target) and its size |
+
+Anything else goes in `SetParameters`, which runs right before the draw.
+`FxcEffect` can also be used directly: `Passes`, `Parameters`, `Has(name)`,
+`SetValue(name, ...)` (`float`, `int`, `bool`, `Vector2/3/4`, `Color`,
+`float[]`, `Vector2[]`; arrays of `float2`/`float3` are padded to registers
+for you), `Shader(pass)` for a `cmd.DrawShader`, `Commit(pass)` for the
+`ps_uniforms_vec4` array the converted shader reads, and `Source(pass)` to see
+the GLSL. `/fx reload` and `ScreenEffects.HotReload` re-read a changed `.fxc`
+too, and effects already playing pick up the new version.
+
+What does not work yet: shaders on sprites (dyes with a mod effect,
+`MiscShaderData`, `SpriteBatch.Begin(..., effect)`), vertex shaders, integer
+and bool registers, passes that choose their shader through a preshader,
+`.xnb` effects, `.fx` source, and tModLoader's
+`ScreenShaderData(Request<Effect>)` and `Filters.Scene` path for a mod effect
+(use an `FxcScreenEffect`).
+
 ## Draw steps: `cmd`
 
 `Draw(ScreenCommands cmd)` records steps; they run in order after every effect
@@ -283,7 +412,7 @@ gameplay depend on seeing one.
 **`/fx` in the chat**: `list`, `spawn <Effect> [radius] [ticks]`, `kill
 [key|Effect]`, `reload` (re-reads every `.frag`), `watch` (re-reads them every
 half second), `debug` (outlines of every step and a cost panel), `on`, `off`,
-`stats`. From code: `ScreenEffects.HotReload`, `ScreenEffects.Reload()`,
+`stats`. `reload` and `watch` re-read changed `.fxc` effects as well. From code: `ScreenEffects.HotReload`, `ScreenEffects.Reload()`,
 `ScreenEffects.Debug`, `ScreenEffects.Stats`.
 
 ## Cost
@@ -302,6 +431,7 @@ repeating ones.
 | [`ExampleLastPrism`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Items/Weapons/ExampleLastPrism.cs), [`ExampleLastPrismHoldout`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Projectiles/ExampleLastPrismHoldout.cs), [`ExampleLastPrismBeam`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Projectiles/ExampleLastPrismBeam.cs) | tModLoader's Last Prism. Where tModLoader queues ripples on the `WaterDistortion` filter, the beam keeps a `Ripple` where it hits; the beam body is one stretched draw instead of `Utils.DrawLaser`. |
 | [`ExampleRiftStaff`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Items/Weapons/Magic/ExampleRiftStaff.cs), [`ExampleRiftProjectile`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Projectiles/ExampleRiftProjectile.cs) | A projectile that carries its effect and, on death, closes it and fires a `Shockwave`, a `Flash` and a `ChromaticAberration`. |
 | [`ExampleRiftEffect`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Effects/ExampleRiftEffect.cs) + [`.frag`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Effects/ExampleRiftEffect.frag) | A mod effect with its own shader, a uniform animated by a `Tween`, and distortion. `/fx spawn examplerifteffect`. |
+| [`ExampleBossAuraEffect`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Effects/ExampleBossAuraEffect.cs) + [`.fx`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Content/Effects/ExampleBossAura.fx), [`ExampleBossAuraSystem`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Common/Systems/ExampleBossAuraSystem.cs) | An `FxcScreenEffect`: the Minion Boss's aura, compiled from HLSL to `.fxc`. Rings leave the boss and the world loses its color as the boss gets hurt; red in its second stage. |
 | [`ExampleLowLifePlayer`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Common/Players/ExampleLowLifePlayer.cs) | A `ModPlayer` that tints the screen edges below 25% life and fades the tint out when healed. |
 
 <!-- nav -->
