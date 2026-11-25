@@ -802,6 +802,26 @@ If present, this data will be presented as a drop down. Currently only affects e
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 
+## EffectParameterCollection
+
+`struct Microsoft.Xna.Framework.Graphics.EffectParameterCollection` · **only in Bunny Loader**
+
+An effect's parameters, by index or by name.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `EffectParameter this[int index]` | indexer | XNA | Reads or writes one entry. |
+
+## EffectPassCollection
+
+`struct Microsoft.Xna.Framework.Graphics.EffectPassCollection` · **only in Bunny Loader**
+
+An effect's passes, by index or by name.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `EffectPass this[int index]` | indexer | XNA | Reads or writes one entry. |
+
 ## Entity
 
 `struct Terraria.Entity`
@@ -1482,6 +1502,28 @@ Base of the attributes that keep a member out of the compilation ahead of use.
 |---|---|---|---|
 | `bool ShouldJIT(MemberInfo member)` | hook | same | Whether the member it marks is compiled ahead. |
 
+## MiscShaderData
+
+`struct Terraria.Graphics.Shaders.MiscShaderData`
+
+A named shader for any sprite: `GameShaders.Misc[name].Apply()` in an `Immediate` batch. The constructor takes a mod's `Asset<Effect>`.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new MiscShaderData(Asset<Effect> shader, string passName)` | constructor | **only here** | Creates an instance. |
+
+## MiscShaderDictionary
+
+`class Terraria.Graphics.Shaders.MiscShaderDictionary` · **only in Bunny Loader**
+
+`GameShaders.Misc`: the named shaders, with the indexer, `ContainsKey` and `TryGetValue` of tModLoader's `Dictionary<string, MiscShaderData>`.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `MiscShaderData this[string key]` | indexer | **only here** | Reads or writes one entry. |
+| `bool ContainsKey(string key)` | method | **only here** | Whether there is an entry for this key. |
+| `bool TryGetValue(string key, out MiscShaderData value)` | method | **only here** | Reads an entry if there is one. |
+
 ## ModBackgroundStyle
 
 `abstract class Terraria.ModLoader.ModBackgroundStyle` : `ModType`
@@ -1902,6 +1944,17 @@ What a slime carries inside.
 The slope of a tile.
 
 Values: `Solid`, `SlopeDownLeft`, `SlopeDownRight`, `SlopeUpLeft`, `SlopeUpRight`
+
+## SpriteBatch
+
+`struct Microsoft.Xna.Framework.Graphics.SpriteBatch` · **only in Bunny Loader**
+
+What Bunny Loader adds to the sprite batch.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
+| `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect, GameNullable<Matrix> transformMatrix)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
 
 ## SpriteFrame
 

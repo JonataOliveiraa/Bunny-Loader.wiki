@@ -160,6 +160,16 @@ Any object of the game, as a pointer. `IsNull` says if it is empty.
 | `int GetHashCode()` | override | **only here** | The hash of this value. |
 | `string ToString()` | override | **only here** | The text form of this value. |
 
+## GameShaders
+
+`struct Terraria.Graphics.Shaders.GameShaders`
+
+The game's shader tables: `Armor`, `Hair` and `Misc`.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `MiscShaderDictionary Misc` | static property | differs | The named `MiscShaderData`, by key. tML: `Dictionary<string, MiscShaderData> Misc` |
+
 ## GameString
 
 `struct BunnyLoader.Interop.GameString` : `IGameObject` · **only in Bunny Loader**

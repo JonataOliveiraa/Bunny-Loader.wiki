@@ -225,11 +225,12 @@ Shaders from code: `ScreenGraphics.Shader.FromSource(glsl, name)` or
 ## Can I use a compiled HLSL effect (`.fxc`)?
 
 > [!NOTE]
-> `.fxc` support is a first version (Bunny Loader 0.5.12-beta). Only screen
-> effects work, it was tested on the emulator before reaching phones, and
-> `FxcEffect` and `FxcScreenEffect` may still change. Report what breaks.
+> `.fxc` support is a first version (Bunny Loader 0.5.12-beta). It was tested
+> on the emulator before reaching phones, and `FxcEffect` and `FxcScreenEffect`
+> may still change. Report what breaks.
 
-Yes, as a screen effect. tModLoader mods ship their shaders as `.fxc` files:
+Yes, as a screen effect (below) and on sprites, with tModLoader's `Effect`,
+dyes and `MiscShaderData` (see [Drawing](Drawing#sprite-shaders-effect-from-a-fxc)). tModLoader mods ship their shaders as `.fxc` files:
 HLSL compiled on Windows by `fxc` with the `fx_2_0` profile. Bunny Loader reads
 the same file on the phone with [MojoShader](https://github.com/icculus/mojoshader),
 turns the pass's pixel shader into GLSL ES and draws it with the renderer
@@ -341,8 +342,7 @@ for you), `Shader(pass)` for a `cmd.DrawShader`, `Commit(pass)` for the
 the GLSL. `/fx reload` and `ScreenEffects.HotReload` re-read a changed `.fxc`
 too, and effects already playing pick up the new version.
 
-What does not work yet: shaders on sprites (dyes with a mod effect,
-`MiscShaderData`, `SpriteBatch.Begin(..., effect)`), vertex shaders, integer
+What does not work yet: vertex shaders, integer
 and bool registers, passes that choose their shader through a preshader,
 `.xnb` effects, `.fx` source, and tModLoader's
 `ScreenShaderData(Request<Effect>)` and `Filters.Scene` path for a mod effect

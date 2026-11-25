@@ -110,6 +110,77 @@ becomes the NPC's boss icon on its own. Other icons are added in `Load` with
 `ModContent.GetModBossHeadSlot("ModName/Path")` finds a slot later, for
 `BossHeadSlot`.
 
+## Sprite shaders: `Effect` from a `.fxc`
+
+> [!NOTE]
+> Sprite shaders are a first version (tested on the emulator, not on phones
+> yet). Report what breaks.
+
+A mod's compiled HLSL effect (`.fxc`, from `fxc /T fx_2_0`, see
+[Screen Effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc) for how to
+build one) loads as a game `Effect`, and the tModLoader ways of drawing sprites
+with it work: an armor dye, a `MiscShaderData`, `SpriteBatch.Begin(..., effect, ...)`
+and `EffectPass.Apply()` in an `Immediate` batch.
+
+```csharp
+// A dye, as in tModLoader's ExampleDye
+GameShaders.Armor.BindShader(Item.type, new ArmorShaderData(Mod.Assets.Request<Effect>("Assets/Effects/ExampleEffect"), "ExampleDyePass"));
+
+// A named shader with a second texture, applied in PreDraw
+GameShaders.Misc["MyMod:Dissolve"] = new MiscShaderData(Mod.Assets.Request<Effect>("Assets/Effects/Dissolve"), "Dissolve").UseImage1("Images/Misc/Perlin");
+
+Main.spriteBatch.End();
+Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
+GameShaders.Misc["MyMod:Dissolve"].UseOpacity(0.5f).Apply(null);
+// ...the NPC or sprite drawn now uses the shader, until End()
+
+// The effect directly
+Effect effect = Mod.Assets.Request<Effect>("Assets/Effects/MyEffect").Value;
+effect.Parameters["uColor"].SetValue(new Vector3(0, 1, 0));
+Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, effect, Main.GameViewMatrix.TransformationMatrix);
+effect.CurrentTechnique.Passes["Tint"].Apply();
+Main.spriteBatch.Draw(texture, position, Color.White);
+Main.spriteBatch.End();
+```
+
+The Example Mod has both: `ExampleDye` (tModLoader's `ExampleEffect.fx`, one
+color channel at full every second) and `ExampleDeathAnimation`, an NPC that
+dissolves with a pink edge when it dies (`ExampleEffectDeath.fx` with a noise
+texture).
+
+- **Asset:** `Mod.Assets.Request<Effect>(path)` and
+  `ModContent.Request<Effect>("MyMod/path")` find `path.fxc`. Every pass of the
+  first technique becomes an `EffectPass`; `CurrentTechnique.Passes[name]` and
+  `Parameters[name]` work by name. The game's own effects are not assets on
+  mobile, so `Request<Effect>("Terraria/...")` throws.
+- **Parameters:** `EffectParameter.SetValue` takes `float`, `bool`,
+  `Vector2`, `Vector3` and `Vector4` (4 floats, the game's limit); matrices and
+  arrays are not passed. The values are read when the batch flushes the draw:
+  in `Immediate` that is the `Draw` itself, so changing a parameter and calling
+  `Apply()` between two draws gives each one its value, as on PC. In `Deferred`
+  the values at `End()` count. `ArmorShaderData` and `MiscShaderData` fill
+  `uColor`, `uOpacity`, `uTime`, `uSourceRect`, `uImageSize0/1` and the others
+  as in tModLoader.
+- **Textures:** `uImage0` is the sprite, read exactly as the game reads it
+  (texture atlases, palette textures and split alpha included), with
+  premultiplied alpha like on PC. `uImage1` is the texture of
+  `UseImage1`/`UseImage` (`GraphicsDevice.Textures[1]`). `uImage2` and
+  `uImage3` are not available.
+- **Coordinates:** `TEXCOORD0` has (0, 0) at the top-left of the bound texture;
+  `COLOR0` is the sprite's color.
+- **`Apply()`:** in an `Immediate` batch it sets the pass on
+  `Main.spriteBatch` until `End()`. In a `Deferred` batch use
+  `Begin(..., effect, ...)` (pass 0) or `spriteBatch.OverloadedEffectPass`.
+- **Not yet:** vertex shaders and `DrawUserPrimitives` trails, passes that pick
+  their shader with a preshader, `uImage2/3`, `.xnb` effects, and
+  `ScreenShaderData`/`Filters.Scene` with a mod effect (use an
+  `FxcScreenEffect`).
+
+How it works on the phone: the batch gives each pass a copy of a game dye
+material marked with an id; on the render thread that draw switches to the
+GLSL that MojoShader made from the `.fxc`, linked to the game's own vertex
+shader.
+
 ## A mod's own font
 
 tModLoader requests a `DynamicSpriteFont`; on mobile the game's font class is

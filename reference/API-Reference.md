@@ -137,7 +137,7 @@ The `tModLoader` column looks at signatures only. A member can be `same` and sti
 act differently on the phone, and an `only here` member can be a wrapper around
 something the PC game has under another shape, such as `GameList` for a `List<T>`.
 
-**605 classes, 5358 members:** 4319 the same as tModLoader or the PC game, 146 with a different signature, 567 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
+**611 classes, 5367 members:** 4323 the same as tModLoader or the PC game, 147 with a different signature, 571 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
 
 ## [Items](API-Items)
 
@@ -598,6 +598,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [GameListExtensions](API-Interop#gamelistextensions) | static class | **no** | Helper for `List<int>` fields of the game, through `GameObject`. |
 | [GameNullable](API-Interop#gamenullable) | struct | **no** | `int?` and friends of the game. |
 | [GameObject](API-Interop#gameobject) | struct | **no** | Any object of the game, as a pointer. |
+| [GameShaders](API-Interop#gameshaders) | struct | yes | The game's shader tables: `Armor`, `Hair` and `Misc`. |
 | [GameString](API-Interop#gamestring) | struct | **no** | A string of the game. |
 | [GameTipData](API-Interop#gametipdata) | class | yes | Wrapper class for a LocalizedText and visibility field that has intended use with modification of Game Tips. |
 | [GameTipID](API-Interop#gametipid) | static class | yes | Numbers of the game's tips. |
@@ -669,6 +670,8 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [DropRateInfo](API-Other#droprateinfo) | struct | yes | What the bestiary shows for a drop. |
 | [DropRateInfoChainFeed](API-Other#droprateinfochainfeed) | struct | yes | The chance carried along a rule chain, for the bestiary. |
 | [DropdownAttribute](API-Other#dropdownattribute) | class | yes | If present, this data will be presented as a drop down. |
+| [EffectParameterCollection](API-Other#effectparametercollection) | struct | **no** | An effect's parameters, by index or by name. |
+| [EffectPassCollection](API-Other#effectpasscollection) | struct | **no** | An effect's passes, by index or by name. |
 | [Entity](API-Other#entity) | struct | yes | What Bunny Loader adds to the game's entity. |
 | [EntityDefinition](API-Other#entitydefinition) | abstract class | yes | Classes implementing EntityDefinition serve to function as a way to save and load the identities of various Terraria objects. |
 | [EntitySource_ShakeTree](API-Other#entitysource_shaketree) | struct | yes | The source of what falls from a shaken tree. |
@@ -722,6 +725,8 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [MeleeDamageClass](API-Other#meleedamageclass) | class | yes | One of the game's damage classes. |
 | [MeleeNoSpeedDamageClass](API-Other#meleenospeeddamageclass) | class | yes | One of the game's damage classes. |
 | [MemberJitAttribute](API-Other#memberjitattribute) | abstract class | yes | Base of the attributes that keep a member out of the compilation ahead of use. |
+| [MiscShaderData](API-Other#miscshaderdata) | struct | yes | A named shader for any sprite: `GameShaders.Misc[name].Apply()` in an `Immediate` batch. |
+| [MiscShaderDictionary](API-Other#miscshaderdictionary) | class | **no** | `GameShaders.Misc`: the named shaders, with the indexer, `ContainsKey` and `TryGetValue` of tModLoader's `Dictionary<string, MiscShaderData>`. |
 | [ModBackgroundStyle](API-Other#modbackgroundstyle) | abstract class | yes | Base of the mod backgrounds. |
 | [ModSide](API-Other#modside) | enum | yes | A ModSide enum defines how mods are synced between clients and servers. |
 | [MultipliableFloat](API-Other#multipliablefloat) | struct | yes | A value that only multiplies, as in `StatModifier`. |
@@ -758,6 +763,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [SkyManager](API-Other#skymanager) | struct | yes | `SkyManager.Instance`: the custom skies. |
 | [SlimeBodyItemDropRule](API-Other#slimebodyitemdroprule) | class | yes | What a slime carries inside. |
 | [SlopeType](API-Other#slopetype) | enum | yes | The slope of a tile. |
+| [SpriteBatch](API-Other#spritebatch) | struct | **no** | What Bunny Loader adds to the sprite batch. |
 | [SpriteFrame](API-Other#spriteframe) | struct | yes | One frame of a sprite sheet. |
 | [StatInheritanceData](API-Other#statinheritancedata) | struct | yes | How much one damage class takes from another. |
 | [StatueMimicItemDropRule](API-Other#statuemimicitemdroprule) | class | yes | The drop of a statue mimic. |
