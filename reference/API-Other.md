@@ -802,6 +802,27 @@ If present, this data will be presented as a drop down. Currently only affects e
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 
+## Effect
+
+`struct Microsoft.Xna.Framework.Graphics.Effect` · **only in Bunny Loader**
+
+What Bunny Loader adds to the game's effect.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `EffectTechniqueCollection Techniques` | property | XNA | Every technique of a mod's `.fxc`; for a game effect, its current technique only. |
+
+## EffectParameter
+
+`struct Microsoft.Xna.Framework.Graphics.EffectParameter` · **only in Bunny Loader**
+
+What Bunny Loader adds to the game's effect parameter.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `void SetValue(int value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` only. |
+| `void SetValue(Texture2D value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` only. |
+
 ## EffectParameterCollection
 
 `struct Microsoft.Xna.Framework.Graphics.EffectParameterCollection` · **only in Bunny Loader**
@@ -821,6 +842,16 @@ An effect's passes, by index or by name.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `EffectPass this[int index]` | indexer | XNA | Reads or writes one entry. |
+
+## EffectTechniqueCollection
+
+`struct Microsoft.Xna.Framework.Graphics.EffectTechniqueCollection` · **only in Bunny Loader**
+
+An effect's techniques, by index or by name.
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `EffectTechnique this[int index]` | indexer | XNA | Reads or writes one entry. |
 
 ## Entity
 

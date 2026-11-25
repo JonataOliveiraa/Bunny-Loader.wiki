@@ -137,7 +137,7 @@ The `tModLoader` column looks at signatures only. A member can be `same` and sti
 act differently on the phone, and an `only here` member can be a wrapper around
 something the PC game has under another shape, such as `GameList` for a `List<T>`.
 
-**611 classes, 5367 members:** 4323 the same as tModLoader or the PC game, 147 with a different signature, 571 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
+**614 classes, 5371 members:** 4327 the same as tModLoader or the PC game, 147 with a different signature, 571 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
 
 ## [Items](API-Items)
 
@@ -670,8 +670,11 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [DropRateInfo](API-Other#droprateinfo) | struct | yes | What the bestiary shows for a drop. |
 | [DropRateInfoChainFeed](API-Other#droprateinfochainfeed) | struct | yes | The chance carried along a rule chain, for the bestiary. |
 | [DropdownAttribute](API-Other#dropdownattribute) | class | yes | If present, this data will be presented as a drop down. |
+| [Effect](API-Other#effect) | struct | **no** | What Bunny Loader adds to the game's effect. |
+| [EffectParameter](API-Other#effectparameter) | struct | **no** | What Bunny Loader adds to the game's effect parameter. |
 | [EffectParameterCollection](API-Other#effectparametercollection) | struct | **no** | An effect's parameters, by index or by name. |
 | [EffectPassCollection](API-Other#effectpasscollection) | struct | **no** | An effect's passes, by index or by name. |
+| [EffectTechniqueCollection](API-Other#effecttechniquecollection) | struct | **no** | An effect's techniques, by index or by name. |
 | [Entity](API-Other#entity) | struct | yes | What Bunny Loader adds to the game's entity. |
 | [EntityDefinition](API-Other#entitydefinition) | abstract class | yes | Classes implementing EntityDefinition serve to function as a way to save and load the identities of various Terraria objects. |
 | [EntitySource_ShakeTree](API-Other#entitysource_shaketree) | struct | yes | The source of what falls from a shaken tree. |

@@ -110,76 +110,202 @@ becomes the NPC's boss icon on its own. Other icons are added in `Load` with
 `ModContent.GetModBossHeadSlot("ModName/Path")` finds a slot later, for
 `BossHeadSlot`.
 
-## Sprite shaders: `Effect` from a `.fxc`
+## Can a mod draw sprites with its own shader?
 
 > [!NOTE]
-> Sprite shaders are a first version (tested on the emulator, not on phones
-> yet). Report what breaks.
+> Sprite shaders are new: they come in the first beta after 0.5.13 and were
+> tested on the emulator before reaching phones. Report what breaks.
 
-A mod's compiled HLSL effect (`.fxc`, from `fxc /T fx_2_0`, see
-[Screen Effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc) for how to
-build one) loads as a game `Effect`, and the tModLoader ways of drawing sprites
-with it work: an armor dye, a `MiscShaderData`, `SpriteBatch.Begin(..., effect, ...)`
-and `EffectPass.Apply()` in an `Immediate` batch.
+Yes, with the same code as in tModLoader. A shader there is an HLSL file
+compiled on Windows by `fxc` into an `.fxc` (see
+[Screen Effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc) for how
+to build one). Put the `.fxc` in the mod and request it as an `Effect`: the
+result is a game `Effect` that armor dyes, `MiscShaderData`,
+`SpriteBatch.Begin(..., effect, ...)` and `EffectPass.Apply()` all accept. The
+phone has no HLSL, so Bunny Loader turns each pass into GLSL with
+[MojoShader](https://github.com/icculus/mojoshader) when the effect loads, and
+draws the sprites of that pass with it.
+
+### How do I make a dye?
+
+This is the Example Mod's dye, the same file as tModLoader's:
+
+<!-- shot name="sprite-shader-dye" title="Content/Items/ExampleDye.cs" -->
+<p align="center"><img src="images/code/sprite-shader-dye.png" alt="Code: Content/Items/ExampleDye.cs" width="1034"></p>
+
+<details>
+<summary>Copy this code</summary>
 
 ```csharp
-// A dye, as in tModLoader's ExampleDye
-GameShaders.Armor.BindShader(Item.type, new ArmorShaderData(Mod.Assets.Request<Effect>("Assets/Effects/ExampleEffect"), "ExampleDyePass"));
+public override void SetStaticDefaults()
+{
+    if (!Main.dedServ)
+    {
+        GameShaders.Armor.BindShader(
+            Item.type,
+            new ArmorShaderData(Mod.Assets.Request<Effect>("Assets/Effects/ExampleEffect"), "ExampleDyePass") // (1)
+        );
+    }
+}
 
-// A named shader with a second texture, applied in PreDraw
-GameShaders.Misc["MyMod:Dissolve"] = new MiscShaderData(Mod.Assets.Request<Effect>("Assets/Effects/Dissolve"), "Dissolve").UseImage1("Images/Misc/Perlin");
+public override void SetDefaults()
+{
+    int dye = Item.dye; // (2)
+    Item.CloneDefaults(ItemID.GelDye);
+    Item.dye = (byte)dye;
+}
+```
 
-Main.spriteBatch.End();
-Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp, DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix);
-GameShaders.Misc["MyMod:Dissolve"].UseOpacity(0.5f).Apply(null);
-// ...the NPC or sprite drawn now uses the shader, until End()
+</details>
+<!-- /shot -->
 
-// The effect directly
+`Mod.Assets.Request<Effect>` finds `Assets/Effects/ExampleEffect.fxc` in the mod
+**(1)**, and `"ExampleDyePass"` is the name of a pass inside it.
+`BindShader` gives the item a shader id, which `Item.dye` keeps through
+`CloneDefaults` **(2)**; the only difference from tModLoader is the `(byte)`,
+because `Item.dye` is a byte on mobile. The game does the rest: when a player
+wears the dye, `ArmorShaderData` fills `uColor`, `uTime`, `uSourceRect`,
+`uImageSize0` and the other parameters and the armor is drawn with the pass.
+
+`ExampleEffect.fx` takes the color of each pixel and pushes one channel to the
+maximum, picked by `uTime % 4`. On silver armor that gives red, green and blue
+for a second each, then the armor's own colors:
+
+<p align="center"><img src="images/game/sprite-shader-dye.webp" alt="Silver armor drawn with the Example Dye four seconds in a row: red, green, blue, then its own gray and gold" width="560"></p>
+
+<p align="center"><sub>The Example Dye on silver armor, one second apart.</sub></p>
+
+The game's armor textures store a palette index instead of a color, with the
+alpha in a second texture. Your shader does not see that: `uImage0` arrives as
+the colors the game would draw, with premultiplied alpha like on PC.
+
+### How do I apply a shader while drawing an NPC?
+
+With a `MiscShaderData`, a shader with a name that any code can apply. The
+Example Mod's `ExampleDeathAnimation` (tModLoader's old `DeathAnimation`) is an
+NPC that dissolves when it dies:
+
+<!-- shot name="sprite-shader-death" title="Content/NPCs/ExampleDeathAnimation.cs" -->
+<p align="center"><img src="images/code/sprite-shader-death.png" alt="Code: Content/NPCs/ExampleDeathAnimation.cs" width="1078"></p>
+
+<details>
+<summary>Copy this code</summary>
+
+```csharp
+public override void SetStaticDefaults()
+{
+    Main.npcFrameCount[Type] = 2;
+    if (!Main.dedServ)
+    {
+        GameShaders.Misc["ExampleMod:DeathAnimation"] = new MiscShaderData(
+            Mod.Assets.Request<Effect>("Assets/Effects/ExampleEffectDeath"), "DeathAnimation")
+            .UseImage1("Images/Misc/Perlin"); // (1)
+    }
+}
+
+public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+{
+    Main.spriteBatch.End();
+    Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.LinearClamp,
+        DepthStencilState.Default, RasterizerState.CullNone, null, Main.GameViewMatrix.ZoomMatrix); // (2)
+
+    var deathShader = GameShaders.Misc["ExampleMod:DeathAnimation"];
+    deathShader.UseOpacity(1f);
+    if (NPC.ai[3] > 30f)
+        deathShader.UseOpacity(1f - (NPC.ai[3] - 30f) / 150f); // (3)
+    deathShader.Apply(null); // (4)
+    return true;
+}
+
+public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+{
+    Main.spriteBatch.End(); // (5)
+    Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState,
+        DepthStencilState.None, RasterizerState.CullCounterClockwise, null, Main.GameViewMatrix.TransformationMatrix);
+}
+```
+
+</details>
+<!-- /shot -->
+
+The shader is registered once, with a noise image from the game as its second
+texture, `uImage1` **(1)**. To draw the NPC with it, `PreDraw` restarts the
+batch in `Immediate` mode **(2)**, sets the opacity that drives the effect
+**(3)** and applies the shader **(4)**; then the game draws the NPC as usual.
+`PostDraw` ends that batch **(5)**, which also takes the shader off, so the next
+NPC is drawn normally. The effect erases each pixel where the noise is brighter
+than `uOpacity` and paints a pink edge just below it, so as the opacity falls
+the NPC comes apart:
+
+<p align="center"><img src="images/game/sprite-shader-dissolve.webp" alt="The Example Death Animation NPC in three stages of dissolving, with holes and pink edges growing until little is left" width="620"></p>
+
+<p align="center"><sub>The Example Death Animation dissolving.</sub></p>
+
+On the phone `Apply()` only marks the pass, and the batch takes it while it is
+in `Immediate` mode. A pass applied in a `Deferred` batch is ignored; use
+`Begin(..., effect, ...)` there instead.
+
+### Can I use the `Effect` directly?
+
+Yes, in the ways tModLoader code does: pick a technique and a pass by name, set
+the parameters, and begin the batch with the effect or apply a pass in an
+`Immediate` batch.
+
+<!-- shot name="sprite-shader-effect" title="Drawing with an Effect" -->
+<p align="center"><img src="images/code/sprite-shader-effect.png" alt="Code: Drawing with an Effect" width="966"></p>
+
+<details>
+<summary>Copy this code</summary>
+
+```csharp
 Effect effect = Mod.Assets.Request<Effect>("Assets/Effects/MyEffect").Value;
-effect.Parameters["uColor"].SetValue(new Vector3(0, 1, 0));
-Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, DepthStencilState.None, RasterizerState.CullNone, effect, Main.GameViewMatrix.TransformationMatrix);
-effect.CurrentTechnique.Passes["Tint"].Apply();
+
+effect.CurrentTechnique = effect.Techniques["Glow"]; // (1)
+effect.Parameters["uColor"].SetValue(new Vector3(0.4f, 0.8f, 1f)); // (2)
+effect.Parameters["uImage1"].SetValue(ModContent.Request<Texture2D>("MyMod/Assets/Noise").Value); // (3)
+
+Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp,
+    DepthStencilState.None, RasterizerState.CullNone, effect, Main.GameViewMatrix.TransformationMatrix);
+effect.CurrentTechnique.Passes["Pulse"].Apply(); // (4)
 Main.spriteBatch.Draw(texture, position, Color.White);
 Main.spriteBatch.End();
 ```
 
-The Example Mod has both: `ExampleDye` (tModLoader's `ExampleEffect.fx`, one
-color channel at full every second) and `ExampleDeathAnimation`, an NPC that
-dissolves with a pink edge when it dies (`ExampleEffectDeath.fx` with a noise
-texture).
+</details>
+<!-- /shot -->
 
-- **Asset:** `Mod.Assets.Request<Effect>(path)` and
-  `ModContent.Request<Effect>("MyMod/path")` find `path.fxc`. Every pass of the
-  first technique becomes an `EffectPass`; `CurrentTechnique.Passes[name]` and
-  `Parameters[name]` work by name. The game's own effects are not assets on
-  mobile, so `Request<Effect>("Terraria/...")` throws.
-- **Parameters:** `EffectParameter.SetValue` takes `float`, `bool`,
-  `Vector2`, `Vector3` and `Vector4` (4 floats, the game's limit); matrices and
-  arrays are not passed. The values are read when the batch flushes the draw:
-  in `Immediate` that is the `Draw` itself, so changing a parameter and calling
-  `Apply()` between two draws gives each one its value, as on PC. In `Deferred`
-  the values at `End()` count. `ArmorShaderData` and `MiscShaderData` fill
-  `uColor`, `uOpacity`, `uTime`, `uSourceRect`, `uImageSize0/1` and the others
-  as in tModLoader.
-- **Textures:** `uImage0` is the sprite, read exactly as the game reads it
-  (texture atlases, palette textures and split alpha included), with
-  premultiplied alpha like on PC. `uImage1` is the texture of
-  `UseImage1`/`UseImage` (`GraphicsDevice.Textures[1]`). `uImage2` and
-  `uImage3` are not available.
-- **Coordinates:** `TEXCOORD0` has (0, 0) at the top-left of the bound texture;
-  `COLOR0` is the sprite's color.
-- **`Apply()`:** in an `Immediate` batch it sets the pass on
-  `Main.spriteBatch` until `End()`. In a `Deferred` batch use
-  `Begin(..., effect, ...)` (pass 0) or `spriteBatch.OverloadedEffectPass`.
-- **Not yet:** vertex shaders and `DrawUserPrimitives` trails, passes that pick
-  their shader with a preshader, `uImage2/3`, `.xnb` effects, and
-  `ScreenShaderData`/`Filters.Scene` with a mod effect (use an
-  `FxcScreenEffect`).
+Every technique and pass of the `.fxc` is there, by name or by index, and
+`CurrentTechnique` starts as the first one **(1)**. `SetValue` takes `float`,
+`int`, `bool` and `Vector2`/`3`/`4` **(2)**. A texture set on `uImage1` **(3)**
+is used for that effect until you set another one, or `default(Texture2D)` to
+go back to the one in `GraphicsDevice.Textures[1]`. Without the `Apply()`
+**(4)**, `Begin` draws with pass 0 of the current technique.
 
-How it works on the phone: the batch gives each pass a copy of a game dye
-material marked with an id; on the render thread that draw switches to the
-GLSL that MojoShader made from the `.fxc`, linked to the game's own vertex
-shader.
+The values a draw gets are the ones set when the batch sends it to the screen.
+In `Immediate` mode that is the `Draw` call itself, so changing a parameter
+between two draws gives each its own value, as on PC. In `Deferred` mode it is
+`End()`, so every draw of the batch gets the last values.
+
+### What does the shader receive?
+
+| Input | On the phone |
+|---|---|
+| `uImage0` | The sprite, as the game draws it (atlases, palette textures, split alpha), premultiplied |
+| `uImage1` | The texture set with `Parameters["uImage1"].SetValue`, otherwise `UseImage1`/`UseImage` (`GraphicsDevice.Textures[1]`) |
+| `TEXCOORD0` | The texture coordinates, (0, 0) at the top-left |
+| `COLOR0` | The color passed to `Draw` |
+| Parameters | `float`, `int` (as a float), `bool`, `Vector2/3/4`. `ArmorShaderData` and `MiscShaderData` fill theirs as in tModLoader |
+
+### What does not work yet?
+
+`uImage2` and `uImage3`, matrices and arrays in `SetValue` (the game's
+parameters hold 4 floats), vertex shaders and the trails drawn with
+`DrawUserPrimitives`, passes that pick their shader through a preshader, and
+`.xnb` effects. The game's own effects are not assets on mobile, so
+`Request<Effect>("Terraria/...")` throws; `Main.PixelShaderRef` is there for
+the game's dye shaders. Screen shaders go through an
+[`FxcScreenEffect`](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc), not
+`ScreenShaderData`.
 
 ## A mod's own font
 
