@@ -1,0 +1,98 @@
+<!-- crumb --><sub>Advanced</sub><!-- /crumb -->
+
+tModLoader runs Terraria for PC on [FNA](https://fna-xna.github.io/), a
+rewrite of Microsoft's XNA, and your mod's `Vector2`, `SpriteBatch`, `Effect` and
+`GraphicsDevice` come from it. The phone game is different, and this page says
+how, so you know what to expect when you port drawing code.
+
+## Why it is not the same XNA
+
+Terraria Mobile is built on Unity. Its developers wrote their own
+`Microsoft.Xna.Framework` on top of Unity: a `Texture2D` wraps a Unity texture,
+`SpriteBatch` builds Unity meshes, and Unity owns the window, the graphics card
+and the frame. That layer is compiled into the game's machine code with the
+rest of it, so it cannot be swapped for FNA.
+
+What Bunny Loader does instead is give your mod FNA's API over the phone's
+layer:
+
+- The game's own XNA types are exposed as they are (see
+  [Under the hood](Under-the-Hood)). Where their names and members match FNA,
+  tModLoader code compiles and runs unchanged.
+- What the phone lacks is written in `BunnyLoader.dll` on top of what the game
+  has: `Texture2D.SetData`/`GetData`, `BasicEffect`, `DrawUserPrimitives`,
+  vertex buffers, the `Matrix` operators, `EffectParameter.GetValue*`...
+- What belongs to the engine the game already owns (the window, the game loop,
+  device setup, XACT audio, video) is left out.
+
+Of FNA's 270 public types, 56 are complete in Bunny Loader today. The
+[full inventory](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/historico/inventario-fna.md)
+lists every type and what is missing from it.
+
+## Area by area
+
+| Area | Status | What to know |
+|---|---|---|
+| Math: `Vector2/3/4`, `Matrix`, `Rectangle`, `Quaternion`, `MathHelper` | Same | `Point` has no `+`, `-`, `*`, `/` or `==` yet. `BoundingBox`, `BoundingSphere`, `BoundingFrustum`, `Ray` and `Curve` are missing, and `Plane` has half of its members |
+| `Color` | Same, other namespace | It is `Microsoft.Xna.Framework.Graphics.Color`. Add `using Microsoft.Xna.Framework.Graphics;` (tModLoader files usually have it); the full name `Microsoft.Xna.Framework.Color` does not compile |
+| `SpriteBatch` | Same, with limits | `Begin`, `Draw`, `DrawString`, `End` work. The matrix passed to `Begin` is not applied (the game applies its own zoom), and `SpriteSortMode.Texture`, `BackToFront` and `FrontToBack` do not exist |
+| Shaders (`Effect`) | Works from `.fxc` | A mod's `.fxc` loads with `Request<Effect>` and draws sprites, dyes and `MiscShaderData` ([Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)) and screen effects ([Screen effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc)). `new Effect(device, bytes)` and `.xnb` effects are missing |
+| Textures | Works on a mod's own | `new Texture2D`, `SetData`, `GetData`, `FromStream` ([Graphics](Graphics#textures-made-in-code)). The game's textures are atlases and palettes, so reading or writing them throws |
+| Primitives | Works, with limits | `DrawUserPrimitives`, `DrawUserIndexedPrimitives`, vertex and index buffers, `BasicEffect` ([Graphics](Graphics#primitives-trails-beams-and-custom-shapes)). Blend, sampler and rasterizer states are not applied to them yet |
+| Render targets | Missing | Drawing into a `RenderTarget2D` and reading it back need parts of Unity that the game build removed. For full-screen effects, use [screen effects](Screen-Effects) |
+| `GraphicsDevice` state | Partly | `Textures[n]` works. `BlendState`, `SamplerState` and `RasterizerState` go to `SpriteBatch.Begin`; set on the device, they do not change primitives |
+| Input | Through the game | `Main.keyState`, `Main.mouseX`... are the game's, fed by touch on the phone ([Touch buttons](Touch-Buttons)). `TouchPanel` and text input are missing |
+| Audio | Through the game | Play sounds with `SoundEngine` and `SoundStyle`, music with `MusicLoader`, as in tModLoader. XACT (`AudioEngine`, `SoundBank`, `WaveBank`) and `MediaPlayer` are not for mods |
+| Content | Through Bunny Loader | Load with `Mod.Assets.Request` and `ModContent.Request`, as in tModLoader. `ContentManager` and `ContentReader` are not for mods |
+| `Game`, window, device setup | Not for mods | `Main.instance`, `Main.graphics.GraphicsDevice` and `Main.screenWidth`/`screenHeight` are there; creating a device or a window is not |
+
+## Things that surprise people
+
+**Game objects are structs.** A `Texture2D`, an `Effect` or a `GraphicsDevice`
+from the game is a small struct that points at the game's object. Check
+`texture.IsNull` instead of `texture == null`
+([Values and objects](Values-and-Objects#is-it-there)). Setting a property
+through them works as in tModLoader:
+`Main.instance.GraphicsDevice.Textures[0] = texture;` and
+`Main.instance.GraphicsDevice.Indices = buffer;` both compile.
+
+**The screen is smaller than the phone.** `Main.screenWidth` and
+`Main.screenHeight` are the game's virtual screen, which the phone scales up
+(on a 1600x900 emulator, the world was drawn in 578x324 and the interface in 1019x573). Build your
+projections from them, as on PC:
+
+```csharp
+Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -1, 1);
+```
+
+`Main.GameViewMatrix.NormalizedTransformationMatrix` is built the same way, so
+code that uses it lines up. `GraphicsDevice.Viewport` is the physical screen;
+do not use it for positions.
+
+**`MiscShaderData.Apply()` does what it does on PC.** It sets `uColor`,
+`uOpacity`, the images and, with `UseProjectionMatrix(true)`, the
+`MatrixTransform` matrix.
+
+**Each draw call is one game mesh.** The phone turns every `Draw` batch and
+every primitive call into a mesh. Draw a whole trail in one call rather than
+one call per segment.
+
+**Effects, primitives and textures run on the game thread.** Create and use
+them in hooks, drawing code, `SetStaticDefaults` or later. While the mod loads
+(`Load`), textures and effects throw `InvalidOperationException`.
+
+## What is planned
+
+- Primitives: running your effect's own vertex shader on the graphics card,
+  and the blend state (additive trails).
+- Render targets.
+- The missing math types and `Point` operators.
+
+<!-- nav -->
+
+<!-- nav -->
+
+---
+
+<p align="center"><a href="Graphics">← Graphics</a> &nbsp;·&nbsp; <a href="Screen-Effects">Screen effects →</a></p>
+<!-- /nav -->

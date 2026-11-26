@@ -82,6 +82,8 @@
 - [World generation](World-Generation)
 - [User interface](User-Interface)
 - [Drawing](Drawing)
+- [Graphics](Graphics)
+- [XNA and FNA on mobile](XNA-and-FNA)
 - [Screen effects](Screen-Effects)
 - [Invasions](Invasions)
 - [Dimensions](Dimensions)

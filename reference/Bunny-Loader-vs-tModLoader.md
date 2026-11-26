@@ -53,13 +53,14 @@ game's parameters. Hooks follow the game they run on.)
 | Translations | `Localization/*.hjson`, `this.GetLocalization` | the same |
 | Hooks | `On_Item.SetDefaults += (orig, self, ...) => ...` | the same, with `ref`/`out`, `+=`/`-=`, last added runs first |
 | The game's names | `Player`, `Item.useTime`, `Main.player`, `ItemID.Minishark` | the same |
-| XNA | `new Vector2(1, 2)`, operators | the same |
+| XNA math | `new Vector2(1, 2)`, operators | the same |
 
 ## What is different
 
 | | tModLoader | Bunny Loader |
 |---|---|---|
-| The game | Terraria for PC | Terraria **Mobile**: some members differ (`Main.myPlayer` is a property, `Color` is in `Microsoft.Xna.Framework.Graphics`, a few XNA methods throw `NotImplementedException`) |
+| The game | Terraria for PC | Terraria **Mobile**: some members differ (`Main.myPlayer` is a property, `Color` is in `Microsoft.Xna.Framework.Graphics`) |
+| Graphics | FNA | the phone's own XNA on Unity, with FNA's API on top: shaders from `.fxc`, textures made in code and primitives work; render targets do not yet ([XNA and FNA on mobile](XNA-and-FNA)) |
 | IL editing (`IL_Player.Update += ...`) | yes | **no, and it cannot exist**: the mobile game is compiled to machine code (IL2CPP), so there is no IL to edit. Use `On_` hooks |
 | Creating a game object | `new Item()` | `Item.New()` ([why](Values-and-Objects#objects-new-not-new)) |
 | `int?`, `Item[]` from the game | the C# types | `GameNullable<int>`, `GameArray<Item>` (index and `HasValue` work the same; `foreach` and LINQ work on game arrays too, over a copy of the whole array, so use a plain `for` in code that runs every frame) |

@@ -230,7 +230,7 @@ Shaders from code: `ScreenGraphics.Shader.FromSource(glsl, name)` or
 > may still change. Report what breaks.
 
 Yes, as a screen effect (below) and on sprites, with tModLoader's `Effect`,
-dyes and `MiscShaderData` (see [Drawing](Drawing#can-a-mod-draw-sprites-with-its-own-shader)). tModLoader mods ship their shaders as `.fxc` files:
+dyes and `MiscShaderData` (see [Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)). tModLoader mods ship their shaders as `.fxc` files:
 HLSL compiled on Windows by `fxc` with the `fx_2_0` profile. Bunny Loader reads
 the same file on the phone with [MojoShader](https://github.com/icculus/mojoshader),
 turns the pass's pixel shader into GLSL ES and draws it with the renderer
@@ -438,5 +438,5 @@ repeating ones.
 
 ---
 
-<p align="center"><a href="Drawing">← Drawing</a> &nbsp;·&nbsp; <a href="Invasions">Invasions →</a></p>
+<p align="center"><a href="XNA-and-FNA">← XNA and FNA on mobile</a> &nbsp;·&nbsp; <a href="Invasions">Invasions →</a></p>
 <!-- /nav -->
