@@ -820,8 +820,8 @@ What Bunny Loader adds to the game's effect parameter.
 
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
-| `void SetValue(int value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` only. |
-| `void SetValue(Texture2D value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` only. |
+| `void SetValue(int value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Texture2D value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
 
 ## EffectParameterCollection
 

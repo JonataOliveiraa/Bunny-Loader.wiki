@@ -276,10 +276,11 @@ Main.spriteBatch.End();
 
 Every technique and pass of the `.fxc` is there, by name or by index, and
 `CurrentTechnique` starts as the first one **(1)**. `SetValue` takes `float`,
-`int`, `bool` and `Vector2`/`3`/`4` **(2)**. A texture set on `uImage1` **(3)**
-is used for that effect until you set another one, or `default(Texture2D)` to
-go back to the one in `GraphicsDevice.Textures[1]`. Without the `Apply()`
-**(4)**, `Begin` draws with pass 0 of the current technique.
+`int`, `bool` and `Vector2`/`3`/`4` **(2)**. A texture set on `uImage1`,
+`uImage2` or `uImage3` **(3)** is used for that effect until you set another
+one, or `default(Texture2D)` to go back to the one in
+`GraphicsDevice.Textures[1..3]` (what `UseImage1` and `UseImage2` set). Without
+the `Apply()` **(4)**, `Begin` draws with pass 0 of the current technique.
 
 The values a draw gets are the ones set when the batch sends it to the screen.
 In `Immediate` mode that is the `Draw` call itself, so changing a parameter
@@ -291,15 +292,40 @@ between two draws gives each its own value, as on PC. In `Deferred` mode it is
 | Input | On the phone |
 |---|---|
 | `uImage0` | The sprite, as the game draws it (atlases, palette textures, split alpha), premultiplied |
-| `uImage1` | The texture set with `Parameters["uImage1"].SetValue`, otherwise `UseImage1`/`UseImage` (`GraphicsDevice.Textures[1]`) |
+| `uImage1` | The texture set with `Parameters["uImage1"].SetValue`, otherwise `UseImage1`/`UseImage` (`GraphicsDevice.Textures[1]`), read as stored |
+| `uImage2`, `uImage3` | The texture set with `SetValue`, otherwise `GraphicsDevice.Textures[2]`/`[3]` (`UseImage2` sets the first). Read as stored, with linear filtering and repeat |
 | `TEXCOORD0` | The texture coordinates, (0, 0) at the top-left |
 | `COLOR0` | The color passed to `Draw` |
 | Parameters | `float`, `int` (as a float), `bool`, `Vector2/3/4`. `ArmorShaderData` and `MiscShaderData` fill theirs as in tModLoader |
 
+### Why does a sprite skip its first frame?
+
+The game draws `uImage0` and `uImage1` itself, but no game material takes a
+third or fourth texture, so Bunny Loader binds `uImage2` and `uImage3` on its
+own. It needs to know where the game keeps each texture on the graphics card,
+and it learns that by having the game draw the sprite once with that texture:
+the first frame a texture is used as `uImage2` or `uImage3`, the sprite is not
+drawn. Every later frame is normal.
+
+`uImage1`, `uImage2` and `uImage3` read the texture as it is stored, so use
+images with plain colors (a mod's own PNG, or noise and gradient textures): a
+game texture kept as a palette arrives as palette indices. Only `uImage0`, the
+sprite, is rebuilt from its palette.
+
+### Does a shader cost much?
+
+Little, measured on the emulator. Drawing 200 sprites in an `Immediate` batch
+with a parameter change and an `Apply()` before each one took about 0.8 ms of
+the game thread per frame, against 0.2 ms for the same sprites without a
+shader, and about 3 µs per sprite on the render thread. `Begin(..., effect, ...)`
+in a `Deferred` batch draws all sprites of one texture at once and costs about
+the same as no shader. The game's other draws are checked in about 0.1 µs each.
+So prefer `Begin` with the effect when many sprites share the same values, and
+keep `Immediate` with `Apply()` for when each sprite needs its own.
+
 ### What does not work yet?
 
-`uImage2` and `uImage3`, matrices and arrays in `SetValue` (the game's
-parameters hold 4 floats), vertex shaders and the trails drawn with
+Matrices and arrays in `SetValue` (the game's parameters hold 4 floats), vertex shaders and the trails drawn with
 `DrawUserPrimitives`, passes that pick their shader through a preshader, and
 `.xnb` effects. The game's own effects are not assets on mobile, so
 `Request<Effect>("Terraria/...")` throws; `Main.PixelShaderRef` is there for
