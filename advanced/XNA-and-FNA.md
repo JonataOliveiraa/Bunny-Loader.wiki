@@ -38,9 +38,9 @@ lists every type and what is missing from it.
 | `SpriteBatch` | Same, with limits | `Begin`, `Draw`, `DrawString`, `End` work. The matrix passed to `Begin` is not applied (the game applies its own zoom), and `SpriteSortMode.Texture`, `BackToFront` and `FrontToBack` do not exist |
 | Shaders (`Effect`) | Works from `.fxc` | A mod's `.fxc` loads with `Request<Effect>` and draws sprites, dyes and `MiscShaderData` ([Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)) and screen effects ([Screen effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc)). `new Effect(device, bytes)` and `.xnb` effects are missing |
 | Textures | Works on a mod's own | `new Texture2D`, `SetData`, `GetData`, `FromStream` ([Graphics](Graphics#textures-made-in-code)). The game's textures are atlases and palettes, so reading or writing them throws |
-| Primitives | Works, with limits | `DrawUserPrimitives`, `DrawUserIndexedPrimitives`, vertex and index buffers, `BasicEffect` ([Graphics](Graphics#primitives-trails-beams-and-custom-shapes)). Blend, sampler and rasterizer states are not applied to them yet |
+| Primitives | Works, with limits | `DrawUserPrimitives`, `DrawUserIndexedPrimitives`, vertex and index buffers, `BasicEffect` ([Graphics](Graphics#primitives-trails-beams-and-custom-shapes)). The device's `BlendState` applies; sampler and rasterizer states do not yet |
 | Render targets | Missing | Drawing into a `RenderTarget2D` and reading it back need parts of Unity that the game build removed. For full-screen effects, use [screen effects](Screen-Effects) |
-| `GraphicsDevice` state | Partly | `Textures[n]` works. `BlendState`, `SamplerState` and `RasterizerState` go to `SpriteBatch.Begin`; set on the device, they do not change primitives |
+| `GraphicsDevice` state | Partly | `Textures[n]` and `BlendState` work for primitives. `SamplerState` and `RasterizerState` go to `SpriteBatch.Begin`; set on the device, they do not change primitives yet |
 | Input | Through the game | `Main.keyState`, `Main.mouseX`... are the game's, fed by touch on the phone ([Touch buttons](Touch-Buttons)). `TouchPanel` and text input are missing |
 | Audio | Through the game | Play sounds with `SoundEngine` and `SoundStyle`, music with `MusicLoader`, as in tModLoader. XACT (`AudioEngine`, `SoundBank`, `WaveBank`) and `MediaPlayer` are not for mods |
 | Content | Through Bunny Loader | Load with `Mod.Assets.Request` and `ModContent.Request`, as in tModLoader. `ContentManager` and `ContentReader` are not for mods |
@@ -84,11 +84,9 @@ them in hooks, drawing code, `SetStaticDefaults` or later. While the mod loads
 ## What is planned
 
 - Primitives: running your effect's own vertex shader on the graphics card,
-  and the blend state (additive trails).
+  and the sampler and rasterizer states.
 - Render targets.
 - The missing math types and `Point` operators.
-
-<!-- nav -->
 
 <!-- nav -->
 

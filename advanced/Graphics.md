@@ -345,9 +345,11 @@ foreach (EffectPass pass in effect.CurrentTechnique.Passes)
   vertices in screen space (`position - Main.screenPosition`) and call
   `shader.Apply()`. `Main.GameViewMatrix.NormalizedTransformationMatrix` gives
   the same matrix if you set it yourself.
-- `GraphicsDevice.BlendState`, `SamplerStates` and `RasterizerState` do not
-  change primitives yet: they draw alpha-blended, as the shader's material
-  says. An additive trail looks like a normal one for now.
+- `GraphicsDevice.BlendState` applies as on PC: set `BlendState.Additive` on
+  the device before drawing for a glowing trail, and put back
+  `BlendState.AlphaBlend` after. It works with `BasicEffect` and with a mod's
+  `.fxc`; with one of the game's own shaders the trail keeps that shader's
+  blending. `SamplerStates` and `RasterizerState` do not change primitives yet.
 - With a mod's `.fxc` effect, set the matrix with
   `effect.Parameters["uWorldViewProjection"].SetValue(matrix)` (any name works
   when the effect has one 4x4 matrix) and bind the texture with
