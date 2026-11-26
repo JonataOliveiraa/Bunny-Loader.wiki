@@ -371,6 +371,97 @@ The Example Mod draws the "CPM" label of its coins panel (`/coins`) with New
 Rocker: [`ExampleCoinsUI.cs`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Common/UI/ExampleCoinsUI/ExampleCoinsUI.cs)
 and [`Assets/Fonts`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleModCSharp/Assets/Fonts).
 
+## Textures made in code
+
+`new Texture2D`, `SetData`, `GetData` and `Texture2D.FromStream` work as in
+tModLoader:
+
+```csharp
+using Microsoft.Xna.Framework.Graphics;
+
+var texture = new Texture2D(Main.graphics.GraphicsDevice, 16, 16);
+var pixels = new Color[16 * 16];
+for (int i = 0; i < pixels.Length; i++) pixels[i] = new Color(i * 4 % 256, 64, 200);
+texture.SetData(pixels);
+
+var row = new Color[16];
+texture.GetData(0, new Rectangle(0, 3, 16, 1), row, 0, 16);
+
+Texture2D image = Texture2D.FromStream(Main.graphics.GraphicsDevice, File.OpenRead(path));
+```
+
+- `SetData` and `GetData` take `Color[]`, `uint[]`, `byte[]` or any 4-byte
+  pixel data, the whole texture or a `Rectangle`, with `startIndex` and
+  `elementCount`. Row 0 is the top, as in XNA. Only level 0 exists.
+- They work on textures that hold their own pixels: the ones made with
+  `new Texture2D`, `Texture2D.FromStream`, and a mod's own images
+  (`ModContent.Request<Texture2D>("MyMod/...").Value`). The game's own textures
+  are atlases or palettes on mobile, and render targets live on the GPU, so
+  those throw `NotSupportedException`.
+- `new Texture2D` only makes `SurfaceFormat.Color`. `FromStream` reads PNG.
+- They run on the game thread (`SetStaticDefaults`, hooks, drawing). While the
+  mod loads they throw `InvalidOperationException`.
+- A texture made in code lives until the game closes. Make it once and keep it
+  in a field.
+- Cost on MuMu: `SetData` of a 64x64 texture is ~85 µs and `GetData` ~55 µs,
+  ~300 µs each at 256x256. Writing every frame is fine for small textures.
+- A mod image changed with `SetData` changes for everyone that draws it, as in
+  tModLoader.
+
+## Primitives: trails, beams and custom shapes
+
+`GraphicsDevice.DrawUserPrimitives`, `DrawUserIndexedPrimitives`,
+`DrawPrimitives` and `DrawIndexedPrimitives` work as in tModLoader, with
+`BasicEffect` or a mod's own `.fxc` effect:
+
+```csharp
+using Microsoft.Xna.Framework.Graphics;
+
+BasicEffect effect = new(Main.instance.GraphicsDevice)
+{
+    VertexColorEnabled = true,
+    TextureEnabled = true,
+    Texture = ModContent.Request<Texture2D>("MyMod/Assets/Trail").Value,
+};
+
+effect.World = Matrix.CreateTranslation(-Main.screenPosition.X, -Main.screenPosition.Y, 0);
+effect.View = Main.GameViewMatrix.TransformationMatrix;
+effect.Projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -1, 1);
+
+foreach (EffectPass pass in effect.CurrentTechnique.Passes)
+{
+    pass.Apply();
+    Main.instance.GraphicsDevice.DrawUserIndexedPrimitives(PrimitiveType.TriangleList, vertices, 0, vertices.Length, indices, 0, indices.Length / 3);
+}
+```
+
+- The vertex types are FNA's: `VertexPositionColor`, `VertexPositionColorTexture`,
+  `VertexPositionTexture`, `VertexPositionNormalTexture`, or a struct of your own
+  with a `VertexDeclaration`. Position, color and texture coordinate 0 are read.
+- `TriangleList`, `TriangleStrip`, `LineList` and `LineStrip` work (lines are
+  1 pixel wide). `PointListEXT` throws `NotSupportedException`.
+- `BasicEffect` covers 2D drawing: `World`, `View`, `Projection`,
+  `DiffuseColor`, `EmissiveColor`, `Alpha`, `VertexColorEnabled`,
+  `TextureEnabled` and `Texture`. `LightingEnabled` and `FogEnabled` throw
+  `NotSupportedException`.
+- With a mod's `.fxc` effect, set the matrix with
+  `effect.Parameters["uWorldViewProjection"].SetValue(matrix)` (any name works
+  when the effect has one 4x4 matrix) and bind the texture with
+  `Main.instance.GraphicsDevice.Textures[0] = texture`. The pixel shader runs as
+  written. The vertex shader is replaced by that one matrix product, so a vertex
+  shader that does more than that, or a pixel shader that reads `TEXCOORD0.z`,
+  does not draw the same yet.
+- Apply a pass before drawing. Drawing with nothing applied throws
+  `InvalidOperationException` (on mobile it would crash the game).
+- Setting a property straight on `Main.instance.GraphicsDevice` does not compile
+  in Bunny Loader yet. Use a local variable:
+  `GraphicsDevice device = Main.instance.GraphicsDevice; device.Indices = buffer;`.
+- Each draw is one game mesh, like a vanilla trail. Draw a whole trail in one
+  call rather than one call per segment.
+
+The test pack [`tools/tests/cstprim`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/tests/cstprim)
+draws each case.
+
 <!-- nav -->
 
 ---

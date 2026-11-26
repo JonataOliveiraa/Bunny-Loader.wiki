@@ -181,8 +181,11 @@ loads `libSystem.Security.Cryptography.Native.Android.so` from Java, so its
   `AssetArray<T>` (indexer, `Length`, `Resized`). A game asset that is not set
   reads as `null`, so compare with `null`, as in tModLoader. Inside a mirrored
   struct, or passed by `ref`, an asset is still a plain handle (`GameObject`).
-- Other generic types (`List<T>`, `Dictionary<TKey, TValue>`...) and generic
-  methods (`T Get<T>()`) are not generated: a generic type is a plain handle.
+- Other generic types (`List<T>`, `Dictionary<TKey, TValue>`...) are not
+  generated: a generic type is a plain handle.
+- Generic methods of the game are generated for the type arguments the game
+  was compiled with (see [Generic methods](#generic-methods) below). They have
+  no hooks yet.
 - Game events of the listed types are generated as C# events whose type is
   `Action<...>` or `Func<...>` with the proxy types: `Main.OnPostDraw +=
   (GameTime time) => ...`, `Player.Hooks.OnEnterWorld += player => ...`,
@@ -204,7 +207,42 @@ loads `libSystem.Security.Cryptography.Native.Android.so` from Java, so its
 - Every type and member the generator leaves out is in
   `app/build/generated/csharp/skipped.txt`, one per line with the reason
   (`type X: not found in Assembly-CSharp`, `Player.Foo: parameter 'bar': ...
-  has no C# mapping`, `generic methods are not generated yet`...).
+  has no C# mapping`, `generic method with no compiled instance in the game`...).
+
+### Generic methods
+
+The game is compiled ahead of time (IL2CPP), so a generic method has no single
+body: there is one for each set of type arguments the game used. Every game
+class shares one body (the `<object>` one), which learns the real `T` from a
+hidden argument. Each struct or number type has its own body, and only if the
+game used it.
+
+The generator writes one C# generic method that picks the right body:
+
+```csharp
+var repository = new AssetRepository(Main.Assets.Pointer);
+Asset<Texture2D> item = repository.Request<Texture2D>("Images\\Item_1", AssetRequestMode.ImmediateLoad);
+
+NetModule text = NetManager.Instance.GetModule<NetTextModule>();
+var god = CreativePowerManager.Instance.GetPower<CreativePowers.GodmodePower>();
+int value = Main.Configuration.Get("MyKey", 7);
+int picked = Utils.SelectRandom<int>(Main.rand, new[] { 1, 2, 3 });
+```
+
+- A game class (`Texture2D`, `NetTextModule`...) works as `T` wherever the
+  game has the shared body.
+- A struct or number type works only if the game was compiled with it.
+  `Preferences.Get<int>` exists, `Preferences.Get<double>` does not, and calling
+  it throws `NotSupportedException` with the list of types that do exist.
+- `T`, `T[]` (`GameArray<T>`), `ref T`/`out T` and `Asset<T>` are supported in
+  parameters and returns. A generic method that takes something else
+  (`Func<T>`, `List<T>`...) is skipped, with the reason in `skipped.txt`.
+- The list of compiled instances is
+  `app/src/main/csharp/ProxyGen/generic-instances.txt`, written from
+  `refs/dump.cs` by `tools/proxygen/generic_instances.py`. Run it again when
+  the game version changes.
+- `Main.Assets.Request<T>` keeps going through `ModContent.Request` (it also
+  finds mod files). The `AssetRepository` method above is the game's own.
 
 ### Growing `types.txt`
 
