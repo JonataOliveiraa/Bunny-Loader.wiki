@@ -442,8 +442,15 @@ foreach (EffectPass pass in effect.CurrentTechnique.Passes)
   1 pixel wide). `PointListEXT` throws `NotSupportedException`.
 - `BasicEffect` covers 2D drawing: `World`, `View`, `Projection`,
   `DiffuseColor`, `EmissiveColor`, `Alpha`, `VertexColorEnabled`,
-  `TextureEnabled` and `Texture`. `LightingEnabled` and `FogEnabled` throw
-  `NotSupportedException`.
+  `TextureEnabled` and `Texture`. `LightingEnabled` and `FogEnabled` keep their
+  values but are not drawn (a warning is logged once).
+- A `MiscShaderData` with `UseProjectionMatrix(true)` works as on PC: put the
+  vertices in screen space (`position - Main.screenPosition`) and call
+  `shader.Apply()`. `Main.GameViewMatrix.NormalizedTransformationMatrix` gives
+  the same matrix if you set it yourself.
+- `GraphicsDevice.BlendState`, `SamplerStates` and `RasterizerState` do not
+  change primitives yet: they draw alpha-blended, as the shader's material
+  says. An additive trail looks like a normal one for now.
 - With a mod's `.fxc` effect, set the matrix with
   `effect.Parameters["uWorldViewProjection"].SetValue(matrix)` (any name works
   when the effect has one 4x4 matrix) and bind the texture with
@@ -453,9 +460,6 @@ foreach (EffectPass pass in effect.CurrentTechnique.Passes)
   does not draw the same yet.
 - Apply a pass before drawing. Drawing with nothing applied throws
   `InvalidOperationException` (on mobile it would crash the game).
-- Setting a property straight on `Main.instance.GraphicsDevice` does not compile
-  in Bunny Loader yet. Use a local variable:
-  `GraphicsDevice device = Main.instance.GraphicsDevice; device.Indices = buffer;`.
 - Each draw is one game mesh, like a vanilla trail. Draw a whole trail in one
   call rather than one call per segment.
 
