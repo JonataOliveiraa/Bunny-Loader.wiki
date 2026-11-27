@@ -5,7 +5,7 @@ rewrite of Microsoft's XNA that Terraria for PC runs on. Terraria for phones
 does not run FNA. This page tells, from the start, how Bunny Loader came to
 give mods FNA's API anyway: what we found in the phone game, what we built,
 why we chose each way, and the numbers we measured on the way. The page on
-[XNA and FNA on mobile](XNA-and-FNA) says what works today; this one says how
+[XNA and FNA on mobile](XNA-and-FNA) says what works; this one says how
 it got there.
 
 Every number here was measured in the running game. The ones marked
@@ -36,7 +36,7 @@ compiles and runs. That leaves two problems:
 
 To know how big the first problem was, we wrote a tool that compares FNA's
 public API, as tModLoader ships it, with the phone game and with Bunny Loader
-(`tools/docs/FnaInventory`). Its first run, on 26 November:
+(`tools/docs/FnaInventory`). Its first run gave:
 
 | | Types | Members missing |
 |---|---:|---:|
@@ -59,7 +59,7 @@ tModLoader loads an effect changed the question: mods ship `.fxc` files, the
 **compiled** output of `fxc /T fx_2_0`, and FNA hands those bytes to
 [MojoShader](https://github.com/icculus/mojoshader), a small library that
 turns Direct3D 9 bytecode into OpenGL code. MojoShader is C and builds for
-Android, so we put it in the app (24 November) and translate each `.fxc` on
+Android, so we put it in the app and translate each `.fxc` on
 the phone.
 
 Screen effects came first, drawn by our own OpenGL pass. Sprite shaders
@@ -84,7 +84,7 @@ The phone's `Texture2D` only has one `SetData`, with no
 `GetData`, no `FromStream` and no `Rectangle` overloads, and the game build
 removed Unity's `ReadPixels` and render-texture reads. We wrote the missing
 methods over a small native part that creates, reads and writes a texture's
-own pixels (26 November). It works on textures a mod makes or loads; the
+own pixels. It works on textures a mod makes or loads; the
 game's own textures are atlases and palettes, so reading them throws instead
 of returning wrong pixels. `SetData` on a 64x64 texture takes about 85 µs and
 `GetData` about 55 µs (**emulator**).
@@ -92,7 +92,7 @@ of returning wrong pixels. `SetData` on a 64x64 texture takes about 85 µs and
 ### Generic methods
 
 The game's generic methods (`SelectRandom<T>`, `Request<T>`...) became
-callable from C# the same day. Measuring them showed the gap between a call
+callable from C# too. Measuring them showed the gap between a call
 into the game and plain C# (**emulator**):
 
 | Case | Time |
@@ -116,7 +116,7 @@ Bunny Loader always binds a pass.
 ## The small gaps
 
 After those three steps the inventory said 56 types complete and 1,876
-members missing. The next plan (27 November) took the rest of what FNA has as
+members missing. The next step took the rest of what FNA has as
 plain C#:
 
 - The game's structs (`Point`, `Rectangle`, `Vector3`, `Point16`... 313 of
@@ -285,9 +285,9 @@ precision, which is most of its time on either side.
 
 ## Where it stands
 
-The inventory, then and now:
+The inventory at its first run and now:
 
-| | 26 November | 27 November |
+| | First run | Now |
 |---|---:|---:|
 | FNA types complete in Bunny Loader | 53 | 79 |
 | Members missing (all kinds) | 1,896 | 1,461 |
