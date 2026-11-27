@@ -36,7 +36,7 @@ loaded `ModPlayer` overrides it:
 | `PreModifyLuck(ref luck)`, `ModifyLuck(ref luck)` | around `Player.RecalculateLuck`; `false` skips the game's luck |
 | `FrameEffects` | after the drawn slots are set (`PlayerFrame`) |
 | `UpdateDead` | after `Player.UpdateDead` |
-| `PreKill`, `Kill` | around `Player.KillMe` (not in god mode); `false` keeps the player alive. `playSound` and `genDust` are not used yet |
+| `PreKill`, `Kill` | around `Player.KillMe` (not in god mode); `false` keeps the player alive. `playSound` and `genDust` are not used |
 | `OnEnterWorld`, `OnRespawn` | after `Player.Hooks.EnterWorld`; after `Player.Spawn` when the player was dead, as in tModLoader |
 | `CanUseItem(item)` | before the item's own `CanUseItem` |
 | `ResetInfoAccessories` | after `ResetEffects`, and after `Player.RefreshInfoAccs` |
@@ -147,9 +147,9 @@ lava, a debuff.
 `ScalingArmorPenetration`, `FinalDamage` and `SetMaxDamage` after it, and
 `Cancel()` skips the hit. The game still does the rest of its `Hurt` (the
 crit of the phone's `Hurt`, endurance, the beetle and paladin's shield
-reductions), and `HurtInfo.Damage` in `OnHurt` is what it took. Not used
-yet: `Knockback`, `KnockbackImmunityEffectiveness`, `HitDirectionOverride`
-only changes the direction passed to the game, and `DisableDust` and
+reductions), and `HurtInfo.Damage` in `OnHurt` is what it took. `Knockback` and
+`KnockbackImmunityEffectiveness` are not used, `HitDirectionOverride` only
+changes the direction passed to the game, and `DisableDust` and
 `DisableSound` have no effect.
 
 ## PvP

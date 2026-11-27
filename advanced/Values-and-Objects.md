@@ -224,8 +224,7 @@ Every member and hook exists for these game types (and their nested types):
 
 Any other game type that appears in their signatures (`ItemVariant`,
 `IEntitySource`, `SpriteBatch`...) exists as a handle, so you can pass it
-around, but without its own members yet. The list grows with each Bunny
-Loader version.
+around, but without its own members.
 
 <!-- nav -->
 

@@ -166,9 +166,9 @@ A request made inside a draw call works too, but then the first frame that
 draws it waits for the PNG. Requesting early is what keeps the first boss
 fight or the first swing of a weapon smooth.
 
-For now only `Texture2D` can be requested (sounds, effects and fonts come
-with their loaders), and a game image that the mobile version does not have
-throws when it loads.
+`Texture2D`, `Effect` (a compiled `.fxc`) and `SpriteFont` (a mod font) can
+be requested this way; sounds are played through `SoundStyle`. A game image
+that the mobile version does not have throws when it loads.
 
 Any other file of the mod is read by its path in the mod folder, with the
 extension:

@@ -219,7 +219,7 @@ Walls are the simplest case (`content/walls/ModWalls.cpp`):
 Mod numbers come from the registration order. That is why **every** device
 needs the same content mods: with one more mod on one side, an item's number
 points to something else on the other. There is no handshake between devices
-that checks this yet.
+that checks this.
 
 ## Adding a new kind of content to the core
 

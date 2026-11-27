@@ -185,7 +185,7 @@ loads `libSystem.Security.Cryptography.Native.Android.so` from Java, so its
   generated: a generic type is a plain handle.
 - Generic methods of the game are generated for the type arguments the game
   was compiled with (see [Generic methods](#generic-methods) below). They have
-  no hooks yet.
+  no hooks.
 - Game events of the listed types are generated as C# events whose type is
   `Action<...>` or `Func<...>` with the proxy types: `Main.OnPostDraw +=
   (GameTime time) => ...`, `Player.Hooks.OnEnterWorld += player => ...`,

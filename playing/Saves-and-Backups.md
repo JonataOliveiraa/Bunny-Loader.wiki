@@ -34,7 +34,7 @@ next to them, by the name of the mod and of the thing it added.
 If you open a character or a world while one of its mods is off or removed,
 the game still loads it. The mod's items become unknown items, shown with a
 question mark, and keep their place in your inventory; the mod's blocks and
-NPCs are left out of the world for now.
+NPCs are left out of the world.
 
 <p align="center"><img src="images/game/unloaded-items.webp" alt="Two items from a mod that is turned off, shown as question marks in the inventory" width="340"></p>
 

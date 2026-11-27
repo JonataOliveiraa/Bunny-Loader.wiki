@@ -143,12 +143,11 @@ the adapter does not substitute the older master-mode adjustment. The mobile
 game's final player-count multiplier still runs after the callbacks.
 
 The `ExampleCustomAISlimeNPC` port demonstrates the five-state Flutter Slime
-AI and its six animation frames, and its own banner (`EnemyBanner` and
-`ExampleCustomAISlimeNPCBanner`). Its natural spawning, platform
-fall-through and collision-damage behavior are deferred to their planned
-steps. Immunity to `ExampleGravityDebuff`, and PartyZombie's custom liquid
-gravity adjustments, require the separate NPC gravity-multiplier API; those
-parts are explicitly deferred. Existing vanilla sounds are used.
+AI and its six animation frames, its own banner (`EnemyBanner` and
+`ExampleCustomAISlimeNPCBanner`), its natural spawning, falling through
+platforms, extra collision damage while it falls (`ModifyCollisionData`)
+and immunity to `ExampleGravityDebuff`. `PartyZombie` changes its gravity in
+liquids with `NPC.GravityMultiplier`. Both use the game's own sounds.
 
 ## Item hits on an NPC
 

@@ -76,9 +76,7 @@ The core reads the metadata from `manifest.json` or, in its absence,
 Each mod becomes an action:
 
 - the server's, installed at its version: goes in;
-- the server's, in the store at its version: downloaded from the store (the
-  online catalog is off for now, `RemoteCatalog.ENABLED`, so nothing is
-  downloaded);
+- the server's, in the store at its version: downloaded from the store;
 - the server's, neither: the "Server mods" screen lists what to install, and
   stops there;
 - the player's, which the server does not have: left out this time.
@@ -114,7 +112,7 @@ language: the launcher packs them into `NativeConfig.gameTexts` and the core
 registers each key in Terraria's localization (`BunnyLoader.<Key>`; keys with a
 dot, like `tModLoader.ModConfigAccepted`, as they are).
 
-## What is not there yet
+## What the join does not do
 
 - A mod outside the store does not come from the host over the network: the
   player installs it by hand.

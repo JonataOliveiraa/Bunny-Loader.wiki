@@ -95,7 +95,7 @@ They only add to what the game decides: a `true` hides, a `HidesHands` of
 `false` shows the hand, a `HidesArms` of `true` hides the arm. The hooks are
 installed the first time a mod reads one of these sets.
 
-Not on the phone yet: `ArmorIDs.Head.Sets.IsTallHat`.
+Not on the phone: `ArmorIDs.Head.Sets.IsTallHat`.
 
 ## Custom equip drawing
 
@@ -104,7 +104,7 @@ Not on the phone yet: `ArmorIDs.Head.Sets.IsTallHat`.
 or adds others to `drawInfo.DrawDataCache`; `false` drops the original.
 `ExampleCustomDrawWings` draws the wing with a glow this way. On the phone it
 runs for wings, back, balloons, shoes, waist, neck and shields; the other equip
-types (head, body, legs, face, front) do not call it yet.
+types (head, body, legs, face, front) do not call it.
 
 `ExampleCostume` shows the rest of a full costume: `EquipLoader.AddEquipTexture`
 with a `name` for each set, `ArmorIDs.Head.Sets.DrawHead[slot] = false` (the

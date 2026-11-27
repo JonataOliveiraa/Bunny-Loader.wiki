@@ -144,7 +144,7 @@ Configs: {
 }
 ```
 
-## Not available yet
+## Not available
 
 Custom elements (`[CustomModConfigItem]`), separate pages, and editing lists, dictionaries,
 vectors and free text.

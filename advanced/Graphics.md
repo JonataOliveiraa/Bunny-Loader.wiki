@@ -218,7 +218,7 @@ the same as no shader. The game's other draws are checked in about 0.1 µs each.
 So prefer `Begin` with the effect when many sprites share the same values, and
 keep `Immediate` with `Apply()` for when each sprite needs its own.
 
-### What does not work yet?
+### What does not work?
 
 Matrices and arrays reaching a sprite's pixel shader (the game's parameters
 hold 4 floats; a matrix set with `SetValue` is used by
@@ -349,14 +349,14 @@ foreach (EffectPass pass in effect.CurrentTechnique.Passes)
   the device before drawing for a glowing trail, and put back
   `BlendState.AlphaBlend` after. It works with `BasicEffect` and with a mod's
   `.fxc`; with one of the game's own shaders the trail keeps that shader's
-  blending. `SamplerStates` and `RasterizerState` do not change primitives yet.
+  blending. `SamplerStates` and `RasterizerState` do not change primitives.
 - With a mod's `.fxc` effect, set the matrix with
   `effect.Parameters["uWorldViewProjection"].SetValue(matrix)` (any name works
   when the effect has one 4x4 matrix) and bind the texture with
   `Main.instance.GraphicsDevice.Textures[0] = texture`. The pixel shader runs as
   written. The vertex shader is replaced by that one matrix product, so a vertex
   shader that does more than that, or a pixel shader that reads `TEXCOORD0.z`,
-  does not draw the same yet.
+  does not draw the same.
 - Apply a pass before drawing. Drawing with nothing applied throws
   `InvalidOperationException` (on mobile it would crash the game).
 - Each draw is one game mesh, like a vanilla trail. Draw a whole trail in one

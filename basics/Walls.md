@@ -240,11 +240,11 @@ game's walls. That is why the numbers can change between games without
 breaking the world. If a mod is removed, its walls stay in that file, and the
 world shows a placeholder wall in their place until the mod comes back.
 
-## Not on the phone yet
+## Not on the phone
 
 `AddMapEntry` with a function that changes the name by position throws
 `NotSupportedException`, because the phone's map legend only takes fixed
-names. A `ModWall`'s own `PlaceInWorld` is not called yet; `GlobalWall`'s is.
+names. A `ModWall`'s own `PlaceInWorld` is not called; `GlobalWall`'s is.
 
 <!-- nav -->
 

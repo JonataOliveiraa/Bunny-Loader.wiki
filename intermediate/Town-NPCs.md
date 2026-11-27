@@ -108,7 +108,7 @@ ExamplePerson ports the ExampleMod town NPC with its body/head textures,
 names, inventory-based spawn gate, chat, two shops, conditional stock,
 happiness and the SparklingBall attack, and switches to its party and shimmer
 textures through `TownNPCProfile` (see "Other NPC hooks"). Portraits are not
-on the phone yet, and shops have not been tested in multiplayer yet.
+on the phone, and shops have not been tested in multiplayer.
 
 ## Emote bubbles
 
@@ -154,7 +154,7 @@ On the phone the emote menu is the game's `GUIEmotesWindow`. `UpdateFrameInEmote
 `EmoteButton`) and the `Command` chat text are not used there. In multiplayer
 the game drops an emote above `EmoteID.Count` that a player sends (message
 120), so mod emotes chosen in the menu stay local. NPC emotes in multiplayer
-have not been tested yet.
+have not been tested.
 
 <!-- nav -->
 

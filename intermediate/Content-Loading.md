@@ -70,7 +70,7 @@ Two differences from tModLoader:
 - `Unload()` exists (on `Mod`, `ModType` and `ILoadable`) but is **never
   called**: Bunny Loader does not unload mods while the game runs; changing
   mods restarts the game.
-- `ModSystem` has, for now, only these steps (`SetStaticDefaults`,
+- `ModSystem` has only these steps (`SetStaticDefaults`,
   `PostSetupContent`, `AddRecipeGroups`, `AddRecipes`, `PostAddRecipes`);
   its other hooks come later.
 

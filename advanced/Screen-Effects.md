@@ -342,7 +342,7 @@ for you), `Shader(pass)` for a `cmd.DrawShader`, `Commit(pass)` for the
 the GLSL. `/fx reload` and `ScreenEffects.HotReload` re-read a changed `.fxc`
 too, and effects already playing pick up the new version.
 
-What does not work yet: vertex shaders, integer
+What does not work: vertex shaders, integer
 and bool registers, passes that choose their shader through a preshader,
 `.xnb` effects, `.fx` source, and tModLoader's
 `ScreenShaderData(Request<Effect>)` and `Filters.Scene` path for a mod effect

@@ -155,7 +155,7 @@ byte; return `true` to keep the game from reading it, or change
 `HijackSendData` is skipped in singleplayer, as in tModLoader.
 
 These hooks were checked on one device; a client really receiving
-`NetReceive` on a second device has not been tested yet.
+`NetReceive` on a second device has not been tested.
 
 <!-- nav -->
 

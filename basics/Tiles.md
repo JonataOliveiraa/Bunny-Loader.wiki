@@ -62,7 +62,7 @@ game's `SoundID` values; `null` silences it.
 `AddMapEntry(color, name)` gives the tile its color on the map and the name
 shown when a finger is over it; without a name, it uses the tile's
 translatable `MapEntry` text (`CreateMapEntryName()`). Two things are not on
-the phone yet: `GetMapOption`, which picks between several map entries, is not
+the phone: `GetMapOption`, which picks between several map entries, is not
 called, so the first entry is used, and the overload with a function that
 changes the name by position throws `NotSupportedException`, because the
 phone's map legend only takes fixed names.
@@ -176,7 +176,7 @@ A tile that sways sets `TileID.Sets.MultiTileSway`, and from `PreDraw` its top l
 | `TileID.Sets.Clock` | Counts as a clock for the player's info display (`SceneMetrics.HasClock`) |
 | `CountsAsHoneyForCrafting`, `CountsAsLavaForCrafting` | Next to `CountsAsWaterForCrafting`, the tile also works as those liquids in recipes |
 
-`PostSetDefaults` runs right after the loader's own defaults, for what they would otherwise override (`Main.tileNoSunLight` on a solid tile). Town NPCs do not open or close mod doors yet: the game checks the door's number inside the NPC's AI.
+`PostSetDefaults` runs right after the loader's own defaults, for what they would otherwise override (`Main.tileNoSunLight` on a solid tile). Town NPCs do not open or close mod doors: the game checks the door's number inside the NPC's AI.
 
 ## Floors, switches, critters and tree shakes
 
@@ -364,7 +364,7 @@ public class ExampleTree : ModTree
 - The trunk, branch and top textures use the vanilla tree sheet layouts (the trunk is a 176-pixel-wide strip, the tops are three 80x80 frames).
 - An acorn planted on the ground becomes the sapling returned by `SaplingGrowthType`. The sapling is a `ModTile` with `TileID.Sets.TreeSapling[Type] = true`; its `GrowSapling` is called by `WorldGen.AttemptToGrowTreeFromSapling`, and `WorldGen.GrowTree` accepts it.
 - `CountsAsTreeType` (`TreeTypes.Custom` by default), `TreeLeaf`, `Shake`, `CreateDust`, `CanDropAcorn` and `DropWood` work as in tModLoader; `PlantLoader.Get<ModTree>(TileID.Trees, groundType)` finds the tree.
-- Not available yet: `ModPalmTree`, `SetTreeFoliageSettings` (it is not called) and tree painting (`TreeShaderSettings` is not used). `TileID.Sets.TreeSapling` is kept by the loader, since the mobile game has no such set.
+- Not available: `ModPalmTree`, `SetTreeFoliageSettings` (it is not called) and tree painting (`TreeShaderSettings` is not used). `TileID.Sets.TreeSapling` is kept by the loader, since the mobile game has no such set.
 
 ### Cacti
 
@@ -425,7 +425,7 @@ public class ExamplePylonTile : ModPylon
 - Touching the pylon opens the map in the mobile pylon mode, framing every revealed pylon, like a vanilla pylon.
 - `GetNPCShopEntry` adds the pylon item to town NPC shops, except those in `NPCShopDatabase.NoPylons`.
 - After those checks, `ValidTeleportCheck_DestinationPostCheck` and `ValidTeleportCheck_NearbyPostCheck` can still refuse the teleport with a message of their own, and `ModifyTeleportationPosition` changes where the player lands. A `GlobalPylon` steps into the placement, the teleport checks and the map icon of every pylon, the game's included.
-- Not available yet: the smart cursor highlight of the crystal and the `TileFrame` override tModLoader uses to break a pylon. `TileID.Sets.CountsAsPylon` is kept by the loader, since the mobile game has no such set.
+- Not available: the smart cursor highlight of the crystal and the `TileFrame` override tModLoader uses to break a pylon. `TileID.Sets.CountsAsPylon` is kept by the loader, since the mobile game has no such set.
 
 ## Enemy banners
 
@@ -464,7 +464,7 @@ ItemID.Sets.KillsToBanner[BannerItem] = 25; // optional, 50 by default
 - `BannerSystem.NPCtoBanner`, `BannerToItem` and `BannerToNPC` know the mod banners, so the game's own code handles kills, the kill announcement, claiming at the banner screen and the bonus.
 - The bonus works when the banner is near the player, through `ModBannerTile.NearbyEffects`. The banner item needs `ItemID.Sets.BannerStrength[item].Enabled`, which is on by default.
 - The kill counts and the banners left to claim are saved in the world's `.wld.bl.json` under `<mod UID>/<NPC name>`, so they survive a different load order. The `.wld` file itself keeps only the vanilla banners. In multiplayer the game's own banner packet carries the mod banners too.
-- Not available yet: the banner bonus line in the buff tooltip (the game lists only vanilla banners). A tile that does not extend `ModBannerTile` cannot get the wind sway from `TilesRenderer.AddSpecialPoint(i, j, TileCounterType.MultiTileVine)`.
+- Not available: the banner bonus line in the buff tooltip (the game lists only vanilla banners). A tile that does not extend `ModBannerTile` cannot get the wind sway from `TilesRenderer.AddSpecialPoint(i, j, TileCounterType.MultiTileVine)`.
 
 ## World persistence
 

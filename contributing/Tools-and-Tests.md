@@ -40,10 +40,10 @@ The plan, the page map and the writing rules are in
 
 | Script | What it does |
 |---|---|
-| [`wiki/build.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki/build.py) | Run before every push of the wiki. Turns each `<!-- shot -->` code block into a code cutout (`images/code/`) with the code ready to copy below it, adds the section name and the previous/next links in sidebar order, and checks every page, anchor and image link. `--strict` also fails on links to pages not written yet. |
+| [`wiki/build.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki/build.py) | Run before every push of the wiki. Turns each `<!-- shot -->` code block into a code cutout (`images/code/`) with the code ready to copy below it, adds the section name and the previous/next links in sidebar order, and checks every page, anchor and image link. `--strict` also fails on links to pages that do not exist. |
 | [`wiki/codeshot.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki/codeshot.py) | One code cutout: the launcher's palette, stepped corners, Visual Studio colors for C#, `// (1)` at the end of a line becomes a numbered badge, `--hl` highlights lines. |
 | [`wiki/gameshot.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki/gameshot.py) | One game or app cutout, from a file or straight from a device (`adb:127.0.0.1:16384`): `--crop`, `--width`, and `--mark X,Y,W,H` for each numbered yellow box. |
-| [`wiki/preview.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki/preview.py) | Renders pages with GitHub's own Markdown renderer into `build/wiki-preview/`, with the sidebar and footer; links to pages not written yet show dashed. |
+| [`wiki/preview.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki/preview.py) | Renders pages with GitHub's own Markdown renderer into `build/wiki-preview/`, with the sidebar and footer; links to pages that do not exist show dashed. |
 
 ```bash
 python tools/wiki/build.py

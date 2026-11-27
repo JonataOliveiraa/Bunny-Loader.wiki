@@ -50,7 +50,7 @@ The text is "Any <name of the key>". `Register(key, () => "Text", items)`
 shows the function's text instead. Registering a key that exists (yours,
 another mod's, or a game group's name: `"SilverBar"`) adds the items to that
 group, as in tModLoader. The phone's `ValidItems` is a game `HashSet` that C#
-cannot reach yet: add items with `group.Add(type)`.
+cannot reach: add items with `group.Add(type)`.
 
 A recipe can be moved in the crafting list, as in tModLoader:
 `SortBefore(recipe)` and `SortAfter(recipe)` put it next to another recipe,
@@ -58,7 +58,7 @@ and `SortBeforeFirstRecipesOf(item)` and `SortAfterFirstRecipesOf(item)` next
 to the first recipe that makes that item. Mod tiles work as crafting stations
 with `AddTile<T>()` (see [Tiles](Tiles#objects-and-crafting-stations)).
 
-Not on the phone yet: `DecraftConditions` are kept but the Shimmer does not
+Not on the phone: `DecraftConditions` are kept but the Shimmer does not
 read them (`DisableDecraft` does work). The game has 3603 recipes
 and stops at 3700: the ones past it are added by Bunny Loader to the crafting
 menu and the Guide. Crafting runs `ModItem.OnCreated` and

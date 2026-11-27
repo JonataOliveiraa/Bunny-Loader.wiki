@@ -65,7 +65,7 @@ Everything below shows up in the log and in the error panel.
 | `mod <uid>: X.cs did not compile (N error(s))` | A mod with sources has errors (listed just above, with file and line). | Fix them; the next load compiles again. |
 | `mod <uid>: compiling X.cs (the sources changed)` | Not an error: the stamp in `bin/` did not match, so the phone compiled. | Publish through the catalog so players get it compiled. |
 | `mod <uid>: the .NET runtime did not start` | The APK has no C# runtime. | Update Bunny Loader. |
-| `FileNotFoundException: Could not load file or assembly 'X'` | Your mod uses a library the phone does not have. | A library of your own (a NuGet package): put its `.dll` next to yours, in the mod folder. A `System.*` one outside [the list](Under-the-Hood#the-net-libraries-on-the-phone): not available yet. |
+| `FileNotFoundException: Could not load file or assembly 'X'` | Your mod uses a library the phone does not have. | A library of your own (a NuGet package): put its `.dll` next to yours, in the mod folder. A `System.*` one outside [the list](Under-the-Hood#the-net-libraries-on-the-phone): not available. |
 | `game class Terraria.X not found` | A type that does not exist in this game version. | Check the name in the game's dump. |
 | `MissingMethodException: Terraria.Item: 'void Foo(int x)' not found` | The method changed or does not exist in this game version. | Update `BunnyLoader.dll` and rebuild. |
 | `struct layout ... differs from the game` | Your `BunnyLoader.dll` was made for another game version. | Use the `.dll` from the APK you have installed. |

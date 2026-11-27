@@ -124,8 +124,8 @@ and per item. Then:
 - an empty Music Box (`ItemID.MusicBox`) worn while a mod track with a box is
   heard can record it (the game's 1 in 540 per frame).
 
-The game's music notes over a playing box (`EmitParticles` in tModLoader) are
-not there yet.
+The game's music notes over a playing box (`EmitParticles` in tModLoader) do
+not appear.
 
 ## Water and waterfalls
 
@@ -292,7 +292,7 @@ change, the client sends the active ones (by mod and class name) to the
 server, which keeps them (NPC spawning runs there and reads `InModBiome`)
 and passes them on; a player joining gets everyone's. Receivers only store
 the flags: `OnEnter`/`OnLeave` run on the player's own device. Two devices
-have not been tested yet.
+have not been tested.
 
 <!-- nav -->
 

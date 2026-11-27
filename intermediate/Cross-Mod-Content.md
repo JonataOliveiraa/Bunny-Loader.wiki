@@ -77,7 +77,7 @@ int answer = OtherModApi.Answer;   // a public class of the other mod
 - **A mod with sources:** the phone compiles it with the `.dll` of each C#
   dependency as a reference, and compiles again when one of them changes.
   The catalog and the PC tools do not have the other mod, so they cannot
-  compile such a mod yet: ship it as a `.dll`, or let the phone compile it.
+  compile such a mod: ship it as a `.dll`, or let the phone compile it.
 
 <!-- nav -->
 
