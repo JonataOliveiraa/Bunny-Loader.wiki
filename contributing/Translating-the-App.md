@@ -93,5 +93,5 @@ changing the menu's Java, run `tools/build-cheatbridge-dex.sh` to regenerate
 
 ---
 
-<p align="center"><a href="CSharp-Hook-Cost">← C# hook cost</a> &nbsp;·&nbsp; <a href="Tools-and-Tests">Tools and tests →</a></p>
+<p align="center"><a href="How-the-FNA-Layer-Was-Built">← How the FNA layer was built</a> &nbsp;·&nbsp; <a href="Tools-and-Tests">Tools and tests →</a></p>
 <!-- /nav -->

@@ -27,7 +27,9 @@ layer:
 
 Of FNA's 270 public types, 79 are complete in Bunny Loader today. The
 [full inventory](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/historico/inventario-fna.md)
-lists every type and what is missing from it.
+lists every type and what is missing from it, and
+[How the FNA layer was built](How-the-FNA-Layer-Was-Built) tells how the
+number grew, with what was measured on the way.
 
 ## Area by area
 
@@ -71,17 +73,19 @@ do not use it for positions.
 
 **The math follows FNA where the phone's XNA differs.** The phone game has its
 own XNA math, and in a few corners it gives other results than XNA and FNA.
-Your mod gets FNA's answer, the one it gets on PC:
+Your mod gets FNA's answer, the one it gets on PC
+([How the FNA layer was built](How-the-FNA-Layer-Was-Built) tells how this
+was found):
 
 - `Matrix.CreateRotationY` turns the other way on the phone; FNA's has
   `M13 = -sin`.
-- `MathHelper.Clamp` with `min` above `max` returns `max`; `WrapAngle(-Pi)`
-  returns `Pi`.
+- `MathHelper.Clamp` with `min` above `max` returns `min` (the phone returns
+  `max`); `WrapAngle(-Pi)` returns `Pi`.
 - `Rectangle.Intersects` is false for a rectangle of zero width or height
   that only touches the other one.
 - `Matrix.Divide(a, b)` divides element by element (the phone multiplies by
   the inverse); `Quaternion.Concatenate(a, b)` is `b * a`.
-- `Color.Multiply` with a scale below 0 or a result above 255 clamps (the
+- `Color.Multiply` clamps each channel to 0-255 (with a negative scale the
   phone lets the byte wrap); `Color.Lerp` truncates instead of rounding.
 - `Matrix.CreateShadow` does not normalize the plane, as in FNA.
 - `Vector2/3/4.Transform` by a `Quaternion`, `Matrix.Lerp`,

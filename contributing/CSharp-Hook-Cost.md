@@ -535,5 +535,5 @@ Measured on the same phone on 2026-11-03: see
 
 ---
 
-<p align="center"><a href="Server-Join-Flow">← Server join flow</a> &nbsp;·&nbsp; <a href="Translating-the-App">Translating the app →</a></p>
+<p align="center"><a href="Server-Join-Flow">← Server join flow</a> &nbsp;·&nbsp; <a href="How-the-FNA-Layer-Was-Built">How the FNA layer was built →</a></p>
 <!-- /nav -->

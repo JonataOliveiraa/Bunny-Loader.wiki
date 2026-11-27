@@ -130,6 +130,7 @@
 - [Native content](Native-Content)
 - [Server join flow](Server-Join-Flow)
 - [C# hook cost](CSharp-Hook-Cost)
+- [How the FNA layer was built](How-the-FNA-Layer-Was-Built)
 - [Translating the app](Translating-the-App)
 - [Tools and tests](Tools-and-Tests)
 - [Releases and signing](Releases-and-Signing)
