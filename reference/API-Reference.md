@@ -137,7 +137,7 @@ The `tModLoader` column looks at signatures only. A member can be `same` and sti
 act differently on the phone, and an `only here` member can be a wrapper around
 something the PC game has under another shape, such as `GameList` for a `List<T>`.
 
-**665 classes, 5865 members:** 4759 the same as tModLoader or the PC game, 151 with a different signature, 629 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
+**666 classes, 6053 members:** 4947 the same as tModLoader or the PC game, 151 with a different signature, 629 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
 
 ## [Items](API-Items)
 
@@ -754,6 +754,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [MagicDamageClass](API-Other#magicdamageclass) | class | yes | One of the game's damage classes. |
 | [MagicSummonHybridDamageClass](API-Other#magicsummonhybriddamageclass) | class | yes | One of the game's damage classes. |
 | [Main](API-Other#main) | struct | yes | What Bunny Loader adds to the game's main class. |
+| [MathHelper](API-Other#mathhelper) | static class | **no** |  |
 | [Matrix](API-Other#matrix) | struct | **no** |  |
 | [MechBossSpawnersDropRule](API-Other#mechbossspawnersdroprule) | class | yes | The spawners of the mechanical bosses. |
 | [MeleeDamageClass](API-Other#meleedamageclass) | class | yes | One of the game's damage classes. |

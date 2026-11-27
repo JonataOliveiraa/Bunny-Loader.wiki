@@ -32,14 +32,24 @@ cost of an empty loop.
 | `Main.player[Main.myPlayer]` | 106 ns |
 | `Main.myPlayer` (a static property) | 94 ns |
 
+**XNA math** (written in C# in Bunny Loader, so it never calls the game):
+
+| Case | Time |
+|---|---:|
+| `Vector2.Zero`, `Matrix.Identity` | 4 to 9 ns |
+| `a + b` (`Vector2`) | 14 ns |
+| `MathHelper.Clamp(x, 0, 10)` | 9 ns |
+| `rect.Intersects(other)` | 13 ns |
+| `v.Length()` | 22 ns |
+| `Vector2.Distance(a, b)` | 39 ns |
+| `Vector2.Transform(v, matrix)` | 37 ns |
+| `Matrix * Matrix` (64-byte struct) | 129 ns |
+
 **Calling the game's methods:**
 
 | Case | Time |
 |---|---:|
-| `Vector2.Distance(a, b)` | 106 ns |
 | `p.Center` (property, returns a `Vector2`) | 82 ns |
-| `MathHelper.Clamp(x, 0, 10)` | 74 ns |
-| `Matrix.Add(a, b)` (64-byte struct) | 141 ns |
 | `WorldGen.InWorld(x, y, 0)` | 211 ns |
 | `Lang.GetItemNameValue(98)` (returns a string) | 314 ns |
 | `p.CountBuffs()` | 339 ns |
@@ -77,10 +87,12 @@ gets there:
    inside a guard that turns a game exception into a `GameException` instead
    of a crash.
 
-For **XNA math** (`Vector2`, `Matrix`, `Color`, `MathHelper`...) and
-**property getters** (`p.Center`, `Main.myPlayer`), Bunny Loader skips part 1:
-they are short, never wait for anything, and never call mod code. That is why
-`p.Center` costs 82 ns and `p.CountBuffs()` 339 ns.
+For **property getters** (`p.Center`, `Main.myPlayer`), Bunny Loader skips
+part 1: they are short, never wait for anything, and never call mod code. That
+is why `p.Center` costs 82 ns and `p.CountBuffs()` 339 ns. **XNA math** skips
+both parts: Bunny Loader carries its own C# copy of it, so `Vector2`,
+`Matrix`, `Quaternion`, `Rectangle`, `MathHelper` and `Color.Lerp` run as
+plain C#.
 
 ## Making a fast mod
 
@@ -131,7 +143,14 @@ each one is work for the .NET garbage collector later. Prefer structs
 
 **Cache what you look up.** `ItemID.Minishark` is a constant (free).
 `Lang.GetItemNameValue(98)` is a game call: if you need it every frame, keep
-the string.
+the string. The same goes for shader parameters: `effect.Parameters["uColor"]`
+costs about 0.3 µs, so a parameter you set every frame can live in a field.
+
+**Use XNA math freely.** `Vector2.Zero`, `Vector2.Distance`, `v.Length()`,
+`MathHelper.Lerp`, `rect.Intersects(...)` and the rest are plain C# (table
+above), two to fourteen times faster than calling the game was. The
+overloads that take `ref`/`out` arguments still call the game (about 90 ns);
+the ones that take and return values are the fast ones.
 
 ## Measuring your own mod
 

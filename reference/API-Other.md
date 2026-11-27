@@ -1947,6 +1947,25 @@ What Bunny Loader adds to the game's main class.
 | `IEnumerable<NPC> ActiveNPCs` | static property | differs | Use to iterate over active players. Game logic is usually only interested in `active` elements, this iterator facilitates that usage and allows for simpler and more readable code. Typically used in a foreach statement: foreach (var npc in Main.ActiveNPCs) { // Code } This is equivalent to the less convenient approach: for (int i = 0; i < Main.maxNPCs; i++) { var npc = Main.npc[i]; if (!npc.active) continue; // Code } Note that if the index of the NPC in the `npc` array is needed, `whoAmI` can be used. tML: `ActiveNPCIterator ActiveNPCs` |
 | `IEnumerable<Projectile> ActiveProjectiles` | static property | differs | Use to iterate over active projectiles. Game logic is usually only interested in `active` elements, this iterator facilitates that usage and allows for simpler and more readable code. Typically used in a foreach statement: foreach (var projectile in Main.ActiveProjectiles) { // Code } This is equivalent to the less convenient approach: for (int i = 0; i < Main.maxProjectiles; i++) { var projectile = Main.projectile[i]; if (!projectile.active) continue; // Code } Note that if the index of the Projectile in the `projectile` array is needed, `whoAmI` can be used. tML: `ActiveProjectileIterator ActiveProjectiles` |
 
+## MathHelper
+
+`static class Microsoft.Xna.Framework.MathHelper` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `float Barycentric(float value1, float value2, float value3, float amount1, float amount2)` | static method | XNA |  |
+| `float CatmullRom(float value1, float value2, float value3, float value4, float amount)` | static method | XNA |  |
+| `float Clamp(float value, float min, float max)` | static method | XNA |  |
+| `float Distance(float value1, float value2)` | static method | XNA |  |
+| `float Hermite(float value1, float tangent1, float value2, float tangent2, float amount)` | static method | XNA |  |
+| `float Lerp(float value1, float value2, float amount)` | static method | XNA |  |
+| `float Max(float value1, float value2)` | static method | XNA |  |
+| `float Min(float value1, float value2)` | static method | XNA |  |
+| `float SmoothStep(float value1, float value2, float amount)` | static method | XNA |  |
+| `float ToDegrees(float radians)` | static method | XNA |  |
+| `float ToRadians(float degrees)` | static method | XNA |  |
+| `float WrapAngle(float angle)` | static method | XNA |  |
+
 ## Matrix
 
 `struct Microsoft.Xna.Framework.Matrix` · **only in Bunny Loader**
@@ -1954,7 +1973,45 @@ What Bunny Loader adds to the game's main class.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new Matrix(float m11, float m12, float m13, float m14, float m21, float m22, float m23, float m24, float m31, float m32, float m33, float m34, float m41, float m42, float m43, float m44)` | constructor | XNA | Creates an instance. |
+| `Matrix Identity` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `Vector3 Backward` | property | XNA |  |
+| `Vector3 Forward` | property | XNA |  |
+| `Vector3 Up` | property | XNA |  |
+| `Vector3 Down` | property | XNA |  |
+| `Vector3 Right` | property | XNA |  |
+| `Vector3 Left` | property | XNA |  |
+| `Vector3 Translation` | property | XNA |  |
+| `float Determinant()` | method | XNA |  |
+| `Matrix Add(Matrix matrix1, Matrix matrix2)` | static method | XNA |  |
+| `Matrix Subtract(Matrix matrix1, Matrix matrix2)` | static method | XNA |  |
+| `Matrix Multiply(Matrix matrix1, Matrix matrix2)` | static method | XNA |  |
+| `Matrix Multiply(Matrix matrix1, float factor)` | static method | XNA |  |
+| `Matrix Divide(Matrix matrix1, Matrix matrix2)` | static method | XNA |  |
+| `Matrix Divide(Matrix matrix1, float divider)` | static method | XNA |  |
+| `Matrix Negate(Matrix matrix)` | static method | XNA |  |
+| `Matrix Transpose(Matrix matrix)` | static method | XNA |  |
+| `Matrix Invert(Matrix matrix)` | static method | XNA |  |
+| `Matrix Lerp(Matrix matrix1, Matrix matrix2, float amount)` | static method | XNA |  |
+| `Matrix Transform(Matrix value, Quaternion rotation)` | static method | XNA |  |
+| `Matrix CreateTranslation(float xPosition, float yPosition, float zPosition)` | static method | XNA |  |
+| `Matrix CreateTranslation(Vector3 position)` | static method | XNA |  |
+| `Matrix CreateScale(float xScale, float yScale, float zScale)` | static method | XNA |  |
+| `Matrix CreateScale(float scale)` | static method | XNA |  |
+| `Matrix CreateScale(Vector3 scales)` | static method | XNA |  |
+| `Matrix CreateRotationX(float radians)` | static method | XNA |  |
+| `Matrix CreateRotationY(float radians)` | static method | XNA |  |
+| `Matrix CreateRotationZ(float radians)` | static method | XNA |  |
+| `Matrix CreateFromAxisAngle(Vector3 axis, float angle)` | static method | XNA |  |
+| `Matrix CreateFromQuaternion(Quaternion quaternion)` | static method | XNA |  |
+| `Matrix CreateFromYawPitchRoll(float yaw, float pitch, float roll)` | static method | XNA |  |
+| `Matrix CreateOrthographic(float width, float height, float zNearPlane, float zFarPlane)` | static method | XNA |  |
+| `Matrix CreateOrthographicOffCenter(float left, float right, float bottom, float top, float zNearPlane, float zFarPlane)` | static method | XNA |  |
+| `Matrix CreatePerspective(float width, float height, float nearPlaneDistance, float farPlaneDistance)` | static method | XNA |  |
+| `Matrix CreatePerspectiveFieldOfView(float fieldOfView, float aspectRatio, float nearPlaneDistance, float farPlaneDistance)` | static method | XNA |  |
+| `Matrix CreatePerspectiveOffCenter(float left, float right, float bottom, float top, float nearPlaneDistance, float farPlaneDistance)` | static method | XNA |  |
+| `Matrix CreateShadow(Vector3 lightDirection, Plane plane)` | static method | XNA |  |
+| `Matrix CreateReflection(Plane value)` | static method | XNA |  |
 
 ## MechBossSpawnersDropRule
 
@@ -2211,6 +2268,13 @@ A method called when a tile object is placed, for `TileObjectData.newTile`.
 | `new Plane(Vector4 value)` | constructor | XNA | Creates an instance. |
 | `new Plane(Vector3 a, Vector3 b, Vector3 c)` | constructor | XNA | Creates an instance. |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `float Dot(Vector4 value)` | method | XNA |  |
+| `float DotCoordinate(Vector3 value)` | method | XNA |  |
+| `float DotNormal(Vector3 value)` | method | XNA |  |
+| `void Normalize()` | method | XNA |  |
+| `Plane Normalize(Plane value)` | static method | XNA |  |
+| `Plane Transform(Plane plane, Matrix matrix)` | static method | XNA |  |
+| `Plane Transform(Plane plane, Quaternion rotation)` | static method | XNA |  |
 | `PlaneIntersectionType Intersects(BoundingBox box)` | method | XNA |  |
 | `void Intersects(ref BoundingBox box, out PlaneIntersectionType result)` | method | XNA |  |
 | `PlaneIntersectionType Intersects(BoundingSphere sphere)` | method | XNA |  |
@@ -2226,6 +2290,7 @@ What Bunny Loader adds to the point.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new Point(int x, int y)` | constructor | XNA | Creates an instance. |
+| `Point Zero` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
 
 ## Point16
@@ -2354,7 +2419,26 @@ Members: `Arrow`, `ThrownProjectile`, `Boomerang`, `Vilethorn`, `FallingStar`, `
 |---|---|---|---|
 | `new Quaternion(float x, float y, float z, float w)` | constructor | XNA | Creates an instance. |
 | `new Quaternion(Vector3 vectorPart, float scalarPart)` | constructor | XNA | Creates an instance. |
+| `Quaternion Identity` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `Quaternion Add(Quaternion quaternion1, Quaternion quaternion2)` | static method | XNA |  |
+| `Quaternion Subtract(Quaternion quaternion1, Quaternion quaternion2)` | static method | XNA |  |
+| `Quaternion Multiply(Quaternion quaternion1, Quaternion quaternion2)` | static method | XNA |  |
+| `Quaternion Multiply(Quaternion quaternion1, float scaleFactor)` | static method | XNA |  |
+| `Quaternion Divide(Quaternion quaternion1, Quaternion quaternion2)` | static method | XNA |  |
+| `Quaternion Negate(Quaternion quaternion)` | static method | XNA |  |
+| `float Dot(Quaternion quaternion1, Quaternion quaternion2)` | static method | XNA |  |
+| `Quaternion Concatenate(Quaternion value1, Quaternion value2)` | static method | XNA |  |
+| `void Conjugate()` | method | XNA |  |
+| `Quaternion Conjugate(Quaternion value)` | static method | XNA |  |
+| `Quaternion Inverse(Quaternion quaternion)` | static method | XNA |  |
+| `float Length()` | method | XNA |  |
+| `float LengthSquared()` | method | XNA |  |
+| `void Normalize()` | method | XNA |  |
+| `Quaternion Normalize(Quaternion quaternion)` | static method | XNA |  |
+| `Quaternion CreateFromAxisAngle(Vector3 axis, float angle)` | static method | XNA |  |
+| `Quaternion CreateFromYawPitchRoll(float yaw, float pitch, float roll)` | static method | XNA |  |
+| `Quaternion CreateFromRotationMatrix(Matrix matrix)` | static method | XNA |  |
 
 ## Ray
 
@@ -2386,7 +2470,24 @@ What Bunny Loader adds to the rectangle.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new Rectangle(int x, int y, int width, int height)` | constructor | XNA | Creates an instance. |
+| `Rectangle Empty` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `int Left` | property | XNA |  |
+| `int Right` | property | XNA |  |
+| `int Top` | property | XNA |  |
+| `int Bottom` | property | XNA |  |
+| `Point Center` | property | XNA |  |
+| `Point Location` | property | XNA |  |
+| `bool IsEmpty` | property | XNA |  |
+| `bool Contains(int x, int y)` | method | XNA |  |
+| `bool Contains(Point value)` | method | XNA |  |
+| `bool Contains(Rectangle value)` | method | XNA |  |
+| `bool Intersects(Rectangle rect)` | method | XNA |  |
+| `void Offset(int offsetX, int offsetY)` | method | XNA |  |
+| `void Offset(Point offset)` | method | XNA |  |
+| `void Inflate(int horizontalValue, int verticalValue)` | method | XNA |  |
+| `Rectangle Intersect(Rectangle value1, Rectangle value2)` | static method | XNA |  |
+| `Rectangle Union(Rectangle value1, Rectangle value2)` | static method | XNA |  |
 
 ## ReinitializeDuringResizeArraysAttribute
 
@@ -2530,6 +2631,7 @@ What Bunny Loader adds to the sprite batch.
 | `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect, GameNullable<Matrix> transformMatrix, bool defferedBatch)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
 | `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
 | `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect, GameNullable<Matrix> transformMatrix)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
+| `void End()` | method | XNA |  |
 | `void DrawString(SpriteFont spriteFont, string text, Vector2 position, Color color)` | method | XNA |  |
 | `void DrawString(SpriteFont spriteFont, StringBuilder text, Vector2 position, Color color)` | method | XNA |  |
 | `void DrawString(SpriteFont spriteFont, StringBuilder text, Vector2 position, Color color, float rotation, Vector2 origin, float scale, SpriteEffects effects, float layerDepth)` | method | XNA |  |
@@ -2876,7 +2978,35 @@ A 2D vector of the game: position, velocity, scale. Generated proxy, with extras
 | `new Vector2(float x, float y)` | constructor | XNA | Creates an instance. |
 | `new Vector2(float value)` | constructor | XNA | Creates an instance. |
 | `float LengthValue` | property | XNA | The vector's length. Only in Bunny Loader. |
+| `Vector2 Zero` | static property | XNA |  |
+| `Vector2 One` | static property | XNA |  |
+| `Vector2 UnitX` | static property | XNA |  |
+| `Vector2 UnitY` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `Vector2 Add(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `Vector2 Subtract(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `Vector2 Multiply(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `Vector2 Multiply(Vector2 value1, float scaleFactor)` | static method | XNA |  |
+| `Vector2 Divide(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `Vector2 Divide(Vector2 value1, float divider)` | static method | XNA |  |
+| `Vector2 Negate(Vector2 value)` | static method | XNA |  |
+| `float Dot(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `float Distance(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `float DistanceSquared(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `float Length()` | method | XNA |  |
+| `float LengthSquared()` | method | XNA |  |
+| `void Normalize()` | method | XNA |  |
+| `Vector2 Normalize(Vector2 value)` | static method | XNA |  |
+| `Vector2 Lerp(Vector2 value1, Vector2 value2, float amount)` | static method | XNA |  |
+| `Vector2 SmoothStep(Vector2 value1, Vector2 value2, float amount)` | static method | XNA |  |
+| `Vector2 Barycentric(Vector2 value1, Vector2 value2, Vector2 value3, float amount1, float amount2)` | static method | XNA |  |
+| `Vector2 Clamp(Vector2 value1, Vector2 min, Vector2 max)` | static method | XNA |  |
+| `Vector2 Max(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `Vector2 Min(Vector2 value1, Vector2 value2)` | static method | XNA |  |
+| `Vector2 Reflect(Vector2 vector, Vector2 normal)` | static method | XNA |  |
+| `Vector2 Transform(Vector2 position, Matrix matrix)` | static method | XNA |  |
+| `Vector2 Transform(Vector2 value, Quaternion rotation)` | static method | XNA |  |
+| `Vector2 TransformNormal(Vector2 normal, Matrix matrix)` | static method | XNA |  |
 
 ## Vector3
 
@@ -2889,7 +3019,41 @@ A 3D vector, also used for light and color values.
 | `new Vector3(float x, float y, float z)` | constructor | XNA | Creates an instance. |
 | `new Vector3(float value)` | constructor | XNA | Creates an instance. |
 | `new Vector3(Vector2 value, float z)` | constructor | XNA | Creates an instance. |
+| `Vector3 Zero` | static property | XNA |  |
+| `Vector3 One` | static property | XNA |  |
+| `Vector3 UnitX` | static property | XNA |  |
+| `Vector3 UnitY` | static property | XNA |  |
+| `Vector3 UnitZ` | static property | XNA |  |
+| `Vector3 Up` | static property | XNA |  |
+| `Vector3 Down` | static property | XNA |  |
+| `Vector3 Right` | static property | XNA |  |
+| `Vector3 Left` | static property | XNA |  |
+| `Vector3 Forward` | static property | XNA |  |
+| `Vector3 Backward` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `Vector3 Add(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `Vector3 Subtract(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `Vector3 Multiply(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `Vector3 Multiply(Vector3 value1, float scaleFactor)` | static method | XNA |  |
+| `Vector3 Divide(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `Vector3 Divide(Vector3 value1, float value2)` | static method | XNA |  |
+| `Vector3 Negate(Vector3 value)` | static method | XNA |  |
+| `float Dot(Vector3 vector1, Vector3 vector2)` | static method | XNA |  |
+| `Vector3 Cross(Vector3 vector1, Vector3 vector2)` | static method | XNA |  |
+| `float Distance(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `float DistanceSquared(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `float Length()` | method | XNA |  |
+| `float LengthSquared()` | method | XNA |  |
+| `void Normalize()` | method | XNA |  |
+| `Vector3 Normalize(Vector3 value)` | static method | XNA |  |
+| `Vector3 Lerp(Vector3 value1, Vector3 value2, float amount)` | static method | XNA |  |
+| `Vector3 SmoothStep(Vector3 value1, Vector3 value2, float amount)` | static method | XNA |  |
+| `Vector3 Max(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `Vector3 Min(Vector3 value1, Vector3 value2)` | static method | XNA |  |
+| `Vector3 Reflect(Vector3 vector, Vector3 normal)` | static method | XNA |  |
+| `Vector3 Transform(Vector3 position, Matrix matrix)` | static method | XNA |  |
+| `Vector3 Transform(Vector3 value, Quaternion rotation)` | static method | XNA |  |
+| `Vector3 TransformNormal(Vector3 normal, Matrix matrix)` | static method | XNA |  |
 
 ## Vector4
 
@@ -2903,7 +3067,35 @@ A 4D vector, used for shader values and colors.
 | `new Vector4(float value)` | constructor | XNA | Creates an instance. |
 | `new Vector4(Vector2 value, float z, float w)` | constructor | XNA | Creates an instance. |
 | `new Vector4(Vector3 value, float w)` | constructor | XNA | Creates an instance. |
+| `Vector4 Zero` | static property | XNA |  |
+| `Vector4 One` | static property | XNA |  |
+| `Vector4 UnitX` | static property | XNA |  |
+| `Vector4 UnitY` | static property | XNA |  |
+| `Vector4 UnitZ` | static property | XNA |  |
+| `Vector4 UnitW` | static property | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+| `Vector4 Add(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `Vector4 Subtract(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `Vector4 Multiply(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `Vector4 Multiply(Vector4 value1, float scaleFactor)` | static method | XNA |  |
+| `Vector4 Divide(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `Vector4 Divide(Vector4 value1, float divider)` | static method | XNA |  |
+| `Vector4 Negate(Vector4 value)` | static method | XNA |  |
+| `float Dot(Vector4 vector1, Vector4 vector2)` | static method | XNA |  |
+| `float Distance(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `float DistanceSquared(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `float Length()` | method | XNA |  |
+| `float LengthSquared()` | method | XNA |  |
+| `void Normalize()` | method | XNA |  |
+| `Vector4 Normalize(Vector4 vector)` | static method | XNA |  |
+| `Vector4 Max(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `Vector4 Min(Vector4 value1, Vector4 value2)` | static method | XNA |  |
+| `Vector4 Transform(Vector2 position, Matrix matrix)` | static method | XNA |  |
+| `Vector4 Transform(Vector3 position, Matrix matrix)` | static method | XNA |  |
+| `Vector4 Transform(Vector4 vector, Matrix matrix)` | static method | XNA |  |
+| `Vector4 Transform(Vector2 value, Quaternion rotation)` | static method | XNA |  |
+| `Vector4 Transform(Vector3 value, Quaternion rotation)` | static method | XNA |  |
+| `Vector4 Transform(Vector4 value, Quaternion rotation)` | static method | XNA |  |
 
 ## VertexBuffer
 

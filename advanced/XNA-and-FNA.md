@@ -33,7 +33,7 @@ lists every type and what is missing from it.
 
 | Area | Status | What to know |
 |---|---|---|
-| Math: `Vector2/3/4`, `Matrix`, `Rectangle`, `Point`, `Quaternion`, `Plane`, `MathHelper` | Same | FNA's constructors, operators and `==` are there, as are `BoundingBox`, `BoundingSphere`, `BoundingFrustum`, `Ray` and `Curve`. A few overloads that take arrays are missing |
+| Math: `Vector2/3/4`, `Matrix`, `Rectangle`, `Point`, `Quaternion`, `Plane`, `MathHelper` | Same, from FNA | Written in C# from FNA's code, so it behaves as on PC (see below) and runs without calling the game. FNA's constructors, operators and `==` are there, as are `BoundingBox`, `BoundingSphere`, `BoundingFrustum`, `Ray` and `Curve`. A few overloads that take arrays are missing |
 | `Color` | Same, other namespace | It is `Microsoft.Xna.Framework.Graphics.Color`. Add `using Microsoft.Xna.Framework.Graphics;` (tModLoader files usually have it); the full name `Microsoft.Xna.Framework.Color` does not compile |
 | `SpriteBatch` | Same, with limits | `Begin`, `Draw`, `DrawString` (also with a `StringBuilder`) and `End` work, and the matrix passed to `Begin` moves what you draw. `SpriteSortMode.Texture`, `BackToFront` and `FrontToBack` compile and draw in order, like `Deferred`: the phone keeps no layer depth to sort by |
 | Shaders (`Effect`) | Works from `.fxc` | A mod's `.fxc` loads with `Request<Effect>` and draws sprites, dyes and `MiscShaderData` ([Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)) and screen effects ([Screen effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc)). `new Effect(device, bytes)`, `Clone()` and the parameters' class, type, semantic and annotations work too. `.xnb` effects are missing |
@@ -68,6 +68,26 @@ Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main
 `Main.GameViewMatrix.NormalizedTransformationMatrix` is built the same way, so
 code that uses it lines up. `GraphicsDevice.Viewport` is the physical screen;
 do not use it for positions.
+
+**The math follows FNA where the phone's XNA differs.** The phone game has its
+own XNA math, and in a few corners it gives other results than XNA and FNA.
+Your mod gets FNA's answer, the one it gets on PC:
+
+- `Matrix.CreateRotationY` turns the other way on the phone; FNA's has
+  `M13 = -sin`.
+- `MathHelper.Clamp` with `min` above `max` returns `max`; `WrapAngle(-Pi)`
+  returns `Pi`.
+- `Rectangle.Intersects` is false for a rectangle of zero width or height
+  that only touches the other one.
+- `Matrix.Divide(a, b)` divides element by element (the phone multiplies by
+  the inverse); `Quaternion.Concatenate(a, b)` is `b * a`.
+- `Color.Multiply` with a scale below 0 or a result above 255 clamps (the
+  phone lets the byte wrap); `Color.Lerp` truncates instead of rounding.
+- `Matrix.CreateShadow` does not normalize the plane, as in FNA.
+- `Vector2/3/4.Transform` by a `Quaternion`, `Matrix.Lerp`,
+  `Matrix.CreateFromAxisAngle`, `Matrix.CreatePerspective`,
+  `Matrix.CreatePerspectiveOffCenter` and `Plane.Transform` work; on the
+  phone's XNA they throw `NotImplementedException`.
 
 **The `Begin` matrix is applied to the sprites, not by the graphics card.**
 Bunny Loader moves the corners of what you drew before the batch is drawn, so

@@ -64,6 +64,9 @@ What Bunny Loader adds to the color.
 | `new Color(Vector4 color)` | constructor | XNA | Creates an instance. |
 | `Color FromNonPremultiplied(Vector4 vector)` | static method | XNA |  |
 | `Color FromNonPremultiplied(int r, int g, int b, int a)` | static method | XNA |  |
+| `uint PackedValue` | property | XNA |  |
+| `Color Multiply(Color value, float scale)` | static method | XNA |  |
+| `Color Lerp(Color value1, Color value2, float amount)` | static method | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
 
 ## ColorConverter
