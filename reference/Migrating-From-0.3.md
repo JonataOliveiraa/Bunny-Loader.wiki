@@ -28,7 +28,7 @@ the JavaScript engine is in the [history](https://github.com/JonataOliveiraa/Bun
 
 ## Measured on the same phone
 
-Both versions on a **Samsung Galaxy A15 (SM-A156M)**, on 2026-11-03: release
+Both versions on a **Samsung Galaxy A15 (SM-A156M)**: release
 0.3.3 (QuickJS, commit `11a9da4b`) with that commit's test packs and
 ExampleMod, and 0.4.0 (C#) with `ExampleModCSharp` already compiled. Same flat
 test world, same character, hostile NPCs removed on both sides. "Mod code" is

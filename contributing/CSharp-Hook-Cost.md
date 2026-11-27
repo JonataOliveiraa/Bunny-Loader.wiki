@@ -1,6 +1,7 @@
 <!-- crumb --><sub>Contributing</sub><!-- /crumb -->
 
-Measured on MuMu `127.0.0.1:16384` on 2026-10-31, not on a phone yet. MuMu
+The first sections were measured on MuMu `127.0.0.1:16384`;
+[On a phone](#on-a-phone) has the same cases on a real phone. MuMu
 translates ARM to x86 (houdini): microsecond numbers swing up to 2x between
 runs, so every comparison below that matters was made inside one run.
 
@@ -104,7 +105,7 @@ times only compare within a run.
 4. Allocations of 10-22 KB per frame make a gen0 GC every 5-7 s; the frames
    with a GC were not slower than the average here. Low priority.
 
-## After the texture asset cache (2026-11-01)
+## After the texture asset cache
 
 `AssetOfTexture` now keeps a texture-to-asset map: a hit is checked against
 the asset's current texture, a miss scans again at most every 300 updates
@@ -120,7 +121,7 @@ asset name. Same scenario, one run:
 
 Items 2 to 4 above are still open.
 
-## On a phone (2026-11-03)
+## On a phone
 
 Samsung Galaxy A15 (SM-A156M), reached through ZeroTier and wireless
 debugging; `csperf` with `debug.bl.cshookprofile 1`, ExampleModCSharp on,
@@ -150,7 +151,7 @@ the `TEModdedPylon` entities first and scans only when one is inside that
 region: on MuMu, with ExampleModCSharp, 150-180 µs per frame before and
 21-24 µs after (`csperf` now reports it as a focus hook).
 
-## Per-frame pass (2026-11-07)
+## Per-frame pass
 
 Measured on MuMu `127.0.0.1:16384` with `csperfmod` and ExampleModCSharp, old
 and new `BunnyLoader.dll` alternating on the same APK (two rounds each,
@@ -210,7 +211,7 @@ one), `Dust.update` (the mod's own `Lighting.AddLight` per dust), and the
 remaining per-slot entries that a field check cannot decide
 (`RefreshInfoAccsFromItemType`, 64-75 per frame).
 
-## Hosting a world (2026-11-11)
+## Hosting a world
 
 Players reported lag when hosting, and none with the JS engine. Hosting
 (`netMode` 3) runs `Main.TrySyncingMyPlayer`, which calls `Player.clientClone`
@@ -265,7 +266,7 @@ Still open: with a second player, the host and the client allocate about
 spike on the phone), and `PlayerNetHooks` could compare against
 `Main.clientPlayer` instead of taking its own copy every update.
 
-## Time to the title screen (2026-11-04)
+## Time to the title screen
 
 Measured on MuMu `127.0.0.1:16384`, from the tap on Play to `startup: title on
 screen`, with the mod already compiled. Old and new `BunnyLoader.dll` swapped
@@ -372,7 +373,7 @@ screen then waits for the animation to reach its end, at about 15 s. On MuMu
 the mods were the slower of the two, so the gain shows there. Cutting the splash
 once mods are ready already exists, under Quick start
 (`config().fastBoot`, `advanceSplashTimer`). Doing it on every boot would remove
-most of that 8.4 s wait, but the logo screen stays by decision (2026-11-04).
+most of that 8.4 s wait, but the logo screen stays by decision.
 
 The longest `ContentReady` step on the phone is 163 ms. `startup: C# compiled`
 reports about 10700 methods and 3.2 to 3.8 s of JIT.
@@ -381,7 +382,7 @@ reports about 10700 methods and 3.2 to 3.8 s of JIT.
 
 - 7.9 s of JIT remain on MuMu, 2.9 s of it in the base library, and about 2.5 s
   on the phone by the same `JitInfo` count at the end of `LoadMod`. Only
-  precompiling removes it: see [precompiled code](#precompiled-code-mono-aot-2026-11-22).
+  precompiling removes it: see [precompiled code](#precompiled-code-mono-aot).
 - `Layouts.Verify` runs on every boot, about 0.2 s in `StructLayouts..cctor`.
 - The first time a mod compiles on the device costs about 77 s on MuMu on top
   of this (332 files, 21294 lines). The title came up at 109 s in that run. On
@@ -408,7 +409,7 @@ number.
   `JitStart()` in `Host.Initialize` and `JitDump()` at the end of
   `ContentReady`. `jitreport.py` reads the `files/jitprof.txt` it writes.
 
-## The first use of a texture, a sound or a method (2026-11-18)
+## The first use of a texture, a sound or a method
 
 A log of a large mod on a phone showed a hitch the first time a boss, an item
 or a sound came up, even though the mod preloaded its assets. Three costs
@@ -472,7 +473,7 @@ and `ModContent.HasAsset` keeps its answer, which brings the call down to about
 0.3 µs. Game images are only remembered when asked on the game thread, the
 only place where the check can work.
 
-## Precompiled code (Mono AOT, 2026-11-22)
+## Precompiled code (Mono AOT)
 
 After the texture work, about 70% of the black screen between the end of the
 logo and the title was Mono compiling: with Thorium, Consolaria and Split on a
@@ -528,7 +529,7 @@ Three details cost time to find:
 
 ## Against the engine of 0.3.3
 
-Measured on the same phone on 2026-11-03: see
+Measured on the same phone: see
 [Migration to C#](Migrating-From-0.3#measured-on-the-same-phone).
 
 <!-- nav -->
