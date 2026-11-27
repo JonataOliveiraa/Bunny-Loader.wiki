@@ -76,6 +76,46 @@ What Bunny Loader adds to the game's tile animations.
 | `Dictionary<int, AnimationFrameData> AnimationFrameDatas` | static field | **not here** | Internal to the game's class. |
 | `void Unload()` | static method | **not here** | Internal to the game's class. |
 
+## BasicEffect
+
+`class Microsoft.Xna.Framework.Graphics.BasicEffect` : `IEffectMatrices` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `GraphicsDevice GraphicsDevice` | property | XNA |  |
+| `string Name` | property | XNA |  |
+| `object Tag` | property | XNA |  |
+| `bool IsDisposed` | property | XNA |  |
+| `new BasicEffect(GraphicsDevice device)` | constructor | XNA | Creates an instance. |
+| `new BasicEffect(BasicEffect cloneSource)` | constructor | XNA | Creates an instance. |
+| `BasicEffect Clone()` | hook | XNA | A copy of this object. |
+| `Matrix World` | property | XNA |  |
+| `Matrix View` | property | XNA |  |
+| `Matrix Projection` | property | XNA |  |
+| `Vector3 DiffuseColor` | property | XNA |  |
+| `Vector3 EmissiveColor` | property | XNA |  |
+| `Vector3 SpecularColor` | property | XNA |  |
+| `float SpecularPower` | property | XNA |  |
+| `float Alpha` | property | XNA |  |
+| `bool VertexColorEnabled` | property | XNA |  |
+| `bool TextureEnabled` | property | XNA |  |
+| `Texture2D Texture` | property | XNA |  |
+| `bool PreferPerPixelLighting` | property | XNA |  |
+| `Vector3 AmbientLightColor` | property | XNA |  |
+| `Vector3 FogColor` | property | XNA |  |
+| `float FogStart` | property | XNA |  |
+| `float FogEnd` | property | XNA |  |
+| `DirectionalLight DirectionalLight0` | property | XNA |  |
+| `DirectionalLight DirectionalLight1` | property | XNA |  |
+| `DirectionalLight DirectionalLight2` | property | XNA |  |
+| `bool LightingEnabled` | property | XNA |  |
+| `bool FogEnabled` | property | XNA |  |
+| `void EnableDefaultLighting()` | method | XNA |  |
+| `EffectTechnique CurrentTechnique` | property | XNA |  |
+| `EffectTechniqueCollection Techniques` | property | XNA |  |
+| `EffectParameterCollection Parameters` | property | XNA |  |
+| `void Dispose()` | method | XNA |  |
+
 ## BasiliskMountJump
 
 `class Terraria.ModLoader.BasiliskMountJump` : `VanillaExtraJump`
@@ -159,6 +199,120 @@ The shape of a tile: solid, half brick, slopes.
 
 Values: `Solid`, `HalfBlock`, `SlopeDownLeft`, `SlopeDownRight`, `SlopeUpLeft`, `SlopeUpRight`
 
+## BoundingBox
+
+`struct Microsoft.Xna.Framework.BoundingBox` : `IEquatable<BoundingBox>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Min` | field | XNA |  |
+| `Vector3 Max` | field | XNA |  |
+| `int CornerCount` | const | XNA |  |
+| `new BoundingBox(Vector3 min, Vector3 max)` | constructor | XNA | Creates an instance. |
+| `void Contains(ref BoundingBox box, out ContainmentType result)` | method | XNA |  |
+| `void Contains(ref BoundingSphere sphere, out ContainmentType result)` | method | XNA |  |
+| `ContainmentType Contains(Vector3 point)` | method | XNA |  |
+| `ContainmentType Contains(BoundingBox box)` | method | XNA |  |
+| `ContainmentType Contains(BoundingFrustum frustum)` | method | XNA |  |
+| `ContainmentType Contains(BoundingSphere sphere)` | method | XNA |  |
+| `void Contains(ref Vector3 point, out ContainmentType result)` | method | XNA |  |
+| `Vector3[] GetCorners()` | method | XNA |  |
+| `void GetCorners(Vector3[] corners)` | method | XNA |  |
+| `Nullable<float> Intersects(Ray ray)` | method | XNA |  |
+| `void Intersects(ref Ray ray, out Nullable<float> result)` | method | XNA |  |
+| `bool Intersects(BoundingFrustum frustum)` | method | XNA |  |
+| `void Intersects(ref BoundingSphere sphere, out bool result)` | method | XNA |  |
+| `bool Intersects(BoundingBox box)` | method | XNA |  |
+| `PlaneIntersectionType Intersects(Plane plane)` | method | XNA |  |
+| `void Intersects(ref BoundingBox box, out bool result)` | method | XNA |  |
+| `bool Intersects(BoundingSphere sphere)` | method | XNA |  |
+| `void Intersects(ref Plane plane, out PlaneIntersectionType result)` | method | XNA |  |
+| `bool Equals(BoundingBox other)` | method | XNA | Whether both hold the same value. |
+| `BoundingBox CreateFromPoints(IEnumerable<Vector3> points)` | static method | XNA |  |
+| `BoundingBox CreateFromSphere(BoundingSphere sphere)` | static method | XNA |  |
+| `void CreateFromSphere(ref BoundingSphere sphere, out BoundingBox result)` | static method | XNA |  |
+| `BoundingBox CreateMerged(BoundingBox original, BoundingBox additional)` | static method | XNA |  |
+| `void CreateMerged(ref BoundingBox original, ref BoundingBox additional, out BoundingBox result)` | static method | XNA |  |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## BoundingFrustum
+
+`class Microsoft.Xna.Framework.BoundingFrustum` : `IEquatable<BoundingFrustum>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Matrix Matrix` | property | XNA |  |
+| `Plane Near` | property | XNA |  |
+| `Plane Far` | property | XNA |  |
+| `Plane Left` | property | XNA |  |
+| `Plane Right` | property | XNA |  |
+| `Plane Top` | property | XNA |  |
+| `Plane Bottom` | property | XNA |  |
+| `int CornerCount` | const | XNA |  |
+| `new BoundingFrustum(Matrix value)` | constructor | XNA | Creates an instance. |
+| `ContainmentType Contains(BoundingFrustum frustum)` | method | XNA |  |
+| `ContainmentType Contains(BoundingBox box)` | method | XNA |  |
+| `void Contains(ref BoundingBox box, out ContainmentType result)` | method | XNA |  |
+| `ContainmentType Contains(BoundingSphere sphere)` | method | XNA |  |
+| `void Contains(ref BoundingSphere sphere, out ContainmentType result)` | method | XNA |  |
+| `ContainmentType Contains(Vector3 point)` | method | XNA |  |
+| `void Contains(ref Vector3 point, out ContainmentType result)` | method | XNA |  |
+| `Vector3[] GetCorners()` | method | XNA |  |
+| `void GetCorners(Vector3[] corners)` | method | XNA |  |
+| `bool Intersects(BoundingFrustum frustum)` | method | XNA |  |
+| `bool Intersects(BoundingBox box)` | method | XNA |  |
+| `void Intersects(ref BoundingBox box, out bool result)` | method | XNA |  |
+| `bool Intersects(BoundingSphere sphere)` | method | XNA |  |
+| `void Intersects(ref BoundingSphere sphere, out bool result)` | method | XNA |  |
+| `PlaneIntersectionType Intersects(Plane plane)` | method | XNA |  |
+| `void Intersects(ref Plane plane, out PlaneIntersectionType result)` | method | XNA |  |
+| `float Intersects(Ray ray)` | method | XNA |  |
+| `void Intersects(ref Ray ray, out float result)` | method | XNA |  |
+| `bool Equals(BoundingFrustum other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+
+## BoundingSphere
+
+`struct Microsoft.Xna.Framework.BoundingSphere` : `IEquatable<BoundingSphere>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Center` | field | XNA |  |
+| `float Radius` | field | XNA |  |
+| `new BoundingSphere(Vector3 center, float radius)` | constructor | XNA | Creates an instance. |
+| `BoundingSphere Transform(Matrix matrix)` | method | XNA |  |
+| `void Transform(ref Matrix matrix, out BoundingSphere result)` | method | XNA |  |
+| `void Contains(ref BoundingBox box, out ContainmentType result)` | method | XNA |  |
+| `void Contains(ref BoundingSphere sphere, out ContainmentType result)` | method | XNA |  |
+| `void Contains(ref Vector3 point, out ContainmentType result)` | method | XNA |  |
+| `ContainmentType Contains(BoundingBox box)` | method | XNA |  |
+| `ContainmentType Contains(BoundingFrustum frustum)` | method | XNA |  |
+| `ContainmentType Contains(BoundingSphere sphere)` | method | XNA |  |
+| `ContainmentType Contains(Vector3 point)` | method | XNA |  |
+| `bool Equals(BoundingSphere other)` | method | XNA | Whether both hold the same value. |
+| `BoundingSphere CreateFromBoundingBox(BoundingBox box)` | static method | XNA |  |
+| `void CreateFromBoundingBox(ref BoundingBox box, out BoundingSphere result)` | static method | XNA |  |
+| `BoundingSphere CreateFromFrustum(BoundingFrustum frustum)` | static method | XNA |  |
+| `BoundingSphere CreateFromPoints(IEnumerable<Vector3> points)` | static method | XNA |  |
+| `BoundingSphere CreateMerged(BoundingSphere original, BoundingSphere additional)` | static method | XNA |  |
+| `void CreateMerged(ref BoundingSphere original, ref BoundingSphere additional, out BoundingSphere result)` | static method | XNA |  |
+| `bool Intersects(BoundingBox box)` | method | XNA |  |
+| `void Intersects(ref BoundingBox box, out bool result)` | method | XNA |  |
+| `bool Intersects(BoundingFrustum frustum)` | method | XNA |  |
+| `bool Intersects(BoundingSphere sphere)` | method | XNA |  |
+| `void Intersects(ref BoundingSphere sphere, out bool result)` | method | XNA |  |
+| `float Intersects(Ray ray)` | method | XNA |  |
+| `void Intersects(ref Ray ray, out float result)` | method | XNA |  |
+| `PlaneIntersectionType Intersects(Plane plane)` | method | XNA |  |
+| `void Intersects(ref Plane plane, out PlaneIntersectionType result)` | method | XNA |  |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
 ## BuffDefinition
 
 `class Terraria.ModLoader.Config.BuffDefinition` : `EntityDefinition`
@@ -228,6 +382,12 @@ Custom buff time text, per buff.
 | `bool ContainsKey(int buffType)` | method | **only here** | Whether there is an entry for this ID. |
 | `bool TryGetValue(int buffType, out IBuffTextHandler handler)` | method | **only here** | Reads an entry if there is one. |
 | `bool Remove(int buffType)` | method | **only here** | Removes an entry. |
+
+## BufferUsage
+
+`enum Microsoft.Xna.Framework.Graphics.BufferUsage` · **only in Bunny Loader**
+
+Values: `None`, `WriteOnly`
 
 ## BuilderToggle
 
@@ -563,6 +723,64 @@ Cursor icons in the inventory.
 
 Members: `DefaultCursor`, `SmartCursor`, `Magnifiers`, `FavoriteStar`, `CameraLight`, `CameraDark`, `TrashCan`, `BackInventory`, `ChestToInventory`, `InventoryToChest`, `QuickSell`, `DefaultCursorOutline`, `SmartCursorOutline`, `GamepadSmartCursor`, `GamepadSmartCursorOutline`, `GamepadDefaultCursor`, `GamepadDefaultCursorOutline`, `GamepadSmartCursorAlt`
 
+## Curve
+
+`class Microsoft.Xna.Framework.Curve` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool IsConstant` | property | XNA |  |
+| `CurveKeyCollection Keys` | property | XNA |  |
+| `CurveLoopType PostLoop` | property | XNA |  |
+| `CurveLoopType PreLoop` | property | XNA |  |
+| `new Curve()` | constructor | XNA | Creates an instance. |
+| `Curve Clone()` | method | XNA | A copy of this object. |
+| `float Evaluate(float position)` | method | XNA |  |
+| `void ComputeTangents(CurveTangent tangentType)` | method | XNA |  |
+| `void ComputeTangents(CurveTangent tangentInType, CurveTangent tangentOutType)` | method | XNA |  |
+| `void ComputeTangent(int keyIndex, CurveTangent tangentType)` | method | XNA |  |
+| `void ComputeTangent(int keyIndex, CurveTangent tangentInType, CurveTangent tangentOutType)` | method | XNA |  |
+
+## CurveKey
+
+`class Microsoft.Xna.Framework.CurveKey` : `IEquatable<CurveKey>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `CurveContinuity Continuity` | property | XNA |  |
+| `float Position` | property | XNA |  |
+| `float TangentIn` | property | XNA |  |
+| `float TangentOut` | property | XNA |  |
+| `float Value` | property | XNA |  |
+| `new CurveKey(float position, float value)` | constructor | XNA | Creates an instance. |
+| `new CurveKey(float position, float value, float tangentIn, float tangentOut)` | constructor | XNA | Creates an instance. |
+| `new CurveKey(float position, float value, float tangentIn, float tangentOut, CurveContinuity continuity)` | constructor | XNA | Creates an instance. |
+| `CurveKey Clone()` | method | XNA | A copy of this object. |
+| `int CompareTo(CurveKey other)` | method | XNA |  |
+| `bool Equals(CurveKey other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+
+## CurveKeyCollection
+
+`class Microsoft.Xna.Framework.CurveKeyCollection` : `ICollection<CurveKey>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `int Count` | property | XNA | How many items it holds. |
+| `bool IsReadOnly` | property | XNA |  |
+| `CurveKey this[int index]` | indexer | XNA | Reads or writes one entry. |
+| `new CurveKeyCollection()` | constructor | XNA | Creates an instance. |
+| `void Add(CurveKey item)` | method | XNA |  |
+| `void Clear()` | method | XNA |  |
+| `CurveKeyCollection Clone()` | method | XNA | A copy of this object. |
+| `bool Contains(CurveKey item)` | method | XNA |  |
+| `void CopyTo(CurveKey[] array, int arrayIndex)` | method | XNA |  |
+| `IEnumerator<CurveKey> GetEnumerator()` | method | XNA | Walks the items in `foreach`. |
+| `int IndexOf(CurveKey item)` | method | XNA |  |
+| `bool Remove(CurveKey item)` | method | XNA | Removes an entry. |
+| `void RemoveAt(int index)` | method | XNA |  |
+
 ## CustomModConfigItemAttribute
 
 `class Terraria.ModLoader.Config.CustomModConfigItemAttribute` : `Attribute`
@@ -597,6 +815,18 @@ Corresponds to values assigned to `dashType`.
 | `int SolarFlare` | const | same |  |
 | `int Unused4` | const | same |  |
 | `int CrystalAssassin` | const | same |  |
+
+## DirectionalLight
+
+`class Microsoft.Xna.Framework.Graphics.DirectionalLight` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Direction` | property | XNA |  |
+| `Vector3 DiffuseColor` | property | XNA |  |
+| `Vector3 SpecularColor` | property | XNA |  |
+| `bool Enabled` | property | XNA |  |
+| `new DirectionalLight(EffectParameter directionParameter, EffectParameter diffuseColorParameter, EffectParameter specularColorParameter, DirectionalLight cloneSource)` | constructor | XNA | Creates an instance. |
 
 ## DrawAnimationVertical
 
@@ -802,6 +1032,30 @@ If present, this data will be presented as a drop down. Currently only affects e
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 
+## DynamicIndexBuffer
+
+`class Microsoft.Xna.Framework.Graphics.DynamicIndexBuffer` : `IndexBuffer` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool IsContentLost` | property | XNA |  |
+| `EventHandler<EventArgs> ContentLost` | event | XNA |  |
+| `new DynamicIndexBuffer(GraphicsDevice graphicsDevice, IndexElementSize indexElementSize, int indexCount, BufferUsage usage)` | constructor | XNA | Creates an instance. |
+| `new DynamicIndexBuffer(GraphicsDevice graphicsDevice, Type indexType, int indexCount, BufferUsage usage)` | constructor | XNA | Creates an instance. |
+| `void SetData<T>(int offsetInBytes, T[] data, int startIndex, int elementCount, SetDataOptions options)` | method | XNA |  |
+| `void SetData<T>(T[] data, int startIndex, int elementCount, SetDataOptions options)` | method | XNA |  |
+
+## DynamicVertexBuffer
+
+`class Microsoft.Xna.Framework.Graphics.DynamicVertexBuffer` : `VertexBuffer` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool IsContentLost` | property | XNA |  |
+| `EventHandler<EventArgs> ContentLost` | event | XNA |  |
+| `new DynamicVertexBuffer(GraphicsDevice graphicsDevice, VertexDeclaration vertexDeclaration, int vertexCount, BufferUsage bufferUsage)` | constructor | XNA | Creates an instance. |
+| `new DynamicVertexBuffer(GraphicsDevice graphicsDevice, Type vertexType, int vertexCount, BufferUsage bufferUsage)` | constructor | XNA | Creates an instance. |
+
 ## Effect
 
 `struct Microsoft.Xna.Framework.Graphics.Effect` · **only in Bunny Loader**
@@ -810,7 +1064,42 @@ What Bunny Loader adds to the game's effect.
 
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
+| `new Effect(GraphicsDevice graphicsDevice, byte[] effectCode)` | constructor | XNA | Creates an instance. |
+| `new Effect(Effect cloneSource)` | constructor | XNA | Creates an instance. |
 | `EffectTechniqueCollection Techniques` | property | XNA | Every technique of a mod's `.fxc`; for a game effect, its current technique only. |
+| `Effect Clone()` | method | XNA | A copy of this object. |
+| `void Clone(Effect cloneSource)` | method | XNA | A copy of this object. |
+
+## EffectAnnotation
+
+`class Microsoft.Xna.Framework.Graphics.EffectAnnotation` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `string Name` | property | XNA |  |
+| `string Semantic` | property | XNA |  |
+| `EffectParameterClass ParameterClass` | property | XNA |  |
+| `EffectParameterType ParameterType` | property | XNA |  |
+| `int RowCount` | property | XNA |  |
+| `int ColumnCount` | property | XNA |  |
+| `bool GetValueBoolean()` | method | XNA |  |
+| `int GetValueInt32()` | method | XNA |  |
+| `float GetValueSingle()` | method | XNA |  |
+| `string GetValueString()` | method | XNA |  |
+| `Vector2 GetValueVector2()` | method | XNA |  |
+| `Vector3 GetValueVector3()` | method | XNA |  |
+| `Vector4 GetValueVector4()` | method | XNA |  |
+| `Matrix GetValueMatrix()` | method | XNA |  |
+
+## EffectAnnotationCollection
+
+`class Microsoft.Xna.Framework.Graphics.EffectAnnotationCollection` : `IEnumerable<EffectAnnotation>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `int Count` | property | XNA | How many items it holds. |
+| `EffectAnnotation this[int index]` | indexer | XNA | Reads or writes one entry. |
+| `List<EffectAnnotation>.Enumerator GetEnumerator()` | method | XNA | Walks the items in `foreach`. |
 
 ## EffectParameter
 
@@ -820,8 +1109,51 @@ What Bunny Loader adds to the game's effect parameter.
 
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
+| `EffectParameterClass ParameterClass` | property | XNA |  |
+| `EffectParameterType ParameterType` | property | XNA |  |
+| `int RowCount` | property | XNA |  |
+| `int ColumnCount` | property | XNA |  |
+| `string Semantic` | property | XNA |  |
+| `EffectAnnotationCollection Annotations` | property | XNA |  |
+| `EffectParameterCollection Elements` | property | XNA |  |
 | `void SetValue(int value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
 | `void SetValue(Texture2D value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Texture value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(bool value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(float value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Vector2 value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Vector3 value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Vector4 value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Quaternion value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Matrix value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValueTranspose(Matrix value)` | method | XNA |  |
+| `void SetValueTranspose(Matrix[] value)` | method | XNA |  |
+| `void SetValue(Matrix[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(float[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(int[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(bool[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Vector2[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Vector3[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Vector4[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(Quaternion[] value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `void SetValue(string value)` | method | XNA | `int` is stored as a float. A `Texture2D` goes to a sampler of a mod's `.fxc`: `uImage1` to `uImage3`. |
+| `bool GetValueBoolean()` | method | XNA |  |
+| `int GetValueInt32()` | method | XNA |  |
+| `float GetValueSingle()` | method | XNA |  |
+| `Vector2 GetValueVector2()` | method | XNA |  |
+| `Vector3 GetValueVector3()` | method | XNA |  |
+| `Vector4 GetValueVector4()` | method | XNA |  |
+| `Quaternion GetValueQuaternion()` | method | XNA |  |
+| `Matrix GetValueMatrix()` | method | XNA |  |
+| `Matrix GetValueMatrixTranspose()` | method | XNA |  |
+| `Matrix[] GetValueMatrixArray(int count)` | method | XNA |  |
+| `Texture2D GetValueTexture2D()` | method | XNA |  |
+
+## EffectParameterClass
+
+`enum Microsoft.Xna.Framework.Graphics.EffectParameterClass` · **only in Bunny Loader**
+
+Values: `Scalar`, `Vector`, `Matrix`, `Object`, `Struct`
 
 ## EffectParameterCollection
 
@@ -831,7 +1163,22 @@ An effect's parameters, by index or by name.
 
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
+| `EffectParameter GetParameterBySemantic(string semantic)` | method | XNA |  |
 | `EffectParameter this[int index]` | indexer | XNA | Reads or writes one entry. |
+
+## EffectParameterType
+
+`enum Microsoft.Xna.Framework.Graphics.EffectParameterType` · **only in Bunny Loader**
+
+Values: `Void`, `Bool`, `Int32`, `Single`, `String`, `Texture`, `Texture1D`, `Texture2D`, `Texture3D`, `TextureCube`
+
+## EffectPass
+
+`struct Microsoft.Xna.Framework.Graphics.EffectPass` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `EffectAnnotationCollection Annotations` | property | XNA |  |
 
 ## EffectPassCollection
 
@@ -842,6 +1189,14 @@ An effect's passes, by index or by name.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `EffectPass this[int index]` | indexer | XNA | Reads or writes one entry. |
+
+## EffectTechnique
+
+`struct Microsoft.Xna.Framework.Graphics.EffectTechnique` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `EffectAnnotationCollection Annotations` | property | XNA |  |
 
 ## EffectTechniqueCollection
 
@@ -1209,6 +1564,27 @@ One of the game's extra jumps, as an `ExtraJump` you can position against or rea
 |---|---|---|---|
 | `float GetDurationMultiplier(Player player)` | override | same | Vanilla's jumps use the following values: Basilisk mount: 0.75 Blizzard in a Bottle: 1.5 Cloud in a Bottle: 0.75 Fart in a Jar: 2 Goat mount: 2 Sandstorm in a Bottle: 3 Santank mount: 2 Tsunami in a Bottle: 1.25 Unicorn mount: 2 |
 
+## GraphicsDevice
+
+`struct Microsoft.Xna.Framework.Graphics.GraphicsDevice` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `IndexBuffer Indices` | property | XNA |  |
+| `void SetVertexBuffer(VertexBuffer vertexBuffer)` | method | XNA |  |
+| `void SetVertexBuffer(VertexBuffer vertexBuffer, int vertexOffset)` | method | XNA |  |
+| `void SetVertexBuffers(params VertexBufferBinding[] vertexBuffers)` | method | XNA |  |
+| `VertexBufferBinding[] GetVertexBuffers()` | method | XNA |  |
+| `void DrawPrimitives(PrimitiveType primitiveType, int vertexStart, int primitiveCount)` | method | XNA |  |
+| `void DrawIndexedPrimitives(PrimitiveType primitiveType, int baseVertex, int minVertexIndex, int numVertices, int startIndex, int primitiveCount)` | method | XNA |  |
+| `void DrawInstancedPrimitives(PrimitiveType primitiveType, int baseVertex, int minVertexIndex, int numVertices, int startIndex, int primitiveCount, int instanceCount)` | method | XNA |  |
+| `void DrawUserPrimitives<T>(PrimitiveType primitiveType, T[] vertexData, int vertexOffset, int primitiveCount)` | method | XNA |  |
+| `void DrawUserPrimitives<T>(PrimitiveType primitiveType, T[] vertexData, int vertexOffset, int primitiveCount, VertexDeclaration vertexDeclaration)` | method | XNA |  |
+| `void DrawUserIndexedPrimitives<T>(PrimitiveType primitiveType, T[] vertexData, int vertexOffset, int numVertices, short[] indexData, int indexOffset, int primitiveCount)` | method | XNA |  |
+| `void DrawUserIndexedPrimitives<T>(PrimitiveType primitiveType, T[] vertexData, int vertexOffset, int numVertices, short[] indexData, int indexOffset, int primitiveCount, VertexDeclaration vertexDeclaration)` | method | XNA |  |
+| `void DrawUserIndexedPrimitives<T>(PrimitiveType primitiveType, T[] vertexData, int vertexOffset, int numVertices, int[] indexData, int indexOffset, int primitiveCount)` | method | XNA |  |
+| `void DrawUserIndexedPrimitives<T>(PrimitiveType primitiveType, T[] vertexData, int vertexOffset, int numVertices, int[] indexData, int indexOffset, int primitiveCount, VertexDeclaration vertexDeclaration)` | method | XNA |  |
+
 ## ICustomAutoload
 
 `interface Terraria.ModLoader.ICustomAutoload`
@@ -1218,6 +1594,40 @@ Provides a static abstract `Autoload` method for mods to implement their own aut
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `void Autoload(Mod mod)` | hook | same | Called instead of the normal loading. |
+
+## IEffectFog
+
+`interface Microsoft.Xna.Framework.Graphics.IEffectFog` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool FogEnabled` | hook | XNA |  |
+| `float FogStart` | hook | XNA |  |
+| `float FogEnd` | hook | XNA |  |
+| `Vector3 FogColor` | hook | XNA |  |
+
+## IEffectLights
+
+`interface Microsoft.Xna.Framework.Graphics.IEffectLights` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 AmbientLightColor` | hook | XNA |  |
+| `DirectionalLight DirectionalLight0` | hook | XNA |  |
+| `DirectionalLight DirectionalLight1` | hook | XNA |  |
+| `DirectionalLight DirectionalLight2` | hook | XNA |  |
+| `bool LightingEnabled` | hook | XNA |  |
+| `void EnableDefaultLighting()` | hook | XNA |  |
+
+## IEffectMatrices
+
+`interface Microsoft.Xna.Framework.Graphics.IEffectMatrices` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Matrix World` | hook | XNA |  |
+| `Matrix View` | hook | XNA |  |
+| `Matrix Projection` | hook | XNA |  |
 
 ## IEntityWithGlobals
 
@@ -1345,6 +1755,14 @@ Common to mod trees and palm trees.
 | `int TreeLeaf()` | hook | same | The gore of its leaves. |
 | `bool Shake(int x, int y, ref bool createLeaves)` | hook | same | What falls when it is shaken. |
 
+## IVertexType
+
+`interface Microsoft.Xna.Framework.Graphics.IVertexType` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `VertexDeclaration VertexDeclaration` | hook | XNA |  |
+
 ## ImmunityCooldownID
 
 `static class Terraria.ID.ImmunityCooldownID`
@@ -1352,6 +1770,35 @@ Common to mod trees and palm trees.
 The kinds of immunity after a hit.
 
 Members: `General`, `TileContactDamage`, `Bosses`, `BossNoCheese`, `DD2OgreKnockback`, `WrongBugNet`, `Lava`, `PaladinsShield`, `Count`
+
+## IndexBuffer
+
+`class Microsoft.Xna.Framework.Graphics.IndexBuffer` : `IDisposable` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `GraphicsDevice GraphicsDevice` | property | XNA |  |
+| `IndexElementSize IndexElementSize` | property | XNA |  |
+| `int IndexCount` | property | XNA |  |
+| `BufferUsage BufferUsage` | property | XNA |  |
+| `string Name` | property | XNA |  |
+| `object Tag` | property | XNA |  |
+| `bool IsDisposed` | property | XNA |  |
+| `new IndexBuffer(GraphicsDevice graphicsDevice, IndexElementSize indexElementSize, int indexCount, BufferUsage bufferUsage)` | constructor | XNA | Creates an instance. |
+| `new IndexBuffer(GraphicsDevice graphicsDevice, Type indexType, int indexCount, BufferUsage bufferUsage)` | constructor | XNA | Creates an instance. |
+| `void SetData<T>(T[] data)` | method | XNA |  |
+| `void SetData<T>(T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void SetData<T>(int offsetInBytes, T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void GetData<T>(T[] data)` | method | XNA |  |
+| `void GetData<T>(T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void GetData<T>(int offsetInBytes, T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void Dispose()` | method | XNA |  |
+
+## IndexElementSize
+
+`enum Microsoft.Xna.Framework.Graphics.IndexElementSize` · **only in Bunny Loader**
+
+Values: `SixteenBits`, `ThirtyTwoBits`
 
 ## InfoDisplay
 
@@ -1395,6 +1842,15 @@ Compiles a member ahead only when all the named mods are enabled. Put it on code
 | `string[] Names` | field | same | The mods that must be enabled. |
 | `new JITWhenModsEnabledAttribute(params string[] names)` | constructor | same | Creates an instance. |
 | `bool ShouldJIT(MemberInfo member)` | override | same | Whether all the named mods are enabled. |
+
+## KeyboardState
+
+`struct Microsoft.Xna.Framework.Input.KeyboardState` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new KeyboardState(params Keys[] keys)` | constructor | XNA | Creates an instance. |
+| `KeyState this[Keys key]` | indexer | XNA | Reads or writes one entry. |
 
 ## LeadingConditionRule
 
@@ -1491,6 +1947,15 @@ What Bunny Loader adds to the game's main class.
 | `IEnumerable<NPC> ActiveNPCs` | static property | differs | Use to iterate over active players. Game logic is usually only interested in `active` elements, this iterator facilitates that usage and allows for simpler and more readable code. Typically used in a foreach statement: foreach (var npc in Main.ActiveNPCs) { // Code } This is equivalent to the less convenient approach: for (int i = 0; i < Main.maxNPCs; i++) { var npc = Main.npc[i]; if (!npc.active) continue; // Code } Note that if the index of the NPC in the `npc` array is needed, `whoAmI` can be used. tML: `ActiveNPCIterator ActiveNPCs` |
 | `IEnumerable<Projectile> ActiveProjectiles` | static property | differs | Use to iterate over active projectiles. Game logic is usually only interested in `active` elements, this iterator facilitates that usage and allows for simpler and more readable code. Typically used in a foreach statement: foreach (var projectile in Main.ActiveProjectiles) { // Code } This is equivalent to the less convenient approach: for (int i = 0; i < Main.maxProjectiles; i++) { var projectile = Main.projectile[i]; if (!projectile.active) continue; // Code } Note that if the index of the Projectile in the `projectile` array is needed, `whoAmI` can be used. tML: `ActiveProjectileIterator ActiveProjectiles` |
 
+## Matrix
+
+`struct Microsoft.Xna.Framework.Matrix` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new Matrix(float m11, float m12, float m13, float m14, float m21, float m22, float m23, float m24, float m31, float m32, float m33, float m34, float m41, float m42, float m43, float m44)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
 ## MechBossSpawnersDropRule
 
 `class Terraria.GameContent.ItemDropRules.MechBossSpawnersDropRule` : `NativeDropRule`
@@ -1542,6 +2007,8 @@ A named shader for any sprite: `GameShaders.Misc[name].Apply()` in an `Immediate
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new MiscShaderData(Asset<Effect> shader, string passName)` | constructor | **only here** | Creates an instance. |
+| `void Apply(GameNullable<DrawData> drawData)` | method | differs | tML: `void Apply(DrawData drawData)` |
+| `void Apply(Entity entity, GameNullable<DrawData> drawData)` | method | differs | tML: `void Apply(DrawData drawData)` |
 
 ## MiscShaderDictionary
 
@@ -1572,6 +2039,15 @@ Base of the mod backgrounds.
 A ModSide enum defines how mods are synced between clients and servers. You can set your mod's ModSide from its build.txt file.
 
 Values: `Both`, `Client`, `Server`, `NoSync`
+
+## MouseState
+
+`struct Microsoft.Xna.Framework.Input.MouseState` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new MouseState(int x, int y, int scrollWheel, ButtonState leftButton, ButtonState middleButton, ButtonState rightButton, ButtonState xButton1, ButtonState xButton2)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
 
 ## MultipliableFloat
 
@@ -1724,6 +2200,23 @@ A method called when a tile object is placed, for `TileObjectData.newTile`.
 |---|---|---|---|
 | `new PlacementHook(Func<int, int, int, int, int, int, int> hook, int badReturn, int badResponse, bool processedCoordinates)` | constructor | **only here** | Creates an instance. |
 
+## Plane
+
+`struct Microsoft.Xna.Framework.Plane` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new Plane(Vector3 normal, float d)` | constructor | XNA | Creates an instance. |
+| `new Plane(float a, float b, float c, float d)` | constructor | XNA | Creates an instance. |
+| `new Plane(Vector4 value)` | constructor | XNA | Creates an instance. |
+| `new Plane(Vector3 a, Vector3 b, Vector3 c)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
+| `PlaneIntersectionType Intersects(BoundingBox box)` | method | XNA |  |
+| `void Intersects(ref BoundingBox box, out PlaneIntersectionType result)` | method | XNA |  |
+| `PlaneIntersectionType Intersects(BoundingSphere sphere)` | method | XNA |  |
+| `void Intersects(ref BoundingSphere sphere, out PlaneIntersectionType result)` | method | XNA |  |
+| `PlaneIntersectionType Intersects(BoundingFrustum frustum)` | method | XNA |  |
+
 ## Point
 
 `struct Microsoft.Xna.Framework.Point` · **only in Bunny Loader**
@@ -1733,6 +2226,7 @@ What Bunny Loader adds to the point.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new Point(int x, int y)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
 
 ## Point16
 
@@ -1742,6 +2236,11 @@ A tile position in two `short`.
 
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
+| `new Point16(short x, short y)` | constructor | same | Creates an instance. |
+| `new Point16(Point point)` | constructor | same | Creates an instance. |
+| `new Point16(int size)` | constructor | differs | Creates an instance. tML: `new Point16(Point point)` |
+| `new Point16(short size)` | constructor | differs | Creates an instance. tML: `new Point16(Point point)` |
+| `string ToString()` | override | same | The text form of this value. |
 | `void Deconstruct(out int x, out int y)` | method | **only here** | Takes the value apart in a `var (a, b) = value` assignment. |
 | `Point16 Zero` | static field | same | The point (0, 0). |
 | `Point16 NegativeOne` | static field | same | The point (-1, -1). |
@@ -1833,6 +2332,12 @@ PrefixDefinition represents a Prefix identity.
 | `PrefixDefinition Load(TagCompound tag)` | static method | same | Rebuilds the definition from a tag. |
 | `string DisplayName` | override | same | The name shown to the player, as localized text. |
 
+## PrimitiveType
+
+`enum Microsoft.Xna.Framework.Graphics.PrimitiveType` · **only in Bunny Loader**
+
+Values: `TriangleList`, `TriangleStrip`, `LineList`, `LineStrip`, `PointListEXT`
+
 ## ProjAIStyleID
 
 `static class Terraria.ID.ProjAIStyleID`
@@ -1840,6 +2345,37 @@ PrefixDefinition represents a Prefix identity.
 Values of `Projectile.aiStyle`.
 
 Members: `Arrow`, `ThrownProjectile`, `Boomerang`, `Vilethorn`, `FallingStar`, `Powder`, `Hook`, `Bounce`, `MagicMissile`, `FallingTile`, `FloatingFollow`, `Stream`, `Harpoon`, `GroundProjectile`, `Flail`, `Explosive`, `GraveMarker`, `Sickle`, `Spear`, `Drill`, `MusicNote`, `IceRod`, `Flames`, `CrystalShard`, `Boulder`, `Pet`, `Beam`, `ColdBolt`, `GemStaffBolt`, `Mushroom`, `Spray`, `BeachBall`, `Flare`, `FireWork`, `RopeCoil`, `SmallFlying`, `SpearTrap`, `FlameThrower`, `MechanicalPiranha`, `Leaf`, `FlowerPetal`, `CrystalLeaf`, `CrystalLeafShot`, `MoveShort`, `RainCloud`, `Rainbow`, `MagnetSphere`, `Ray`, `ExplosiveBunny`, `Inferno`, `LostSoul`, `Heal`, `FrostHydra`, `Raven`, `FlamingJack`, `FlamingScythe`, `NorthPoleSpear`, `Present`, `SpectreWrath`, `WaterJet`, `Bobber`, `Hornet`, `BabySpider`, `Nado`, `SharknadoBolt`, `MiniTwins`, `CommonFollow`, `MolotovCocktail`, `Flairon`, `FlaironBubble`, `Typhoon`, `Bubble`, `FireWorkFountain`, `ScutlixLaser`, `HeldProjectile`, `Crosshair`, `Electrosphere`, `Xenopopper`, `MartianDeathRay`, `MartianRocket`, `InfluxWaver`, `PhantasmalEye`, `PhantasmalSphere`, `ThickLaser`, `MoonLeech`, `IceMist`, `CursedFlameWall`, `LightningOrb`, `LightningRitual`, `MagicLantern`, `ShadowFlame`, `ToxicCloud`, `Nail`, `CoinPortal`, `ToxicBubble`, `IchorSplash`, `FlyingPiggyBank`, `MysteriousTablet`, `Yoyo`, `MedusaRay`, `HorizontalRay`, `LunarProjectile`, `Starmark`, `BrainofConfusion`, `SporeTrap`, `SporeGas`, `NebulaSphere`, `Vortex`, `MechanicWrench`, `NurseSyringe`, `DryadWard`, `SmallProximityExplosion`, `StickProjectile`, `PortalGate`, `TerrarianBeam`, `DrakomiteFlare`, `SolarEffect`, `NebulaArcanum`, `ArcanumSubShot`, `StardustGuardian`, `StardustDragon`, `ReleasedEnergy`, `LunarSentry`, `FloatInFrontPet`, `WireKite`, `Geyser`, `AncientStorm`, `AncientStormMark`, `SpiritFlame`, `DD2FlameBurst`, `DD2FlameBurstShot`, `DD2GrimEnd`, `DD2DarkSigil`, `DD2Ballista`, `UpwardExpand`, `DD2BetsysBreath`, `DD2LightningAura`, `DD2ExplosiveTrap`, `DD2ExplosiveTrapExplosion`, `SleepyOctopod`, `PoleSmash`, `ForwardStab`, `Ghast`, `FloatBehindPet`, `WisdomWhirlwind`, `DD2Victory`, `CelebrationMk2Shots`, `FallingStarAnimation`, `GolfBall`, `GolfClub`, `SuperStar`, `SuperStarBeam`, `ToiletEffect`, `VoidBag`, `SnakeCoil`, `Terraprisma`, `BloodThorn`, `Finch`, `PaperPlane`, `Kite`, `ShortSword`, `DesertTiger`, `Chum`, `DesertTigerBall`, `Whip`, `ReleasedProjectile`, `StellarTune`, `FirstFractal`, `EnchantedDagger`, `FairyGlowStick`, `FloatAndFly`, `SplitShotCore`, `EverlastingRainbow`, `WormPet`, `TitaniumShard`, `Reaping`, `CoolFlake`, `FireCracker`, `EtherealLance`, `SunDance`, `TwilightLance`, `Zenith`, `ZoologistStike`, `TorchGod`, `LifeDrain`, `PrincessWeapon`, `ShadowHand`, `LightsBane`, `Volcano`, `NightsEdge`, `TrueNightsEdge`, `JuminoAnimation`, `Flamethrower`, `HorsemanPumpkin`, `JimsDrone`, `Petal`, `CeilingAndHoverTurret`, `Flint`, `MeteorOre`, `BirdDroppings`, `ThrownMelee`, `TorchGodHelper`, `StormLightning`, `Digtoise`, `RemoteControlCar`, `ForbiddenMinion`, `SnappingStoneUnused`, `GlacierFangShot`, `ChlorophyteClaymoreBladeSlam`, `YoyoShots`
+
+## Quaternion
+
+`struct Microsoft.Xna.Framework.Quaternion` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new Quaternion(float x, float y, float z, float w)` | constructor | XNA | Creates an instance. |
+| `new Quaternion(Vector3 vectorPart, float scalarPart)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## Ray
+
+`struct Microsoft.Xna.Framework.Ray` : `IEquatable<Ray>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Position` | field | XNA |  |
+| `Vector3 Direction` | field | XNA |  |
+| `new Ray(Vector3 position, Vector3 direction)` | constructor | XNA | Creates an instance. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `bool Equals(Ray other)` | method | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `float Intersects(BoundingBox box)` | method | XNA |  |
+| `void Intersects(ref BoundingBox box, out float result)` | method | XNA |  |
+| `float Intersects(BoundingSphere sphere)` | method | XNA |  |
+| `float Intersects(Plane plane)` | method | XNA |  |
+| `float Intersects(BoundingFrustum frustum)` | method | XNA |  |
+| `void Intersects(ref Plane plane, out float result)` | method | XNA |  |
+| `void Intersects(ref BoundingSphere sphere, out float result)` | method | XNA |  |
+| `string ToString()` | override | XNA | The text form of this value. |
 
 ## Rectangle
 
@@ -1880,6 +2416,12 @@ One of the game's extra jumps, as an `ExtraJump` you can position against or rea
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `float GetDurationMultiplier(Player player)` | override | same | Vanilla's jumps use the following values: Basilisk mount: 0.75 Blizzard in a Bottle: 1.5 Cloud in a Bottle: 0.75 Fart in a Jar: 2 Goat mount: 2 Sandstorm in a Bottle: 3 Santank mount: 2 Tsunami in a Bottle: 1.25 Unicorn mount: 2 |
+
+## SetDataOptions
+
+`enum Microsoft.Xna.Framework.Graphics.SetDataOptions` · **only in Bunny Loader**
+
+Values: `None`, `Discard`, `NoOverwrite`
 
 ## SetFactory
 
@@ -1984,8 +2526,22 @@ What Bunny Loader adds to the sprite batch.
 
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
+| `void Begin(SpriteSortMode sortMode, bool defferedBatch)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
+| `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect, GameNullable<Matrix> transformMatrix, bool defferedBatch)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
 | `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
 | `void Begin(SpriteSortMode sortMode, BlendState blendState, SamplerState samplerState, DepthStencilState depthStencilState, RasterizerState rasterizerState, Effect effect, GameNullable<Matrix> transformMatrix)` | method | XNA | `Begin` that accepts a `null` effect, as tModLoader code passes it. |
+| `void DrawString(SpriteFont spriteFont, string text, Vector2 position, Color color)` | method | XNA |  |
+| `void DrawString(SpriteFont spriteFont, StringBuilder text, Vector2 position, Color color)` | method | XNA |  |
+| `void DrawString(SpriteFont spriteFont, StringBuilder text, Vector2 position, Color color, float rotation, Vector2 origin, float scale, SpriteEffects effects, float layerDepth)` | method | XNA |  |
+| `void DrawString(SpriteFont spriteFont, StringBuilder text, Vector2 position, Color color, float rotation, Vector2 origin, Vector2 scale, SpriteEffects effects, float layerDepth)` | method | XNA |  |
+
+## SpriteFont
+
+`struct Microsoft.Xna.Framework.Graphics.SpriteFont` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector2 MeasureString(StringBuilder text)` | method | XNA |  |
 
 ## SpriteFrame
 
@@ -1997,6 +2553,14 @@ One frame of a sprite sheet.
 |---|---|---|---|
 | `new SpriteFrame(byte columns, byte rows, byte currentColumn, byte currentRow)` | constructor | same | Creates an instance. |
 | `new SpriteFrame(byte columns, byte rows)` | constructor | same | Creates an instance. |
+
+## SpriteViewMatrix
+
+`struct Terraria.Graphics.SpriteViewMatrix`
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Matrix NormalizedTransformationMatrix` | property | same |  |
 
 ## StatInheritanceData
 
@@ -2088,6 +2652,23 @@ Registers the mod surface backgrounds.
 | `void DrawFarTexture()` | method | **not here** | Internal here. |
 | `void DrawMiddleTexture()` | method | **not here** | Internal here. |
 | `void DrawCloseBackground(int style)` | method | **not here** | Internal here. |
+
+## Texture2D
+
+`struct Microsoft.Xna.Framework.Graphics.Texture2D` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new Texture2D(GraphicsDevice graphicsDevice, int width, int height)` | constructor | XNA | Creates an instance. |
+| `new Texture2D(GraphicsDevice graphicsDevice, int width, int height, bool mipMap, SurfaceFormat format)` | constructor | XNA | Creates an instance. |
+| `Texture2D FromStream(GraphicsDevice graphicsDevice, Stream stream)` | static method | XNA |  |
+| `void SaveAsPng(Stream stream, int width, int height)` | method | XNA |  |
+| `void SetData<T>(T[] data)` | method | XNA |  |
+| `void SetData<T>(T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void SetData<T>(int level, Rectangle rect, T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void GetData<T>(T[] data)` | method | XNA |  |
+| `void GetData<T>(T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void GetData<T>(int level, Rectangle rect, T[] data, int startIndex, int elementCount)` | method | XNA |  |
 
 ## TextureAssetArray
 
@@ -2294,8 +2875,6 @@ A 2D vector of the game: position, velocity, scale. Generated proxy, with extras
 |---|---|---|---|
 | `new Vector2(float x, float y)` | constructor | XNA | Creates an instance. |
 | `new Vector2(float value)` | constructor | XNA | Creates an instance. |
-| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
-| `int GetHashCode()` | override | XNA | The hash of this value. |
 | `float LengthValue` | property | XNA | The vector's length. Only in Bunny Loader. |
 | `string ToString()` | override | XNA | The text form of this value. |
 
@@ -2308,6 +2887,8 @@ A 3D vector, also used for light and color values.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new Vector3(float x, float y, float z)` | constructor | XNA | Creates an instance. |
+| `new Vector3(float value)` | constructor | XNA | Creates an instance. |
+| `new Vector3(Vector2 value, float z)` | constructor | XNA | Creates an instance. |
 | `string ToString()` | override | XNA | The text form of this value. |
 
 ## Vector4
@@ -2319,6 +2900,164 @@ A 4D vector, used for shader values and colors.
 | Member | Kind | tModLoader | What it does |
 |---|---|---|---|
 | `new Vector4(float x, float y, float z, float w)` | constructor | XNA | Creates an instance. |
+| `new Vector4(float value)` | constructor | XNA | Creates an instance. |
+| `new Vector4(Vector2 value, float z, float w)` | constructor | XNA | Creates an instance. |
+| `new Vector4(Vector3 value, float w)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## VertexBuffer
+
+`class Microsoft.Xna.Framework.Graphics.VertexBuffer` : `IDisposable` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `GraphicsDevice GraphicsDevice` | property | XNA |  |
+| `VertexDeclaration VertexDeclaration` | property | XNA |  |
+| `int VertexCount` | property | XNA |  |
+| `BufferUsage BufferUsage` | property | XNA |  |
+| `string Name` | property | XNA |  |
+| `object Tag` | property | XNA |  |
+| `bool IsDisposed` | property | XNA |  |
+| `new VertexBuffer(GraphicsDevice graphicsDevice, VertexDeclaration vertexDeclaration, int vertexCount, BufferUsage bufferUsage)` | constructor | XNA | Creates an instance. |
+| `new VertexBuffer(GraphicsDevice graphicsDevice, Type vertexType, int vertexCount, BufferUsage bufferUsage)` | constructor | XNA | Creates an instance. |
+| `void SetData<T>(T[] data, SetDataOptions options)` | method | XNA |  |
+| `void SetData<T>(T[] data, int startIndex, int elementCount, SetDataOptions options)` | method | XNA |  |
+| `void SetData<T>(int offsetInBytes, T[] data, int startIndex, int elementCount, int vertexStride, SetDataOptions options)` | method | XNA |  |
+| `void GetData<T>(T[] data)` | method | XNA |  |
+| `void GetData<T>(T[] data, int startIndex, int elementCount)` | method | XNA |  |
+| `void GetData<T>(int offsetInBytes, T[] data, int startIndex, int elementCount, int vertexStride)` | method | XNA |  |
+| `void Dispose()` | method | XNA |  |
+
+## VertexBufferBinding
+
+`struct Microsoft.Xna.Framework.Graphics.VertexBufferBinding` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `VertexBufferBinding None` | static field | XNA |  |
+| `VertexBuffer VertexBuffer` | property | XNA |  |
+| `int VertexOffset` | property | XNA |  |
+| `int InstanceFrequency` | property | XNA |  |
+| `new VertexBufferBinding(VertexBuffer vertexBuffer)` | constructor | XNA | Creates an instance. |
+| `new VertexBufferBinding(VertexBuffer vertexBuffer, int vertexOffset)` | constructor | XNA | Creates an instance. |
+| `new VertexBufferBinding(VertexBuffer vertexBuffer, int vertexOffset, int instanceFrequency)` | constructor | XNA | Creates an instance. |
+
+## VertexDeclaration
+
+`class Microsoft.Xna.Framework.Graphics.VertexDeclaration` : `IDisposable` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `int VertexStride` | property | XNA |  |
+| `string Name` | property | XNA |  |
+| `object Tag` | property | XNA |  |
+| `bool IsDisposed` | property | XNA |  |
+| `new VertexDeclaration(params VertexElement[] elements)` | constructor | XNA | Creates an instance. |
+| `new VertexDeclaration(int vertexStride, params VertexElement[] elements)` | constructor | XNA | Creates an instance. |
+| `VertexElement[] GetVertexElements()` | method | XNA |  |
+| `VertexDeclaration FromType(Type vertexType)` | static method | XNA |  |
+| `void Dispose()` | method | XNA |  |
+
+## VertexElement
+
+`struct Microsoft.Xna.Framework.Graphics.VertexElement` : `IEquatable<VertexElement>` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `int Offset` | property | XNA |  |
+| `VertexElementFormat VertexElementFormat` | property | XNA |  |
+| `VertexElementUsage VertexElementUsage` | property | XNA |  |
+| `int UsageIndex` | property | XNA |  |
+| `new VertexElement(int offset, VertexElementFormat elementFormat, VertexElementUsage elementUsage, int usageIndex)` | constructor | XNA | Creates an instance. |
+| `int SizeOf(VertexElementFormat format)` | static method | XNA |  |
+| `bool Equals(VertexElement other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## VertexElementFormat
+
+`enum Microsoft.Xna.Framework.Graphics.VertexElementFormat` · **only in Bunny Loader**
+
+Values: `Single`, `Vector2`, `Vector3`, `Vector4`, `Color`, `Byte4`, `Short2`, `Short4`, `NormalizedShort2`, `NormalizedShort4`, `HalfVector2`, `HalfVector4`
+
+## VertexElementUsage
+
+`enum Microsoft.Xna.Framework.Graphics.VertexElementUsage` · **only in Bunny Loader**
+
+Values: `Position`, `Color`, `TextureCoordinate`, `Normal`, `Binormal`, `Tangent`, `BlendIndices`, `BlendWeight`, `Depth`, `Fog`, `PointSize`, `Sample`, `TessellateFactor`
+
+## VertexPositionColor
+
+`struct Microsoft.Xna.Framework.Graphics.VertexPositionColor` : `IVertexType` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Position` | field | XNA |  |
+| `Color Color` | field | XNA |  |
+| `VertexDeclaration VertexDeclaration` | static field | XNA |  |
+| `new VertexPositionColor(Vector3 position, Color color)` | constructor | XNA | Creates an instance. |
+| `bool Equals(VertexPositionColor other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## VertexPositionColorTexture
+
+`struct Microsoft.Xna.Framework.Graphics.VertexPositionColorTexture` : `IVertexType` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Position` | field | XNA |  |
+| `Color Color` | field | XNA |  |
+| `Vector2 TextureCoordinate` | field | XNA |  |
+| `VertexDeclaration VertexDeclaration` | static field | XNA |  |
+| `new VertexPositionColorTexture(Vector3 position, Color color, Vector2 textureCoordinate)` | constructor | XNA | Creates an instance. |
+| `bool Equals(VertexPositionColorTexture other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## VertexPositionNormalTexture
+
+`struct Microsoft.Xna.Framework.Graphics.VertexPositionNormalTexture` : `IVertexType` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Position` | field | XNA |  |
+| `Vector3 Normal` | field | XNA |  |
+| `Vector2 TextureCoordinate` | field | XNA |  |
+| `VertexDeclaration VertexDeclaration` | static field | XNA |  |
+| `new VertexPositionNormalTexture(Vector3 position, Vector3 normal, Vector2 textureCoordinate)` | constructor | XNA | Creates an instance. |
+| `bool Equals(VertexPositionNormalTexture other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## VertexPositionTexture
+
+`struct Microsoft.Xna.Framework.Graphics.VertexPositionTexture` : `IVertexType` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `Vector3 Position` | field | XNA |  |
+| `Vector2 TextureCoordinate` | field | XNA |  |
+| `VertexDeclaration VertexDeclaration` | static field | XNA |  |
+| `new VertexPositionTexture(Vector3 position, Vector2 textureCoordinate)` | constructor | XNA | Creates an instance. |
+| `bool Equals(VertexPositionTexture other)` | method | XNA | Whether both hold the same value. |
+| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
+| `int GetHashCode()` | override | XNA | The hash of this value. |
+| `string ToString()` | override | XNA | The text form of this value. |
+
+## Viewport
+
+`struct Microsoft.Xna.Framework.Graphics.Viewport` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new Viewport(int x, int y, int width, int height)` | constructor | XNA | Creates an instance. |
+| `new Viewport(Rectangle bounds)` | constructor | XNA | Creates an instance. |
+| `string ToString()` | override | XNA | The text form of this value. |
 
 ## WallDefinition
 

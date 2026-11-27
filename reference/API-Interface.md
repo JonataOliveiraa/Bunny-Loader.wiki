@@ -59,10 +59,25 @@ What Bunny Loader adds to the color.
 | `new Color(int r, int g, int b)` | constructor | XNA | Creates an instance. |
 | `new Color(int r, int g, int b, int a)` | constructor | XNA | Creates an instance. |
 | `new Color(float r, float g, float b)` | constructor | XNA | Creates an instance. |
-| `bool Equals(object obj)` | override | XNA | Whether both hold the same value. |
-| `int GetHashCode()` | override | XNA | The hash of this value. |
 | `new Color(float r, float g, float b, float a)` | constructor | XNA | Creates an instance. |
+| `new Color(Vector3 color)` | constructor | XNA | Creates an instance. |
+| `new Color(Vector4 color)` | constructor | XNA | Creates an instance. |
+| `Color FromNonPremultiplied(Vector4 vector)` | static method | XNA |  |
+| `Color FromNonPremultiplied(int r, int g, int b, int a)` | static method | XNA |  |
 | `string ToString()` | override | XNA | The text form of this value. |
+
+## ColorConverter
+
+`class Microsoft.Xna.Framework.Design.ColorConverter` : `TypeConverter` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)` | override | XNA |  |
+| `bool CanConvertTo(ITypeDescriptorContext context, Type destinationType)` | override | XNA |  |
+| `object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)` | override | XNA |  |
+| `object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)` | override | XNA |  |
+| `bool GetCreateInstanceSupported(ITypeDescriptorContext context)` | override | XNA |  |
+| `object CreateInstance(ITypeDescriptorContext context, IDictionary propertyValues)` | override | XNA |  |
 
 ## ColorHSLSliderAttribute
 

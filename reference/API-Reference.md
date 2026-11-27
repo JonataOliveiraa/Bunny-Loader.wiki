@@ -137,7 +137,7 @@ The `tModLoader` column looks at signatures only. A member can be `same` and sti
 act differently on the phone, and an `only here` member can be a wrapper around
 something the PC game has under another shape, such as `GameList` for a `List<T>`.
 
-**614 classes, 5371 members:** 4327 the same as tModLoader or the PC game, 147 with a different signature, 571 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
+**665 classes, 5865 members:** 4759 the same as tModLoader or the PC game, 151 with a different signature, 629 only here, 326 not here. tModLoader's loaders have 297 more methods that only run hooks: each page counts them under its loader.
 
 ## [Items](API-Items)
 
@@ -472,6 +472,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [Asset](API-Systems#asset) | class | **no** | A texture, sound or effect that may still be loading. |
 | [AssetArray](API-Systems#assetarray) | struct | **no** | A game table of assets, such as `TextureAssets.Item`. |
 | [AssetRequestMode](API-Systems#assetrequestmode) | enum | **no** | Whether a request loads in the background or now. |
+| [AssetRequestModes](API-Systems#assetrequestmodes) | static class | **no** |  |
 | [AssetState](API-Systems#assetstate) | enum | **no** | Where an asset is in its loading. |
 | [AutoloadAttribute](API-Systems#autoloadattribute) | class | yes | Allows for customizing if the annotated Type should be automatically loaded. |
 | [AutoloadEquip](API-Systems#autoloadequip) | class | yes | This attribute annotates a `ModItem` class to indicate that the game should autoload the specified equipment texture or textures and assign it to this item. |
@@ -511,6 +512,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [ArmorShaderData](API-Interface#armorshaderdata) | struct | yes | A shader for a dye. |
 | [ArmorShaderDataSet](API-Interface#armorshaderdataset) | struct | yes | `GameShaders.Armor`: binds a dye item to its shader. |
 | [Color](API-Interface#color) | struct | **no** | What Bunny Loader adds to the color. |
+| [ColorConverter](API-Interface#colorconverter) | class | **no** |  |
 | [ColorHSLSliderAttribute](API-Interface#colorhslsliderattribute) | class | yes | Add this attribute to a Color item and the UI will present a Hue, Saturation, and Lightness sliders rather than Red, Green, and Blue sliders. |
 | [ColorNoAlphaAttribute](API-Interface#colornoalphaattribute) | class | yes | Add this attribute to a Color item and Alpha will not be presented in the UI and will remain as 255 unless manually edited. |
 | [Colors](API-Interface#colors) | static class | yes | The game's named colors. |
@@ -593,13 +595,16 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [GameConfiguration](API-Interop#gameconfiguration) | struct | yes | What Bunny Loader adds to the game's settings file. |
 | [GameDictionary](API-Interop#gamedictionary) | struct | **no** | A `Dictionary` of the game. |
 | [GameException](API-Interop#gameexception) | class | **no** | An exception thrown by the game's code, carried into C#. |
+| [GameGeneric](API-Interop#gamegeneric) | static class | **no** |  |
 | [GameHandle](API-Interop#gamehandle) | class | **no** | Holds a game object so the game's garbage collector keeps it. |
 | [GameList](API-Interop#gamelist) | struct | **no** | A `List` of the game. |
 | [GameListExtensions](API-Interop#gamelistextensions) | static class | **no** | Helper for `List<int>` fields of the game, through `GameObject`. |
 | [GameNullable](API-Interop#gamenullable) | struct | **no** | `int?` and friends of the game. |
 | [GameObject](API-Interop#gameobject) | struct | **no** | Any object of the game, as a pointer. |
 | [GameShaders](API-Interop#gameshaders) | struct | yes | The game's shader tables: `Armor`, `Hair` and `Misc`. |
+| [GameSlot](API-Interop#gameslot) | static class | **no** |  |
 | [GameString](API-Interop#gamestring) | struct | **no** | A string of the game. |
+| [GameTime](API-Interop#gametime) | struct | **no** |  |
 | [GameTipData](API-Interop#gametipdata) | class | yes | Wrapper class for a LocalizedText and visibility field that has intended use with modification of Game Tips. |
 | [GameTipID](API-Interop#gametipid) | static class | yes | Numbers of the game's tips. |
 | [IGameObject](API-Interop#igameobject) | interface | **no** | Every type that wraps a game object, with its `Pointer`. |
@@ -613,6 +618,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [AddableFloat](API-Other#addablefloat) | struct | yes | A value that only adds, as in `StatModifier.Base`. |
 | [AnchorData](API-Other#anchordata) | struct | yes | How a tile object attaches to what is around it. |
 | [Animation](API-Other#animation) | struct | yes | What Bunny Loader adds to the game's tile animations. |
+| [BasicEffect](API-Other#basiceffect) | class | **no** |  |
 | [BasiliskMountJump](API-Other#basiliskmountjump) | class | yes | One of the game's extra jumps, as an `ExtraJump` you can position against or read from `Player.GetJumpState`. |
 | [BigEndianReader](API-Other#bigendianreader) | class | yes | A `BinaryReader` that reads big-endian numbers, for NBT files. |
 | [BigEndianWriter](API-Other#bigendianwriter) | class | yes | A `BinaryWriter` that writes big-endian numbers, for NBT files. |
@@ -620,11 +626,15 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [BiomeConversionID](API-Other#biomeconversionid) | static class | yes | The game's conversion types, as `WorldGen.Convert` takes them. |
 | [BlizzardInABottleJump](API-Other#blizzardinabottlejump) | class | yes | One of the game's extra jumps, as an `ExtraJump` you can position against or read from `Player.GetJumpState`. |
 | [BlockType](API-Other#blocktype) | enum | yes | The shape of a tile: solid, half brick, slopes. |
+| [BoundingBox](API-Other#boundingbox) | struct | **no** |  |
+| [BoundingFrustum](API-Other#boundingfrustum) | class | **no** |  |
+| [BoundingSphere](API-Other#boundingsphere) | struct | **no** |  |
 | [BuffDefinition](API-Other#buffdefinition) | class | yes | BuffDefinition represents an Buff identity. |
 | [BuffDrawParams](API-Other#buffdrawparams) | struct | yes | Holds data required for buff drawing. |
 | [BuffID](API-Other#buffid) | struct | yes | Buff types. |
 | [BuffID.Sets](API-Other#buffidsets) | struct | yes | Tables indexed by buff type. |
 | [BuffID.Sets.BuffTextHandlerTable](API-Other#buffidsetsbufftexthandlertable) | class | **no** | Custom buff time text, per buff. |
+| [BufferUsage](API-Other#bufferusage) | enum | **no** |  |
 | [BuilderToggle](API-Other#buildertoggle) | abstract class | yes | Represents a builder toggle button shown in the top left corner of the screen while the inventory is shown. |
 | [BuilderToggle.After](API-Other#buildertoggleafter) | class | yes | Places a builder toggle after another one. |
 | [BuilderToggle.Before](API-Other#buildertogglebefore) | class | yes | Places a builder toggle before another one. |
@@ -651,9 +661,13 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [ContentSamples.ItemSamples](API-Other#contentsamplesitemsamples) | class | **no** | `ContentSamples.ItemsByType`. |
 | [ContentSamples.ProjectileSamples](API-Other#contentsamplesprojectilesamples) | class | **no** | `ContentSamples.ProjectilesByType`. |
 | [CursorOverrideID](API-Other#cursoroverrideid) | class | yes | Cursor icons in the inventory. |
+| [Curve](API-Other#curve) | class | **no** |  |
+| [CurveKey](API-Other#curvekey) | class | **no** |  |
+| [CurveKeyCollection](API-Other#curvekeycollection) | class | **no** |  |
 | [CustomModConfigItemAttribute](API-Other#custommodconfigitemattribute) | class | yes | Use this attribute to specify a custom UI element to be used for the annotated property, field, or class in the ModConfig UI. |
 | [CycleAttribute](API-Other#cycleattribute) | class | yes | If present, this data will be presented as a cylc button. |
 | [DashID](API-Other#dashid) | static class | yes | Corresponds to values assigned to `dashType`. |
+| [DirectionalLight](API-Other#directionallight) | class | **no** |  |
 | [DrawAnimationVertical](API-Other#drawanimationvertical) | struct | yes | An animation for `Main.RegisterItemAnimation`: frames stacked vertically. |
 | [DrawData](API-Other#drawdata) | struct | yes | A sprite waiting to be drawn, as the player draw layers use it. |
 | [DrawDataList](API-Other#drawdatalist) | struct | **no** | The list a player draw layer adds its `DrawData` to. |
@@ -670,10 +684,18 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [DropRateInfo](API-Other#droprateinfo) | struct | yes | What the bestiary shows for a drop. |
 | [DropRateInfoChainFeed](API-Other#droprateinfochainfeed) | struct | yes | The chance carried along a rule chain, for the bestiary. |
 | [DropdownAttribute](API-Other#dropdownattribute) | class | yes | If present, this data will be presented as a drop down. |
+| [DynamicIndexBuffer](API-Other#dynamicindexbuffer) | class | **no** |  |
+| [DynamicVertexBuffer](API-Other#dynamicvertexbuffer) | class | **no** |  |
 | [Effect](API-Other#effect) | struct | **no** | What Bunny Loader adds to the game's effect. |
+| [EffectAnnotation](API-Other#effectannotation) | class | **no** |  |
+| [EffectAnnotationCollection](API-Other#effectannotationcollection) | class | **no** |  |
 | [EffectParameter](API-Other#effectparameter) | struct | **no** | What Bunny Loader adds to the game's effect parameter. |
+| [EffectParameterClass](API-Other#effectparameterclass) | enum | **no** |  |
 | [EffectParameterCollection](API-Other#effectparametercollection) | struct | **no** | An effect's parameters, by index or by name. |
+| [EffectParameterType](API-Other#effectparametertype) | enum | **no** |  |
+| [EffectPass](API-Other#effectpass) | struct | **no** |  |
 | [EffectPassCollection](API-Other#effectpasscollection) | struct | **no** | An effect's passes, by index or by name. |
+| [EffectTechnique](API-Other#effecttechnique) | struct | **no** |  |
 | [EffectTechniqueCollection](API-Other#effecttechniquecollection) | struct | **no** | An effect's techniques, by index or by name. |
 | [Entity](API-Other#entity) | struct | yes | What Bunny Loader adds to the game's entity. |
 | [EntityDefinition](API-Other#entitydefinition) | abstract class | yes | Classes implementing EntityDefinition serve to function as a way to save and load the identities of various Terraria objects. |
@@ -702,7 +724,11 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [GlobalLoot](API-Other#globalloot) | struct | yes | This readonly struct is a simple shortcut for modifying global drop rules in an `ItemDropDatabase`. |
 | [GlobalType](API-Other#globaltype) | abstract class | yes | The base of every `GlobalX`. |
 | [GoatMountJump](API-Other#goatmountjump) | class | yes | One of the game's extra jumps, as an `ExtraJump` you can position against or read from `Player.GetJumpState`. |
+| [GraphicsDevice](API-Other#graphicsdevice) | struct | **no** |  |
 | [ICustomAutoload](API-Other#icustomautoload) | interface | yes | Provides a static abstract `Autoload` method for mods to implement their own autoloading for types where `ILoadable` does not suffice. |
+| [IEffectFog](API-Other#ieffectfog) | interface | **no** |  |
+| [IEffectLights](API-Other#ieffectlights) | interface | **no** |  |
+| [IEffectMatrices](API-Other#ieffectmatrices) | interface | **no** |  |
 | [IEntityWithGlobals](API-Other#ientitywithglobals) | interface | yes | An entity with `GlobalX` instances. |
 | [ILoot](API-Other#iloot) | interface | yes | A list of drop rules: `npcLoot` and `itemLoot` in `ModifyNPCLoot` and `ModifyItemLoot`. |
 | [IMapLayer](API-Other#imaplayer) | struct | yes | A layer of the full map. |
@@ -713,9 +739,13 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [IPlant](API-Other#iplant) | interface | yes | Common to mod trees, palm trees and cactus. |
 | [IProvideItemConditionDescription](API-Other#iprovideitemconditiondescription) | interface | yes | A condition with text for the bestiary. |
 | [ITree](API-Other#itree) | interface | yes | Common to mod trees and palm trees. |
+| [IVertexType](API-Other#ivertextype) | interface | **no** |  |
 | [ImmunityCooldownID](API-Other#immunitycooldownid) | static class | yes | The kinds of immunity after a hit. |
+| [IndexBuffer](API-Other#indexbuffer) | class | **no** |  |
+| [IndexElementSize](API-Other#indexelementsize) | enum | **no** |  |
 | [InfoDisplay](API-Other#infodisplay) | abstract class | yes | Represents an informational display toggle typically provided by informational accessories. |
 | [JITWhenModsEnabledAttribute](API-Other#jitwhenmodsenabledattribute) | class | yes | Compiles a member ahead only when all the named mods are enabled. |
+| [KeyboardState](API-Other#keyboardstate) | struct | **no** |  |
 | [LeadingConditionRule](API-Other#leadingconditionrule) | class | yes | A condition with no drop, that leads a chain. |
 | [LegacyHairShaderData](API-Other#legacyhairshaderdata) | struct | yes | A hair dye made of a color method. |
 | [LegacyNameAttribute](API-Other#legacynameattribute) | class | yes | Allows for types to be registered with legacy/alias names for lookup via and similar methods. |
@@ -724,6 +754,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [MagicDamageClass](API-Other#magicdamageclass) | class | yes | One of the game's damage classes. |
 | [MagicSummonHybridDamageClass](API-Other#magicsummonhybriddamageclass) | class | yes | One of the game's damage classes. |
 | [Main](API-Other#main) | struct | yes | What Bunny Loader adds to the game's main class. |
+| [Matrix](API-Other#matrix) | struct | **no** |  |
 | [MechBossSpawnersDropRule](API-Other#mechbossspawnersdroprule) | class | yes | The spawners of the mechanical bosses. |
 | [MeleeDamageClass](API-Other#meleedamageclass) | class | yes | One of the game's damage classes. |
 | [MeleeNoSpeedDamageClass](API-Other#meleenospeeddamageclass) | class | yes | One of the game's damage classes. |
@@ -732,6 +763,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [MiscShaderDictionary](API-Other#miscshaderdictionary) | class | **no** | `GameShaders.Misc`: the named shaders, with the indexer, `ContainsKey` and `TryGetValue` of tModLoader's `Dictionary<string, MiscShaderData>`. |
 | [ModBackgroundStyle](API-Other#modbackgroundstyle) | abstract class | yes | Base of the mod backgrounds. |
 | [ModSide](API-Other#modside) | enum | yes | A ModSide enum defines how mods are synced between clients and servers. |
+| [MouseState](API-Other#mousestate) | struct | **no** |  |
 | [MultipliableFloat](API-Other#multipliablefloat) | struct | yes | A value that only multiplies, as in `StatModifier`. |
 | [NativeDropCondition](API-Other#nativedropcondition) | class | **no** | A condition of the mobile game, with a C# face. |
 | [NativeDropRule](API-Other#nativedroprule) | class | **no** | A rule of the mobile game, with a C# face. |
@@ -745,6 +777,7 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [ParticleRenderer](API-Other#particlerenderer) | struct | yes | Draws `IParticle` objects. |
 | [PassLegacy](API-Other#passlegacy) | class | yes | A `GenPass` from a method. |
 | [PlacementHook](API-Other#placementhook) | struct | yes | A method called when a tile object is placed, for `TileObjectData.newTile`. |
+| [Plane](API-Other#plane) | struct | **no** |  |
 | [Point](API-Other#point) | struct | **no** | What Bunny Loader adds to the point. |
 | [Point16](API-Other#point16) | struct | yes | A tile position in two `short`. |
 | [PosData](API-Other#posdata) | struct | yes | A value at a position, in a sorted array, for sparse data by tile. |
@@ -753,11 +786,15 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [PreJITFilter](API-Other#prejitfilter) | class | yes | Decides which members of a mod are compiled before their first call. |
 | [PrefixCategory](API-Other#prefixcategory) | enum | yes | The kind of item a prefix fits. |
 | [PrefixDefinition](API-Other#prefixdefinition) | class | yes | PrefixDefinition represents a Prefix identity. |
+| [PrimitiveType](API-Other#primitivetype) | enum | **no** |  |
 | [ProjAIStyleID](API-Other#projaistyleid) | static class | yes | Values of `Projectile.aiStyle`. |
+| [Quaternion](API-Other#quaternion) | struct | **no** |  |
+| [Ray](API-Other#ray) | struct | **no** |  |
 | [Rectangle](API-Other#rectangle) | struct | **no** | What Bunny Loader adds to the rectangle. |
 | [ReinitializeDuringResizeArraysAttribute](API-Other#reinitializeduringresizearraysattribute) | class | yes | Classes annotated with this attribute will have their static constructor called again during the ResizeArrays stage of mod loading. |
 | [SandstormInABottleJump](API-Other#sandstorminabottlejump) | class | yes | One of the game's extra jumps, as an `ExtraJump` you can position against or read from `Player.GetJumpState`. |
 | [SantankMountJump](API-Other#santankmountjump) | class | yes | One of the game's extra jumps, as an `ExtraJump` you can position against or read from `Player.GetJumpState`. |
+| [SetDataOptions](API-Other#setdataoptions) | enum | **no** |  |
 | [SetFactory](API-Other#setfactory) | struct | yes | SetFactory is responsible for creating "custom ID sets" for content. |
 | [SetFactory.NamedSetKey](API-Other#setfactorynamedsetkey) | class | yes | Used to construct the key for this "named ID set". |
 | [SimpleItemDropRuleCondition](API-Other#simpleitemdroprulecondition) | record | yes | A condition made of a method and a text. |
@@ -767,13 +804,16 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [SlimeBodyItemDropRule](API-Other#slimebodyitemdroprule) | class | yes | What a slime carries inside. |
 | [SlopeType](API-Other#slopetype) | enum | yes | The slope of a tile. |
 | [SpriteBatch](API-Other#spritebatch) | struct | **no** | What Bunny Loader adds to the sprite batch. |
+| [SpriteFont](API-Other#spritefont) | struct | **no** |  |
 | [SpriteFrame](API-Other#spriteframe) | struct | yes | One frame of a sprite sheet. |
+| [SpriteViewMatrix](API-Other#spriteviewmatrix) | struct | yes |  |
 | [StatInheritanceData](API-Other#statinheritancedata) | struct | yes | How much one damage class takes from another. |
 | [StatueMimicItemDropRule](API-Other#statuemimicitemdroprule) | class | yes | The drop of a statue mimic. |
 | [StyleDimension](API-Other#styledimension) | struct | yes | A position or size made of pixels plus a share of the parent. |
 | [SummonDamageClass](API-Other#summondamageclass) | class | yes | One of the game's damage classes. |
 | [SummonMeleeSpeedDamageClass](API-Other#summonmeleespeeddamageclass) | class | yes | One of the game's damage classes. |
 | [SurfaceBackgroundStylesLoader](API-Other#surfacebackgroundstylesloader) | static class | yes | Registers the mod surface backgrounds. |
+| [Texture2D](API-Other#texture2d) | struct | **no** |  |
 | [TextureAssetArray](API-Other#textureassetarray) | class | **no** | A table of the game's textures by type. |
 | [TextureAssets](API-Other#textureassets) | static class | yes | The game's textures by type: `TextureAssets.Item[type]`. |
 | [ThrowingDamageClass](API-Other#throwingdamageclass) | class | yes | One of the game's damage classes. |
@@ -790,6 +830,17 @@ something the PC game has under another shape, such as `GameList` for a `List<T>
 | [Vector2](API-Other#vector2) | struct | **no** | A 2D vector of the game: position, velocity, scale. |
 | [Vector3](API-Other#vector3) | struct | **no** | A 3D vector, also used for light and color values. |
 | [Vector4](API-Other#vector4) | struct | **no** | A 4D vector, used for shader values and colors. |
+| [VertexBuffer](API-Other#vertexbuffer) | class | **no** |  |
+| [VertexBufferBinding](API-Other#vertexbufferbinding) | struct | **no** |  |
+| [VertexDeclaration](API-Other#vertexdeclaration) | class | **no** |  |
+| [VertexElement](API-Other#vertexelement) | struct | **no** |  |
+| [VertexElementFormat](API-Other#vertexelementformat) | enum | **no** |  |
+| [VertexElementUsage](API-Other#vertexelementusage) | enum | **no** |  |
+| [VertexPositionColor](API-Other#vertexpositioncolor) | struct | **no** |  |
+| [VertexPositionColorTexture](API-Other#vertexpositioncolortexture) | struct | **no** |  |
+| [VertexPositionNormalTexture](API-Other#vertexpositionnormaltexture) | struct | **no** |  |
+| [VertexPositionTexture](API-Other#vertexpositiontexture) | struct | **no** |  |
+| [Viewport](API-Other#viewport) | struct | **no** |  |
 | [WallDefinition](API-Other#walldefinition) | class | yes | WallDefinition represents a Wall identity. |
 | [WeightedRandom](API-Other#weightedrandom) | class | yes | Picks an item by weight. |
 | [WhipSettings](API-Other#whipsettings) | struct | yes | What Bunny Loader adds to the whip settings. |

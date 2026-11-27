@@ -25,7 +25,7 @@ layer:
 - What belongs to the engine the game already owns (the window, the game loop,
   device setup, XACT audio, video) is left out.
 
-Of FNA's 270 public types, 56 are complete in Bunny Loader today. The
+Of FNA's 270 public types, 79 are complete in Bunny Loader today. The
 [full inventory](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/historico/inventario-fna.md)
 lists every type and what is missing from it.
 
@@ -33,11 +33,11 @@ lists every type and what is missing from it.
 
 | Area | Status | What to know |
 |---|---|---|
-| Math: `Vector2/3/4`, `Matrix`, `Rectangle`, `Quaternion`, `MathHelper` | Same | `Point` has no `+`, `-`, `*`, `/` or `==` yet. `BoundingBox`, `BoundingSphere`, `BoundingFrustum`, `Ray` and `Curve` are missing, and `Plane` has half of its members |
+| Math: `Vector2/3/4`, `Matrix`, `Rectangle`, `Point`, `Quaternion`, `Plane`, `MathHelper` | Same | FNA's constructors, operators and `==` are there, as are `BoundingBox`, `BoundingSphere`, `BoundingFrustum`, `Ray` and `Curve`. A few overloads that take arrays are missing |
 | `Color` | Same, other namespace | It is `Microsoft.Xna.Framework.Graphics.Color`. Add `using Microsoft.Xna.Framework.Graphics;` (tModLoader files usually have it); the full name `Microsoft.Xna.Framework.Color` does not compile |
-| `SpriteBatch` | Same, with limits | `Begin`, `Draw`, `DrawString`, `End` work. The matrix passed to `Begin` is not applied (the game applies its own zoom), and `SpriteSortMode.Texture`, `BackToFront` and `FrontToBack` do not exist |
-| Shaders (`Effect`) | Works from `.fxc` | A mod's `.fxc` loads with `Request<Effect>` and draws sprites, dyes and `MiscShaderData` ([Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)) and screen effects ([Screen effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc)). `new Effect(device, bytes)` and `.xnb` effects are missing |
-| Textures | Works on a mod's own | `new Texture2D`, `SetData`, `GetData`, `FromStream` ([Graphics](Graphics#textures-made-in-code)). The game's textures are atlases and palettes, so reading or writing them throws |
+| `SpriteBatch` | Same, with limits | `Begin`, `Draw`, `DrawString` (also with a `StringBuilder`) and `End` work, and the matrix passed to `Begin` moves what you draw. `SpriteSortMode.Texture`, `BackToFront` and `FrontToBack` compile and draw in order, like `Deferred`: the phone keeps no layer depth to sort by |
+| Shaders (`Effect`) | Works from `.fxc` | A mod's `.fxc` loads with `Request<Effect>` and draws sprites, dyes and `MiscShaderData` ([Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)) and screen effects ([Screen effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc)). `new Effect(device, bytes)`, `Clone()` and the parameters' class, type, semantic and annotations work too. `.xnb` effects are missing |
+| Textures | Works on a mod's own | `new Texture2D`, `SetData`, `GetData`, `FromStream`, `SaveAsPng` ([Graphics](Graphics#textures-made-in-code)). The game's textures are atlases and palettes, so reading or writing them throws |
 | Primitives | Works, with limits | `DrawUserPrimitives`, `DrawUserIndexedPrimitives`, vertex and index buffers, `BasicEffect` ([Graphics](Graphics#primitives-trails-beams-and-custom-shapes)). The device's `BlendState` applies; sampler and rasterizer states do not yet |
 | Render targets | Missing | Drawing into a `RenderTarget2D` and reading it back need parts of Unity that the game build removed. For full-screen effects, use [screen effects](Screen-Effects) |
 | `GraphicsDevice` state | Partly | `Textures[n]` and `BlendState` work for primitives. `SamplerState` and `RasterizerState` go to `SpriteBatch.Begin`; set on the device, they do not change primitives yet |
@@ -69,6 +69,15 @@ Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main
 code that uses it lines up. `GraphicsDevice.Viewport` is the physical screen;
 do not use it for positions.
 
+**The `Begin` matrix is applied to the sprites, not by the graphics card.**
+Bunny Loader moves the corners of what you drew before the batch is drawn, so
+scale, rotation and translation look as on PC. Two things follow from it: an
+effect's own vertex shader does not see the matrix, and a matrix that mixes
+`Main.GameViewMatrix.TransformationMatrix` with your own is applied on top of
+the game's own flip when the player's gravity is reversed. The game's matrices
+on their own (`TransformationMatrix`, `ZoomMatrix`, `Main.UIScaleMatrix`) move
+nothing, since the phone already zooms by changing the virtual screen.
+
 **`MiscShaderData.Apply()` does what it does on PC.** It sets `uColor`,
 `uOpacity`, the images and, with `UseProjectionMatrix(true)`, the
 `MatrixTransform` matrix.
@@ -86,7 +95,6 @@ them in hooks, drawing code, `SetStaticDefaults` or later. While the mod loads
 - Primitives: running your effect's own vertex shader on the graphics card,
   and the sampler and rasterizer states.
 - Render targets.
-- The missing math types and `Point` operators.
 
 <!-- nav -->
 

@@ -86,6 +86,16 @@ An exception thrown by the game's code, carried into C#.
 |---|---|---|---|
 | `new GameException(string message)` | constructor | **only here** | Creates an instance. |
 
+## GameGeneric
+
+`static class BunnyLoader.Interop.GameGeneric` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `bool IsReference<T>()` | static method | **only here** |  |
+| `IntPtr ClassOf<T>()` | static method | **only here** |  |
+| `NotSupportedException NotCompiled(string method, string compiled, params Type[] args)` | static method | **only here** |  |
+
 ## GameHandle
 
 `class BunnyLoader.Interop.GameHandle` : `IDisposable` · **only in Bunny Loader**
@@ -170,6 +180,14 @@ The game's shader tables: `Armor`, `Hair` and `Misc`.
 |---|---|---|---|
 | `MiscShaderDictionary Misc` | static property | differs | The named `MiscShaderData`, by key. tML: `Dictionary<string, MiscShaderData> Misc` |
 
+## GameSlot
+
+`static class BunnyLoader.Interop.GameSlot` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `ref readonly T Hold(T value)` | static method | **only here** |  |
+
 ## GameString
 
 `struct BunnyLoader.Interop.GameString` : `IGameObject` · **only in Bunny Loader**
@@ -186,6 +204,16 @@ A string of the game. It converts to and from a C# `string` by itself.
 | `string Read(IntPtr str)` | static method | **only here** | A C# string from a string of the game. |
 | `IntPtr New(string value)` | static method | **only here** | A string of the game from a C# string, as an address. |
 | `GameString From(string value)` | static method | **only here** | A `GameString` from a C# string. |
+
+## GameTime
+
+`struct Microsoft.Xna.Framework.GameTime` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `new GameTime()` | constructor | XNA | Creates an instance. |
+| `new GameTime(TimeSpan totalGameTime, TimeSpan elapsedGameTime)` | constructor | XNA | Creates an instance. |
+| `new GameTime(TimeSpan totalRealTime, TimeSpan elapsedRealTime, bool isRunningSlowly)` | constructor | XNA | Creates an instance. |
 
 ## GameTipData
 

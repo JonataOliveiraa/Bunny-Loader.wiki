@@ -46,6 +46,15 @@ Whether a request loads in the background or now. **Phone:** For a mod's PNG, `A
 
 Values: `DoNotLoad`, `AsyncLoad`, `ImmediateLoad`
 
+## AssetRequestModes
+
+`static class ReLogic.Content.AssetRequestModes` · **only in Bunny Loader**
+
+| Member | Kind | tModLoader | What it does |
+|---|---|---|---|
+| `int ToGame(AssetRequestMode mode)` | static method | **only here** |  |
+| `AssetRequestMode FromGame(int mode)` | static method | **only here** |  |
+
 ## AssetState
 
 `enum ReLogic.Content.AssetState` · **only in Bunny Loader**
