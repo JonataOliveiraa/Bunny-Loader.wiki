@@ -107,6 +107,12 @@ matrices on their own (`TransformationMatrix`, `ZoomMatrix`,
 `Main.UIScaleMatrix`) move nothing, because the phone zooms by changing the
 virtual screen.
 
+Moving the corners costs little. On a Galaxy A15, a sprite drawn with your own
+matrix in a `Deferred` batch took 342-362 ns against 306-341 ns without one.
+In an `Immediate` batch every sprite is drawn on its own, so the corners are
+moved once per sprite, which adds about 140 ns to each (measured on the MuMu
+emulator).
+
 ## Effects and primitives
 
 `MiscShaderData.Apply()` does what it does on PC: it sets `uColor`, `uOpacity`,

@@ -183,6 +183,37 @@ the safe area, so interface x = 0 is not pixel 0 (on this phone the interface
 runs from -27 to 936 in its own units). The test now writes down the
 interface's rectangle on the physical screen, and all 13 checks pass.
 
+### What the matrix costs
+
+A second round of tests drew in volume and timed it (**phone**, per unit):
+
+| Case | No matrix | Mod's matrix |
+|---|---:|---:|
+| Sprite in a `Deferred` batch of 1,000 | 306-341 ns | 342-362 ns |
+| Sprite in an `Immediate` batch of 200 | 785 ns | 1,722-1,761 ns |
+| 23-letter string in a `Deferred` batch | 2,566-2,611 ns | 3,451-3,460 ns |
+
+In `Deferred` the matrix adds about 35 ns per sprite, since the corners are
+moved once when the batch ends. In `Immediate` the game draws each sprite on
+its own, so Bunny Loader stepped in once per sprite through a C# hook, and
+entering C# from the game was most of that microsecond. The corners are now
+moved by native code inside the game's own `End` and `DrawImmediateBatch`,
+which never enters C#; C# only hands it the matrix when the batch begins. The
+extra cost per unit, matrix minus no matrix in the same run (**emulator**):
+
+| Case | C# hook | Native |
+|---|---:|---:|
+| Sprite in an `Immediate` batch | 1,041-1,066 ns | 139-140 ns |
+| 23-letter string in a `Deferred` batch | 664-692 ns | 265-293 ns |
+| `Begin` + `End` of a batch with a matrix | 1,215 ns | 778-867 ns |
+
+The same round found a wrong restart. Bunny Loader sometimes ends and begins a
+batch again around NPC drawing, and it used to take the matrix for the new
+batch from a field the game never writes, which could still hold the last
+mod's matrix. A restart now keeps a mod's matrix only while that mod's batch
+is open, and the test checks a square drawn after a restart stays in place.
+With the new cases, the test checks 21 cells.
+
 ## Measuring the layer
 
 With the gaps closed, we measured what the layer costs. The pack
@@ -298,7 +329,7 @@ And the tests that guard it, all run on the phone:
 | Pack | What it checks | Result |
 |---|---|---|
 | `csfnagaps` | Equality, hashes, constructors, operators, collision math, effects, `SaveAsPng`, text, sort modes | 27/27 |
-| `csbatchmatrix` | The `Begin` matrix, read from a screenshot | 13 cells |
+| `csbatchmatrix` | The `Begin` matrix, read from a screenshot | 21 cells |
 | `csxnamath` | Each C# math member against the game's | 160/160 |
 | `csfnaperf` | Nanoseconds and bytes per operation | 95 cases |
 | `cstprim`, `csspritefx`, `csfxc`, `cstexdata` | Primitives, sprite shaders, `.fxc`, textures in code | 16, 14, 18, 19 |
