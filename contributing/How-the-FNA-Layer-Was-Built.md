@@ -303,10 +303,10 @@ And the tests that guard it, all run on the phone:
 | `csfnaperf` | Nanoseconds and bytes per operation | 95 cases |
 | `cstprim`, `csspritefx`, `csfxc`, `cstexdata` | Primitives, sprite shaders, `.fxc`, textures in code | 16, 14, 18, 19 |
 
-What is still missing: drawing into a `RenderTarget2D` and reading it back
-(the parts of Unity it needs were removed from the game), running an effect's
-vertex shader on the graphics card, `SaveAsJpeg`, and the `Elements` of array
-parameters.
+Four parts of FNA's drawing API are not in Bunny Loader: drawing into a
+`RenderTarget2D` and reading it back (the parts of Unity it needs were removed
+from the game), an effect's own vertex shader (vertices are transformed in C#
+instead), `SaveAsJpeg`, and the `Elements` of array parameters.
 
 ## Running it yourself
 

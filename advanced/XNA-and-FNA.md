@@ -25,7 +25,7 @@ layer:
 - What belongs to the engine the game already owns (the window, the game loop,
   device setup, XACT audio, video) is left out.
 
-Of FNA's 270 public types, 79 are complete in Bunny Loader today. The
+Of FNA's 270 public types, 79 are complete in Bunny Loader. The
 [full inventory](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/historico/inventario-fna.md)
 lists every type and what is missing from it, and
 [How the FNA layer was built](How-the-FNA-Layer-Was-Built) tells how the
@@ -40,85 +40,88 @@ number grew, with what was measured on the way.
 | `SpriteBatch` | Same, with limits | `Begin`, `Draw`, `DrawString` (also with a `StringBuilder`) and `End` work, and the matrix passed to `Begin` moves what you draw. `SpriteSortMode.Texture`, `BackToFront` and `FrontToBack` compile and draw in order, like `Deferred`: the phone keeps no layer depth to sort by |
 | Shaders (`Effect`) | Works from `.fxc` | A mod's `.fxc` loads with `Request<Effect>` and draws sprites, dyes and `MiscShaderData` ([Graphics](Graphics#can-a-mod-draw-sprites-with-its-own-shader)) and screen effects ([Screen effects](Screen-Effects#can-i-use-a-compiled-hlsl-effect-fxc)). `new Effect(device, bytes)`, `Clone()` and the parameters' class, type, semantic and annotations work too. `.xnb` effects are missing |
 | Textures | Works on a mod's own | `new Texture2D`, `SetData`, `GetData`, `FromStream`, `SaveAsPng` ([Graphics](Graphics#textures-made-in-code)). The game's textures are atlases and palettes, so reading or writing them throws |
-| Primitives | Works, with limits | `DrawUserPrimitives`, `DrawUserIndexedPrimitives`, vertex and index buffers, `BasicEffect` ([Graphics](Graphics#primitives-trails-beams-and-custom-shapes)). The device's `BlendState` applies; sampler and rasterizer states do not yet |
+| Primitives | Works, with limits | `DrawUserPrimitives`, `DrawUserIndexedPrimitives`, vertex and index buffers, `BasicEffect` ([Graphics](Graphics#primitives-trails-beams-and-custom-shapes)). Vertices are transformed in C# by the effect's matrix, so an effect's own vertex shader code does not run. The device's `BlendState` applies to them; its sampler and rasterizer states do not |
 | Render targets | Missing | Drawing into a `RenderTarget2D` and reading it back need parts of Unity that the game build removed. For full-screen effects, use [screen effects](Screen-Effects) |
-| `GraphicsDevice` state | Partly | `Textures[n]` and `BlendState` work for primitives. `SamplerState` and `RasterizerState` go to `SpriteBatch.Begin`; set on the device, they do not change primitives yet |
+| `GraphicsDevice` state | Partly | `Textures[n]` and `BlendState` work for primitives. `SamplerState` and `RasterizerState` go to `SpriteBatch.Begin`; set on the device, they do not change primitives |
 | Input | Through the game | `Main.keyState`, `Main.mouseX`... are the game's, fed by touch on the phone ([Touch buttons](Touch-Buttons)). `TouchPanel` and text input are missing |
 | Audio | Through the game | Play sounds with `SoundEngine` and `SoundStyle`, music with `MusicLoader`, as in tModLoader. XACT (`AudioEngine`, `SoundBank`, `WaveBank`) and `MediaPlayer` are not for mods |
 | Content | Through Bunny Loader | Load with `Mod.Assets.Request` and `ModContent.Request`, as in tModLoader. `ContentManager` and `ContentReader` are not for mods |
 | `Game`, window, device setup | Not for mods | `Main.instance`, `Main.graphics.GraphicsDevice` and `Main.screenWidth`/`screenHeight` are there; creating a device or a window is not |
 
-## Things that surprise people
+## Game objects are structs
 
-**Game objects are structs.** A `Texture2D`, an `Effect` or a `GraphicsDevice`
-from the game is a small struct that points at the game's object. Check
-`texture.IsNull` instead of `texture == null`
-([Values and objects](Values-and-Objects#is-it-there)). Setting a property
-through them works as in tModLoader:
+A `Texture2D`, an `Effect` or a `GraphicsDevice` from the game is a small
+struct that points at the game's object, so check `texture.IsNull` instead of
+`texture == null` ([Values and objects](Values-and-Objects#is-it-there)).
+Setting a property through them works as in tModLoader:
 `Main.instance.GraphicsDevice.Textures[0] = texture;` and
 `Main.instance.GraphicsDevice.Indices = buffer;` both compile.
 
-**The screen is smaller than the phone.** `Main.screenWidth` and
-`Main.screenHeight` are the game's virtual screen, which the phone scales up
-(on a 1600x900 emulator, the world was drawn in 578x324 and the interface in 1019x573). Build your
-projections from them, as on PC:
+## Screen size and projections
+
+`Main.screenWidth` and `Main.screenHeight` are the game's virtual screen,
+which the phone scales up to the real one (on a 1600x900 emulator, the world
+was drawn in 578x324 and the interface in 1019x573). Build your projections
+from them, as on PC:
 
 ```csharp
 Matrix projection = Matrix.CreateOrthographicOffCenter(0, Main.screenWidth, Main.screenHeight, 0, -1, 1);
 ```
 
 `Main.GameViewMatrix.NormalizedTransformationMatrix` is built the same way, so
-code that uses it lines up. `GraphicsDevice.Viewport` is the physical screen;
-do not use it for positions.
+code that uses it lines up. `GraphicsDevice.Viewport` is the physical screen,
+so do not use it for positions.
 
-**The math follows FNA where the phone's XNA differs.** The phone game has its
-own XNA math, and in a few corners it gives other results than XNA and FNA.
-Your mod gets FNA's answer, the one it gets on PC
+## Math that differs from the phone's own
+
+The phone game has its own XNA math, and in a few corners it gives other
+results than XNA and FNA. Your mod gets FNA's answer, the one it gets on PC
 ([How the FNA layer was built](How-the-FNA-Layer-Was-Built) tells how this
 was found):
 
 - `Matrix.CreateRotationY` turns the other way on the phone; FNA's has
   `M13 = -sin`.
 - `MathHelper.Clamp` with `min` above `max` returns `min` (the phone returns
-  `max`); `WrapAngle(-Pi)` returns `Pi`.
+  `max`), and `WrapAngle(-Pi)` returns `Pi`.
 - `Rectangle.Intersects` is false for a rectangle of zero width or height
   that only touches the other one.
 - `Matrix.Divide(a, b)` divides element by element (the phone multiplies by
-  the inverse); `Quaternion.Concatenate(a, b)` is `b * a`.
+  the inverse), and `Quaternion.Concatenate(a, b)` is `b * a`.
 - `Color.Multiply` clamps each channel to 0-255 (with a negative scale the
-  phone lets the byte wrap); `Color.Lerp` truncates instead of rounding.
+  phone lets the byte wrap), and `Color.Lerp` truncates instead of rounding.
 - `Matrix.CreateShadow` does not normalize the plane, as in FNA.
 - `Vector2/3/4.Transform` by a `Quaternion`, `Matrix.Lerp`,
   `Matrix.CreateFromAxisAngle`, `Matrix.CreatePerspective`,
-  `Matrix.CreatePerspectiveOffCenter` and `Plane.Transform` work; on the
-  phone's XNA they throw `NotImplementedException`.
+  `Matrix.CreatePerspectiveOffCenter` and `Plane.Transform` work, while the
+  phone's own versions throw `NotImplementedException`.
 
-**The `Begin` matrix is applied to the sprites, not by the graphics card.**
-Bunny Loader moves the corners of what you drew before the batch is drawn, so
-scale, rotation and translation look as on PC. Two things follow from it: an
-effect's own vertex shader does not see the matrix, and a matrix that mixes
-`Main.GameViewMatrix.TransformationMatrix` with your own is applied on top of
-the game's own flip when the player's gravity is reversed. The game's matrices
-on their own (`TransformationMatrix`, `ZoomMatrix`, `Main.UIScaleMatrix`) move
-nothing, since the phone already zooms by changing the virtual screen.
+## The SpriteBatch matrix
 
-**`MiscShaderData.Apply()` does what it does on PC.** It sets `uColor`,
-`uOpacity`, the images and, with `UseProjectionMatrix(true)`, the
-`MatrixTransform` matrix.
+Bunny Loader applies the matrix passed to `SpriteBatch.Begin` by moving the
+corners of what you drew before the batch reaches the screen, so scale,
+rotation and translation look as on PC. Since the graphics card never gets
+the matrix, an effect's own vertex shader does not see it, and a matrix that
+mixes `Main.GameViewMatrix.TransformationMatrix` with your own is applied on
+top of the game's own flip when the player's gravity is reversed. The game's
+matrices on their own (`TransformationMatrix`, `ZoomMatrix`,
+`Main.UIScaleMatrix`) move nothing, because the phone zooms by changing the
+virtual screen.
 
-**Each draw call is one game mesh.** The phone turns every `Draw` batch and
-every primitive call into a mesh. Draw a whole trail in one call rather than
-one call per segment.
+## Effects and primitives
 
-**Effects, primitives and textures run on the game thread.** Create and use
-them in hooks, drawing code, `SetStaticDefaults` or later. While the mod loads
+`MiscShaderData.Apply()` does what it does on PC: it sets `uColor`, `uOpacity`,
+the images and, with `UseProjectionMatrix(true)`, the `MatrixTransform`
+matrix.
+
+The phone turns every `Draw` batch and every primitive call into one game
+mesh, so a trail drawn in one call is much cheaper than the same trail drawn
+one segment at a time.
+
+## The game thread
+
+Effects, primitives and textures run on the game thread. Create and use them
+in hooks, drawing code, `SetStaticDefaults` or later; while the mod loads
 (`Load`), textures and effects throw `InvalidOperationException`.
-
-## What is planned
-
-- Primitives: running your effect's own vertex shader on the graphics card,
-  and the sampler and rasterizer states.
-- Render targets.
 
 <!-- nav -->
 
