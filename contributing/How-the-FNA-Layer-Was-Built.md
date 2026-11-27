@@ -76,9 +76,11 @@ sprites):
 | Cost per marked draw | 350-390 µs | 2.6-2.7 µs |
 | Check per game draw, no shader involved | 15 µs | 0.1 µs |
 
-## Textures in code, generics and primitives
+## Textures, generic methods and primitives
 
-**Textures.** The phone's `Texture2D` only has one `SetData`, with no
+### Textures made in code
+
+The phone's `Texture2D` only has one `SetData`, with no
 `GetData`, no `FromStream` and no `Rectangle` overloads, and the game build
 removed Unity's `ReadPixels` and render-texture reads. We wrote the missing
 methods over a small native part that creates, reads and writes a texture's
@@ -87,9 +89,11 @@ game's own textures are atlases and palettes, so reading them throws instead
 of returning wrong pixels. `SetData` on a 64x64 texture takes about 85 µs and
 `GetData` about 55 µs (**emulator**).
 
-**Generic methods.** The game's generic methods (`SelectRandom<T>`,
-`Request<T>`...) became callable from C# the same day. Measuring them gave the
-first hint of what the rest of this page is about (**emulator**):
+### Generic methods
+
+The game's generic methods (`SelectRandom<T>`, `Request<T>`...) became
+callable from C# the same day. Measuring them showed the gap between a call
+into the game and plain C# (**emulator**):
 
 | Case | Time |
 |---|---:|
@@ -97,43 +101,46 @@ first hint of what the rest of this page is about (**emulator**):
 | `Utils.Clamp` written in C# | 4.8 ns |
 | Picking from an array in C# | 53 ns |
 
-**Primitives.** On PC, trails are drawn with `DrawUserIndexedPrimitives`. The
-phone has no such method: its own trails go through
+### Primitives
+
+On PC, trails are drawn with `DrawUserIndexedPrimitives`. The phone has no
+such method: its own trails go through
 `GraphicsDevice.DrawGeometry`, which takes ready-made vertices in screen
 pixels. So Bunny Loader's `DrawUserPrimitives`, vertex buffers and
 `BasicEffect` run the vertex math in C# and hand the result to `DrawGeometry`.
 A 60-vertex `DrawUserPrimitives` costs about 8 µs more than the game drawing
-the same vertices itself (**emulator**). One trap found on the way: drawing
-with no effect pass bound makes the game dereference nothing and crash, so
-Bunny Loader always binds one.
-
-After these steps the inventory said 56 types complete and 1,876 members
-missing.
+the same vertices itself (**emulator**). Drawing with no effect pass bound
+crashes the game, because it reads the pass without checking for one, so
+Bunny Loader always binds a pass.
 
 ## The small gaps
 
-The next plan (27 November) took the rest of what FNA has as plain C#:
+After those three steps the inventory said 56 types complete and 1,876
+members missing. The next plan (27 November) took the rest of what FNA has as
+plain C#:
 
-- **Value equality.** The game's structs (`Point`, `Rectangle`, `Vector3`,
-  `Point16`... 313 of them) had no `==` and no `Equals(T)`, so
-  `if (a == b)` did not compile and a `Dictionary<Point, T>` compared keys
-  through reflection. The proxy generator now writes them for every struct.
-- **Constructors and operators** FNA has and the phone's structs lack:
-  `Point + Point`, `new Vector4(Vector3, float)`, `KeyboardState[key]`... One
-  choice here: `new Color(0.5f, ...)` gives 128 on the phone and 127 in FNA.
-  We kept the phone's 128, because the game's own colors are built that way.
-- **Collision and curve types** the phone does not have at all
-  (`BoundingBox`, `BoundingSphere`, `BoundingFrustum`, `Ray`, `Curve`): FNA's
-  code, copied with its license.
-- **Smaller ones:** a `ColorConverter` for mod configs, `new Effect(bytes)`
-  with each parameter's type, size and annotations, `SaveAsPng`, text drawn
-  from a `StringBuilder`, and the extra `SpriteSortMode` values.
+- The game's structs (`Point`, `Rectangle`, `Vector3`, `Point16`... 313 of
+  them) had no `==` and no `Equals(T)`, so `if (a == b)` did not compile and a
+  `Dictionary<Point, T>` compared keys through reflection. The proxy generator
+  now gives every struct **value equality**.
+- FNA has **constructors and operators** that the phone's structs lack, such
+  as `Point + Point`, `new Vector4(Vector3, float)` and `KeyboardState[key]`;
+  they are written in C# now. One choice came up here: `new Color(0.5f, ...)`
+  gives 128 on the phone and 127 in FNA, and we kept the phone's 128, because
+  the game's own colors are built that way.
+- The phone has no **collision or curve types** at all (`BoundingBox`,
+  `BoundingSphere`, `BoundingFrustum`, `Ray`, `Curve`), so they are FNA's code,
+  copied with its license.
+- Smaller pieces filled the rest: a `ColorConverter` for mod configs,
+  `new Effect(bytes)` with each parameter's type, size and annotations,
+  `SaveAsPng`, text drawn from a `StringBuilder`, and the extra
+  `SpriteSortMode` values.
 
 ### The text that ignored X
 
-The test for those smaller ones drew some text and reported no error. The
-screenshot told another story: the first line was missing. It was drawn, at
-the left edge of the screen. Drawing the same words at X = 100, 400 and 700
+The test for those smaller ones drew some text and reported no error, but
+the first line was missing from the screenshot: it was drawn at the left edge
+of the screen. Drawing the same words at X = 100, 400 and 700
 put all three on top of each other, while the longer overload of
 `DrawString` put them where asked.
 
@@ -145,9 +152,6 @@ to take over a single overload (`!Type.Method(Type,...)` in its list), and
 the short form now calls the long one, the way FNA's does:
 
 <p align="center"><img src="images/game/fna-drawstring.webp" alt="Test text on the phone: three lines drawn from a StringBuilder, the words Texture, BackToFront and FrontToBack, and short 100, short 400 and short 700 at three different places along the same line" width="620"></p>
-
-The lesson stayed: a drawing test that only checks for errors cannot see a
-wrong position, so the drawing tests now look at the screen.
 
 ## The SpriteBatch matrix
 
@@ -198,28 +202,27 @@ C# doing the same thing (**phone**):
 | `SaveAsPng`, 256x256 | 20.3 ms | 11.3 ms |
 | `Begin` + `End` with a mod's matrix | 4,139 ns | 2,132 ns |
 
-The biggest finding was in the first rows: `Vector2.Zero`, a constant, cost
-as much as a call into the game, because it was one. The game's XNA makes
-these static properties, so every read crossed into the game. They are C#
-values now.
+In the first rows, `Vector2.Zero`, a constant, cost as much as a call into
+the game, because it was one: the game's XNA makes these static properties,
+so every read crossed into the game. They are C# values now.
 
-Not every idea paid off, and the measurements said which:
+Three other ideas were measured and left as they were:
 
-- **Struct layout.** The proxies give the game's structs an explicit memory
-  layout, and we suspected it slowed .NET down. A copy of `Vector2` with the
-  normal layout measured the same: 14.3 against 14.5 ns per `+`.
-- **Matrices by reference.** `Matrix * Matrix` takes 129 ns with the 64-byte
-  matrices passed by value, 77 ns by reference. FNA's operators take them by
-  value, so ours do too.
-- **A runtime surprise.** Moving one line made the `Begin` without a matrix
-  150 ns slower: reading `GameNullable<T>.Value` inside it, even on a path
-  that never ran, cost that much under the phone's .NET runtime. Putting the
-  line back where it was undid it.
+- The proxies give the game's structs an explicit memory layout, and we
+  suspected it slowed .NET down. A copy of `Vector2` with the normal layout
+  measured the same: 14.3 against 14.5 ns per `+`.
+- `Matrix * Matrix` takes 129 ns with the 64-byte matrices passed by value and
+  77 ns passed by reference. FNA's operators take them by value, so ours do
+  too.
+- Moving one line made the `Begin` without a matrix 150 ns slower. Reading
+  `GameNullable<T>.Value` inside it, even on a path that never ran, cost that
+  much under the phone's .NET runtime; putting the line back where it was
+  undid it.
 
 ## XNA math in C#
 
-The table above made the next step plain: the cost of the layer was the
-crossing, not the C#. The game's `Vector2.Distance`, `v.Length()`,
+The measurements show that the cost of the layer was the crossing, not the
+C#. The game's `Vector2.Distance`, `v.Length()`,
 `MathHelper.Lerp` or `rect.Intersects` each cross into the game for a few
 multiplications. So Bunny Loader now carries its own C# copy of the XNA math:
 162 members of `Vector2`, `Vector3`, `Vector4`, `Matrix`, `Quaternion`,
@@ -227,19 +230,21 @@ multiplications. So Bunny Loader now carries its own C# copy of the XNA math:
 extracts FNA's methods, and the proxy generator hands each overload to the C#
 version (the `ref`/`out` overloads stay the game's).
 
-**Checking against the game.** The pack `csxnamath` runs every one of them
+### Checking it against the game
+
+The pack `csxnamath` runs every one of them
 against the game's own version on 300 random inputs plus the edge cases (a
 zero vector, a zero quaternion, empty rectangles, angles of ±π). 132 of 154
 matched on the first run. The other 22 were not mistakes in the copy: they
 showed where the phone's own XNA is not XNA.
 
-- **Eleven of them do not exist on the phone.** They throw
+- **Eleven of them do not exist on the phone**: they throw
   `NotImplementedException`: `Transform` by a `Quaternion` (five overloads),
   `Matrix.Lerp`, `Matrix.CreateFromAxisAngle`, `Matrix.CreatePerspective`,
   `Matrix.CreatePerspectiveOffCenter` and `Plane.Transform` (two). With the
   C# copy they work; the test checks them against an equivalent path the game
   does have, such as a `Transform` by the quaternion's matrix.
-- **Nine give other answers than XNA and FNA:** `CreateRotationY` turns the
+- **Nine give other answers than XNA and FNA**: `CreateRotationY` turns the
   other way; `Clamp` with `min` above `max` returns `max` (FNA returns `min`);
   `WrapAngle(-π)` returns `-π` (FNA: `π`); `Rectangle.Intersects` and
   `Rectangle.Intersect` count a zero-height rectangle that only touches the
@@ -247,17 +252,20 @@ showed where the phone's own XNA is not XNA.
   element by element; `Quaternion.Concatenate` multiplies in another order;
   `Color.Multiply` with a negative scale lets the byte wrap instead of
   clamping it; and `Color.Lerp` rounds where FNA truncates.
-- **One goes the other way:** the phone's `CreateShadow` normalizes the
+- **One goes the other way**: the phone's `CreateShadow` normalizes the
   plane first, and FNA's does not.
-- **One is precision:** on badly conditioned matrices, `Matrix.Invert`
-  differed in the fourth digit, because FNA computes it in double precision.
+- **One differed only in precision**: on badly conditioned matrices,
+  `Matrix.Invert` differed in the fourth digit, because FNA computes it in
+  double precision.
 
 We chose **FNA's answer** in all of them, because tModLoader runs on FNA: a
 mod tested on PC gets the same results here. The list is kept in
 [XNA and FNA on mobile](XNA-and-FNA). With those cases checked against FNA's
 behavior, the test passes 160 of 160.
 
-The speed, game against C# (**phone**):
+### The speed
+
+Game against C#, on the **phone**:
 
 | Case | Game | C# |
 |---|---:|---:|
