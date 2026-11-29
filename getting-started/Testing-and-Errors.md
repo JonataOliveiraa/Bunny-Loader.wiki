@@ -41,6 +41,33 @@ public override void SetStaticDefaults()
 }
 ```
 
+## Running code in the game
+
+The in-game editor also runs C# while you play. Type the code at the bottom of
+the editor and tap the play button: the phone compiles it and runs it on the
+game thread in the next frame, where hooks run too. The first run takes a few
+seconds while the compiler starts.
+
+```csharp
+var life = player.statLife;
+print($"Life: {life} of {player.statLifeMax2}");
+life * 2
+```
+
+- An expression on the last line, without a `;`, shows its value in the
+  editor, and `print(...)` writes to the chat.
+- `player` is your character. `System`, `System.Linq`, `Terraria`,
+  `Terraria.ID`, `Terraria.ModLoader`, `Microsoft.Xna.Framework` and the loaded
+  C# mods are already open.
+- Variables, methods and `using` lines stay from one run to the next, so each
+  run can use what the earlier ones made. `#reset` starts over.
+- Suggestions show above the keyboard while you type: the members after a `.`,
+  and otherwise the names in scope, your own variables included. Tap one to
+  complete it.
+- A compile error shows its line and column, and an exception shows its stack
+  trace.
+- On a server whose host does not allow cheats, the editor does not run code.
+
 ## Trying a new version
 
 The game loads your mod once, when it starts. Bunny Loader starts the .NET
