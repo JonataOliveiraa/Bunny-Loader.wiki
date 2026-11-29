@@ -354,7 +354,7 @@ nothing about this path. It was not used as load.
 
 ### On a phone
 
-Samsung Galaxy A15 (SM-A156M), `com.bunnyloader.beta`, one mod at a time, without
+Samsung Galaxy A15 (SM-A156M), the beta APK, one mod at a time, without
 `csauto`, already compiled: ExampleModCSharp, then the generated mod of 1500
 items. Four boots each, old and new DLL alternating. Medians, in seconds.
 

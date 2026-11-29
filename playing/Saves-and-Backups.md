@@ -13,7 +13,7 @@ Bunny Loader keeps its own characters and worlds, separate from the ones of
 the Terraria app. They live in Bunny Loader's folder on your phone:
 
 ```text
-Android/data/com.bunnyloader/        (com.bunnyloader.beta for the beta)
+Android/data/com.bunnyloader.potatolabs/   (com.bunnyloader for Bunny Loader)
   Players/
     Bunny.plr              the character, as Terraria saves it
     Bunny.plr.bl           what the mods saved about it
@@ -64,8 +64,9 @@ and in **Quick start**.
 ## Backing up
 
 The safest backup is a copy of the whole Bunny Loader folder,
-`Android/data/com.bunnyloader` (or `com.bunnyloader.beta`): it holds your
-characters, your worlds, your installed mods and their settings. Connect the
+`Android/data/com.bunnyloader.potatolabs` for Bunny Loader Beta or
+`Android/data/com.bunnyloader` for Bunny Loader: it holds your characters,
+your worlds, your installed mods and their settings. Connect the
 phone to a computer with a USB cable and copy the folder to it; on recent
 versions of Android, file managers on the phone itself often cannot open
 `Android/data`, so a computer is the easiest way.

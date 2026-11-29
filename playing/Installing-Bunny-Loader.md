@@ -69,6 +69,39 @@ own settings and its own saves, so you can try a new version without touching
 the one you play with. Each of them also has its own copy of BL Editor if you
 make mods: see [Setup on your phone](Setup-on-Your-Phone).
 
+Android tells the two apart by their package names, which are also the names
+of their folders in `Android/data` ([Saves and
+backups](Saves-and-Backups#where-your-saves-are)):
+
+| App | Package |
+|---|---|
+| Bunny Loader Beta | `com.bunnyloader.potatolabs` |
+| Bunny Loader | `com.bunnyloader` |
+
+## Coming from an older Bunny Loader Beta
+
+Older versions of Bunny Loader Beta were the package `com.bunnyloader.beta`.
+Since the package changed, Android does not update that app: the new Beta
+installs next to it as another app, and it opens without your mods,
+characters and worlds. Nothing is lost, because they are still in the old
+app's folder, `Android/data/com.bunnyloader.beta`.
+
+The easiest way to bring everything over is with a computer, because file
+managers on the phone often cannot open `Android/data`. Open the new Beta once
+and close it, so that its folder exists. Then connect the phone with a USB
+cable and copy the `Players`, `Worlds` and `bunny_packs` folders from
+`Android/data/com.bunnyloader.beta` into
+`Android/data/com.bunnyloader.potatolabs`. They hold your characters, your
+worlds and your mods. The launcher's own settings do not come along, so check
+in **Packages** that the mods you play with are turned on.
+
+A file manager on the phone that can open `Android/data` does the same job
+without a computer: copy the same three folders. Mods can also be installed
+again from the catalog instead of copied.
+
+Uninstall the old Beta only after that: uninstalling an app deletes its
+folder in `Android/data`.
+
 <!-- nav -->
 
 ---

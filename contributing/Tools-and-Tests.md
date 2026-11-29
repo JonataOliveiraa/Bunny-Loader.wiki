@@ -14,7 +14,6 @@ None of them run by themselves in the build; they are all called by hand.
 | [`bin2header.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/bin2header.py) | Binary → C array. Used by the script above. |
 | [`ui-sprites.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/ui-sprites.py) | Crops the game's UI textures the menu uses (Journey hours, arrows) and the "?" for a missing mod item (`content/items/UnloadedIcon.h`). Receives the game's `Images` folder. |
 | [`mod-art.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/mod-art.py) | The example mods' covers and icons. |
-| [`wiki.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/wiki.py) | The old copy of `README.md` and `docs/` into the wiki (`.github/workflows/wiki.yml`). Broken since the JavaScript guides moved; replaced by [`wiki/`](#wiki), and removed when the new wiki goes live. |
 
 ```bash
 tools/ui.sh                                     # iterate on screen
@@ -25,6 +24,32 @@ tools/dumpgrep.sh Projectile Terraria           # inspect a class
 
 There will be no `.bmod` packer: the package is assembled by hand by the
 author, with the documentation as a reference.
+
+## App packages
+
+Android treats each package as a different app, with its own folder in
+`Android/data/<package>/` (mods, saves, logs) that no other app can read. The
+build flags decide the package:
+
+| Build | Package | Name on the phone |
+|---|---|---|
+| `:app:assembleDebug -Pbl.beta=true`, the APK shared on Discord | `com.bunnyloader.potatolabs` | Bunny Loader Beta |
+| [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh) for Google Play, both channels | `com.bunnyloader.potatolabs` | Bunny Loader Beta, or Bunny Loader on the stable channel |
+| `:app:assembleDebug` without `-Pbl.beta` | `com.bunnyloader` | Bunny Loader |
+| `-Pbl.bench=true`, the hook measurement app | `com.bunnyloader.bench` | Bunny Loader Bench |
+
+The beta APK and the Play bundle are the same app to Android. A phone holds
+only one of them, and one updates the other when both carry the same key: the
+APK and a bundle installed with [`install-aab.sh`](#play-store-bundle) do,
+since both are signed with the official key, while the copy Google Play
+delivers is signed by Play and has to be uninstalled before an APK goes in.
+
+Older betas were `com.bunnyloader.beta`. A phone that has one of them gets the
+current beta as a second app, and players bring their saves over as
+[Installing Bunny Loader](Installing-Bunny-Loader#coming-from-an-older-bunny-loader-beta)
+explains. The test scripts take the package from `BL_PKG`, which defaults to
+`com.bunnyloader.potatolabs`; a device with an older beta needs a new APK, or
+`BL_PKG=com.bunnyloader.beta`.
 
 ## Wiki
 
@@ -61,20 +86,22 @@ the channel, `beta` (default) or `stable`.
 | [`init-upload-key.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/init-upload-key.sh) | Creates the upload key once: `bunny-upload.keystore` and `keystore-play.properties`, both out of Git. Back them up outside the PC. |
 | [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh) | Runs `:app:bundleRelease -Pbl.play=true`, writes `out/bunny-loader-beta.aab` (+ `.sha256`) and runs the checks. |
 | [`check-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/check-aab.sh) | Checks what Play enforces: `bundletool validate`, target SDK, not debuggable, no debug certificate, 16 KB pages, base module download size. Also checks that Unity's files are stored in the base APK. |
-| [`install-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/install-aab.sh) | Installs the bundle on a connected device as Play would (splits and asset pack), signed with the official key. It installs `com.bunnyloader.potatolabs`, next to the APKs, and keeps its data between installs. |
+| [`install-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/install-aab.sh) | Installs the bundle on a connected device as Play would (splits and asset pack). It installs `com.bunnyloader.potatolabs` signed with the official key, so it replaces the beta APK on that device and keeps the data ([App packages](#app-packages)). |
 
 ```bash
 tools/play/build-aab.sh
 tools/play/install-aab.sh
 ```
 
-What `-Pbl.play=true` changes, compared with the normal APK:
+The bundle keeps the package of the beta APK, `com.bunnyloader.potatolabs`,
+in both channels: it is the app on the Play Console, where beta and stable
+are tracks of that one app. What `-Pbl.play=true` changes, compared with the
+APK:
 
-- **Package:** `com.bunnyloader.potatolabs` in both channels, the package of the app on the Play Console. Beta and stable are tracks of that one app there, so the bundle never gets the `.beta` suffix.
-- **Key:** Play refuses a debug certificate, and the official key is one
-  (`CN=Android Debug`), so the bundle is signed with the upload key.
-- **Target SDK:** 36, which Play requires. The normal APK stays on 34.
-- **Asset pack:** `dotnet/`, `mods/` and `sprites/` go to the install-time pack
+- The bundle is signed with the **upload key**, because Play refuses a debug
+  certificate and the official key is one (`CN=Android Debug`).
+- The **target SDK** is 36, which Play requires. The APK stays on 34.
+- `dotnet/`, `mods/` and `sprites/` go to the install-time **asset pack**
   `play_assets`, because the base module has a 200 MB limit. The app reads them
   through `AssetManager`, which sees the pack. Unity's `bin/Data` has to stay in
   the base APK.

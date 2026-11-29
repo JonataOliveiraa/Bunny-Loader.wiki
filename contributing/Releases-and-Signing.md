@@ -24,8 +24,9 @@ SHA-256: DB:68:1B:9C:95:91:58:E8:AF:08:65:EC:2F:F1:A0:A1:B5:EB:6C:41:41:2D:86:FD
 
 An APK built on another machine has a different signature: installing it over
 the official one (or the other way around) fails with "App not installed".
-Back up `Android/data/com.bunnyloader` (players, worlds, mods) and uninstall
-first. `apksigner verify --print-certs bunny-loader.apk` shows which key an APK
+Back up `Android/data/<package>` (players, worlds, mods; [App
+packages](Tools-and-Tests#app-packages) lists the package of each build) and
+uninstall first. `apksigner verify --print-certs bunny-loader.apk` shows which key an APK
 carries.
 
 `versionCode` is the number of commits on the branch, so each new build can

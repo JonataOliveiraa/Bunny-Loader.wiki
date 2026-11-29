@@ -238,8 +238,9 @@ the native stages and filters around hot game code, and the hooks themselves.
 ## The log
 
 The core writes to logcat (tag `BunnyLoader`) and to a file per session,
-`Android/data/com.bunnyloader/logs/bunny_<date>.txt` (the 3 most recent are
-kept). The levels are `I` info, `W` warning, `E` error and `D` detail. `D`
+`Android/data/<package>/logs/bunny_<date>.txt`, with the package of the
+build ([App packages](Tools-and-Tests#app-packages)); the 3 most recent are
+kept. The levels are `I` info, `W` warning, `E` error and `D` detail. `D`
 (each enlarged table, each hook, each registered type) only goes into the file
 with **Settings > Detailed log**; in logcat, always. Without it, a session
 with the Example Mod comes to ~4 KB of log.
