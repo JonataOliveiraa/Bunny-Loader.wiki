@@ -40,7 +40,7 @@ publish the new set from that APK (about 12 minutes, most of it compiling the
 mods that ship as source):
 
 ```bash
-python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --publish
+python tools/mods/aot_build.py --apk out/bunny-loader.apk --publish
 ```
 
 [Precompiled mod code](Tools-and-Tests#precompiled-mod-code) explains what

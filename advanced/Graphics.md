@@ -8,7 +8,7 @@ tModLoader's; what the phone does differently, and why, is in
 ## Can a mod draw sprites with its own shader?
 
 > [!NOTE]
-> Sprite shaders are new: they come in the first beta after 0.5.13 and were
+> Sprite shaders are new: they come with Bunny Loader 0.5.14 and were
 > tested on the emulator before reaching phones. Report what breaks.
 
 Yes, with the same code as in tModLoader. A shader there is an HLSL file

@@ -16,10 +16,10 @@ The next page, [Your first mod](Your-First-Mod), fills that mod with a sword.
 ## Installing BL Editor
 
 BL Editor is a separate app, installed next to Bunny Loader. Download it from
-the same place you downloaded Bunny Loader. It comes in two editions, one that
-works with Bunny Loader and one that works with Bunny Loader Beta, and each of
-them only connects to its own, so install the one that matches the Bunny
-Loader on your phone.
+the same place you downloaded Bunny Loader, in the edition made for the
+current Bunny Loader: an edition made for an older Bunny Loader package
+([Coming from an older version](Installing-Bunny-Loader#coming-from-an-older-version))
+only connects to that one.
 
 The two apps talk to each other directly, and Android only allows that
 between apps signed by the same developer. The official builds of both always

@@ -33,23 +33,23 @@ build flags decide the package:
 
 | Build | Package | Name on the phone |
 |---|---|---|
-| `:app:assembleDebug -Pbl.beta=true`, the APK shared on Discord | `com.bunnyloader.potatolabs` | Bunny Loader Beta |
-| [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh) for Google Play, both channels | `com.bunnyloader.potatolabs` | Bunny Loader Beta, or Bunny Loader on the stable channel |
-| `:app:assembleDebug` without `-Pbl.beta` | `com.bunnyloader` | Bunny Loader |
-| `-Pbl.bench=true`, the hook measurement app | `com.bunnyloader.bench` | Bunny Loader Bench |
+| `:app:assembleDebug`, the APK shared on Discord | `com.bunnyloader.potatolabs` | Bunny Loader |
+| [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh), for Google Play | `com.bunnyloader.potatolabs` | Bunny Loader |
+| `:app:assembleDebug -Pbl.bench=true`, the hook measurement app | `com.bunnyloader.bench` | Bunny Loader Bench |
 
-The beta APK and the Play bundle are the same app to Android. A phone holds
-only one of them, and one updates the other when both carry the same key: the
-APK and a bundle installed with [`install-aab.sh`](#play-store-bundle) do,
-since both are signed with the official key, while the copy Google Play
-delivers is signed by Play and has to be uninstalled before an APK goes in.
+The APK and the Play bundle are the same app to Android. A phone holds only
+one of them, and one updates the other when both carry the same key: the APK
+and a bundle installed with [`install-aab.sh`](#play-store-bundle) do, since
+both are signed with the official key, while the copy Google Play delivers is
+signed by Play and has to be uninstalled before an APK goes in.
 
-Older betas were `com.bunnyloader.beta`. A phone that has one of them gets the
-current beta as a second app, and players bring their saves over as
-[Installing Bunny Loader](Installing-Bunny-Loader#coming-from-an-older-bunny-loader-beta)
-explains. The test scripts take the package from `BL_PKG`, which defaults to
-`com.bunnyloader.potatolabs`; a device with an older beta needs a new APK, or
-`BL_PKG=com.bunnyloader.beta`.
+Older versions were `com.bunnyloader` and `com.bunnyloader.beta` (Bunny Loader
+Beta). A phone that has one of them gets Bunny Loader as a second app, and
+players bring their saves over as [Installing
+Bunny Loader](Installing-Bunny-Loader#coming-from-an-older-version) explains.
+The test scripts take the package from `BL_PKG`, which defaults to
+`com.bunnyloader.potatolabs`; a device with an older app needs a new APK, or
+`BL_PKG` set to the old package.
 
 ## Wiki
 
@@ -78,25 +78,22 @@ python tools/wiki/gameshot.py adb:127.0.0.1:16384 wiki/images/app/packages.webp 
 
 ## Play Store bundle
 
-`tools/play/` builds and checks the `.aab` for Google Play. Each script takes
-the channel, `beta` (default) or `stable`.
+`tools/play/` builds and checks the `.aab` for Google Play.
 
 | Script | What it does |
 |---|---|
 | [`init-upload-key.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/init-upload-key.sh) | Creates the upload key once: `bunny-upload.keystore` and `keystore-play.properties`, both out of Git. Back them up outside the PC. |
-| [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh) | Runs `:app:bundleRelease -Pbl.play=true`, writes `out/bunny-loader-beta.aab` (+ `.sha256`) and runs the checks. |
+| [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh) | Runs `:app:bundleRelease -Pbl.play=true`, writes `out/bunny-loader.aab` (+ `.sha256`) and runs the checks. |
 | [`check-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/check-aab.sh) | Checks what Play enforces: `bundletool validate`, target SDK, not debuggable, no debug certificate, 16 KB pages, base module download size. Also checks that Unity's files are stored in the base APK. |
-| [`install-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/install-aab.sh) | Installs the bundle on a connected device as Play would (splits and asset pack). It installs `com.bunnyloader.potatolabs` signed with the official key, so it replaces the beta APK on that device and keeps the data ([App packages](#app-packages)). |
+| [`install-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/install-aab.sh) | Installs the bundle on a connected device as Play would (splits and asset pack). It installs `com.bunnyloader.potatolabs` signed with the official key, so it replaces the APK on that device and keeps the data ([App packages](#app-packages)). |
 
 ```bash
 tools/play/build-aab.sh
 tools/play/install-aab.sh
 ```
 
-The bundle keeps the package of the beta APK, `com.bunnyloader.potatolabs`,
-in both channels: it is the app on the Play Console, where beta and stable
-are tracks of that one app. What `-Pbl.play=true` changes, compared with the
-APK:
+The bundle has the package of the APK, `com.bunnyloader.potatolabs`, the app
+on the Play Console. What `-Pbl.play=true` changes, compared with the APK:
 
 - The bundle is signed with the **upload key**, because Play refuses a debug
   certificate and the official key is one (`CN=Android Debug`).
@@ -355,10 +352,10 @@ matches the runtime and its SHA-256 is pinned in the script), then the NDK
 `<Mod>-<dll hash>.dll.so.gz` per mod and `<key>.json`, the list the app reads.
 
 ```bash
-python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk                  # builds only
-python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --publish --dry-run
-python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --publish        # Release aot-<key> + store/aot/<key>.json
-python tools/mods/aot_build.py --apk out/bunny-loader-beta.apk --reuse --publish # publishes what is already built
+python tools/mods/aot_build.py --apk out/bunny-loader.apk                  # builds only
+python tools/mods/aot_build.py --apk out/bunny-loader.apk --publish --dry-run
+python tools/mods/aot_build.py --apk out/bunny-loader.apk --publish        # Release aot-<key> + store/aot/<key>.json
+python tools/mods/aot_build.py --apk out/bunny-loader.apk --reuse --publish # publishes what is already built
 python tools/mods/aot_build.py --no-store --pack path/to/Mod.bl                 # one local mod, for tests
 ```
 

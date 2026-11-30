@@ -79,8 +79,7 @@ in your saves, so installing it again later brings everything back.
 ## Where installed mods live
 
 Installed packages are kept in Bunny Loader's own folder, in
-`Android/data/com.bunnyloader.potatolabs/bunny_packs/` for Bunny Loader Beta
-(`com.bunnyloader` for Bunny Loader), one folder per mod. You never need to
+`Android/data/com.bunnyloader.potatolabs/bunny_packs/`, one folder per mod. You never need to
 go there to play; it is useful to know when you back up your phone.
 
 <!-- nav -->

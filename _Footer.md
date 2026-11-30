@@ -4,6 +4,6 @@
 <a href="https://github.com/JonataOliveiraa/Bunny-Loader">Repository</a> ·
 <a href="https://github.com/JonataOliveiraa/BL-Editor">BL Editor</a>
 <br>
-Written for Bunny Loader 0.5.5-beta and Terraria Mobile 1.4.5.8.6.
+Written for Bunny Loader 0.5.14 and Terraria Mobile 1.4.5.8.6.
 Bunny Loader is not affiliated with Re-Logic or 505 Games.
 </sub></p>

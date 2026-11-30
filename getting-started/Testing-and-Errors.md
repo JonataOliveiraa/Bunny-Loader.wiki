@@ -15,8 +15,7 @@ screen with the message, unless the player turned that off in the launcher's
 **Settings** (**Show errors in game**).
 
 The whole session is also saved to a file, one per game session, in
-`Android/data/com.bunnyloader.potatolabs/logs/` on the phone
-(`com.bunnyloader` for the non-beta app). In the launcher, **Settings → Diagnostics** shows a report
+`Android/data/com.bunnyloader.potatolabs/logs/` on the phone. In the launcher, **Settings → Diagnostics** shows a report
 of the last session with the mods' lines and a button to copy it, which is the
 easiest way to paste it on Discord. With the phone connected to a PC, `adb
 logcat -s BunnyLoader` shows the same lines live.
