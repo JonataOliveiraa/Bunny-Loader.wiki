@@ -20,7 +20,7 @@
 ```
 app/src/main/
   kotlin/dev/bunnyloader/   Android app: the launcher and the GameActivity that boots Unity
-  cpp/                      Native core (libbunny.so); map in docs/nucleo/README.md
+  cpp/                      Native core (libbunny.so); mapped on the Native core page
   csharp/                   C# API (BunnyLoader.dll), its proxy generator and the mod compiler
   res/                      Android resources
 samples/                    Example mods
@@ -71,5 +71,5 @@ signing](Releases-and-Signing).
 
 ---
 
-<p align="center"><a href="Contributing">← Contributing</a> &nbsp;·&nbsp; <a href="Native-Core">Native core →</a></p>
+<p align="center"><a href="Project-Layout">← Project layout</a> &nbsp;·&nbsp; <a href="Native-Core">Native core →</a></p>
 <!-- /nav -->

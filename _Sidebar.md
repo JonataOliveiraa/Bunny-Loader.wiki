@@ -124,6 +124,7 @@
 <summary><b>Contributing</b></summary>
 
 - [Contributing](Contributing)
+- [Project layout](Project-Layout)
 - [Building from source](Building-From-Source)
 - [Native core](Native-Core)
 - [Native hooks](Native-Hooks)

@@ -16,6 +16,8 @@ welcome.
 - Code style: identifiers, logs and error messages in English; texts the
   player sees go through the translation files; documentation lives in this
   wiki, in English. Commit messages in English.
+- Where a file goes and how it reads: [Project layout](Project-Layout).
+  `python tools/lint/layout.py` checks it.
 
 ## Contributor License Agreement (CLA)
 
@@ -57,10 +59,11 @@ checked will not be merged.
 - Say what you tested and where: MuMu, a real phone (model and Android
   version), and the game version.
 - Keep generated files out unless the change is about them.
+- `python tools/lint/layout.py` passes.
 
 <!-- nav -->
 
 ---
 
-<p align="center"><a href="Building-From-Source">Building from source →</a></p>
+<p align="center"><a href="Project-Layout">Project layout →</a></p>
 <!-- /nav -->
