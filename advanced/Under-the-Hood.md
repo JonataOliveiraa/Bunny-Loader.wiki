@@ -280,7 +280,7 @@ compiles; a listed nested type brings the types around it along.
 | The compiler of mods with sources | `app/src/main/csharp/BunnyLoader.Compiler/` |
 | The compiler in the catalog app | `catalog/src/main/cpp/CompilerHost.cpp`, `CompilerRuntime.kt`, `CSharpBuild.kt` |
 | The compiler on a PC | `tools/mods/csbuild/`, `tools/mods/csharp_build.py` |
-| Tests and benchmarks | `tools/tests/hookcs`, `benchcs`, `cssource`, `compilebench`, `csitems`, `csload`, `csassets`, `csmodtarget`, `csmodref`, `cssourceref`, `csloc`, `csinstances`, `csglobals`, `cssave`, `csnet`, `csuse`, `csheal`, `cspickup`, `csdraw`, `csopen`, `csnetitem`, `cstooltip`, `csrarity`, `csprefix` |
+| Tests and benchmarks | `tests/perf/hookcalls`, `perf/bench`, `loader/source`, `perf/compile`, `items/moditem`, `loader/load`, `loader/assets`, `loader/modtarget`, `loader/modref`, `loader/sourceref`, `loader/loc`, `items/instances`, `items/globals`, `loader/save`, `net/packets`, `items/use`, `items/heal`, `items/pickup`, `items/draw`, `items/open`, `net/item`, `items/tooltip`, `items/rarity`, `items/prefix` |
 
 <!-- nav -->
 

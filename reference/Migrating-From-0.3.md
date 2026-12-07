@@ -56,7 +56,7 @@ same kind of mod, not the same work; the heavy rows use the same entities
 (`SparklingBall` and `ExampleCustomAISlimeNPC`).
 
 **Small operations** (the same cases in `benchjs`, from `js-final`, and
-`benchcs`; median of three rounds minus an empty loop):
+`tests/perf/bench`; median of three rounds minus an empty loop):
 
 | Case | C# | JavaScript | C# is |
 |---|---:|---:|---:|

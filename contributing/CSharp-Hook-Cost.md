@@ -21,14 +21,14 @@ The native C# hook profiler measures them:
 - The profiler's own cost per entry (`bias`, 136-162 ns) is measured at the
   first read and subtracted; `clock_gettime` costs 57-67 ns.
 - `BunnyLoader.HookProfile.Snapshot()` reads the table from C#.
-- `tools/tests/csperf` measures entering a hook; `tools/tests/csperfmod`
+- `tests/perf/hookentry` measures entering a hook; `tests/perf/mod`
   measures a world with ExampleMod. Both log frame times, managed
   allocations (`GC.GetAllocatedBytesForCurrentThread`;
   `GC.GetTotalAllocatedBytes(false)` always returns 0 on Mono) and Mono GCs.
 
 ## Entering a hook
 
-`csperf` on three game methods, empty hooks that only call the original,
+`perf/hookentry` on three game methods, empty hooks that only call the original,
 timed by the profiler (the whole C# stub without the original).
 
 | Entry | 1 hook | 3 hooks | hooks removed |
@@ -47,7 +47,7 @@ timed by the profiler (the whole C# stub without the original).
 
 ## A world with ExampleMod
 
-ExampleMod plus `csperfmod` (which adds a `ModSystem` with
+ExampleMod plus `perf/mod` (which adds a `ModSystem` with
 all 22 update hooks, empty), two runs. Frame values are averages over 5 s;
 DoUpdate runs about twice per drawn frame at these frame rates, so per-frame
 call counts of update hooks are about 2x the entity count.
@@ -124,7 +124,7 @@ Items 2 to 4 above are still open.
 ## On a phone
 
 Samsung Galaxy A15 (SM-A156M), reached through ZeroTier and wireless
-debugging; `csperf` with `debug.bl.cshookprofile 1`, ExampleMod on,
+debugging; `perf/hookentry` with `debug.bl.cshookprofile 1`, ExampleMod on,
 standing in the world. Four windows of 300 frames:
 
 | | Phone | MuMu (above) |
@@ -149,11 +149,11 @@ The mod pylon check scanned the whole 121x123-tile pylon reach once per mod
 pylon type every frame, even with no mod pylon in the world. It now looks at
 the `TEModdedPylon` entities first and scans only when one is inside that
 region: on MuMu, with ExampleMod, 150-180 µs per frame before and
-21-24 µs after (`csperf` now reports it as a focus hook).
+21-24 µs after (`perf/hookentry` now reports it as a focus hook).
 
 ## Per-frame pass
 
-Measured on MuMu `127.0.0.1:16384` with `csperfmod` and ExampleMod, old
+Measured on MuMu `127.0.0.1:16384` with `perf/mod` and ExampleMod, old
 and new `BunnyLoader.dll` alternating on the same APK (two rounds each,
 averages). Without mods nothing changed: only the test's own hooks enter C#.
 
@@ -230,10 +230,10 @@ at the end of `ItemCheckWrapped`. `content/items/VisualItemClone.cpp` already
 watched those calls; it now also covers `ItemCheckWrapped` and calls C#
 (`NativeApi.OnVisualItemCopy`, `ItemLoader.VisualItemCopied`) only when the
 destination is that copy. `ItemLoader` no longer hooks `Item.clientClone`.
-`tools/tests/csvisualclone` checks that the hand copy still follows the held
+`tests/items/visualclone` checks that the hand copy still follows the held
 item's `ModItem` and `GlobalItem` (3/3 before and after).
 
-`tools/tests/csmpperf` measures the host alone, with a client, and with 60
+`tests/perf/mp` measures the host alone, with a client, and with 60
 `SparklingBall` projectiles and 15 `ExampleCustomAISlimeNPC`; the client
 measures its own frames. With ExampleMod, the phone (SM-A156M) hosting
 `Limite_Petrificado` and MuMu joining, old and new `BunnyLoader.dll` on the
@@ -272,7 +272,7 @@ Measured on MuMu `127.0.0.1:16384`, from the tap on Play to `startup: title on
 screen`, with the mod already compiled. Old and new `BunnyLoader.dll` swapped
 in place on the same device, in alternating rounds: six boots each with
 ExampleMod, four each with a generated mod of 1500 `ModItem` classes
-with one texture file each. Both sets also have `csauto`. Medians, in seconds.
+with one texture file each. Both sets also have `harness/auto`. Medians, in seconds.
 The phone is further down: there, the opening animation hides most of the gain.
 
 | Stage | ExampleMod before | ExampleMod after | 1500 items before | 1500 items after |
@@ -334,7 +334,7 @@ JIT.
 The 2.1 s step was `ItemLootHooks.ContentReady`, with 47 ms of JIT. It ran
 `SetDefaults` on every item and reflection per item per `GlobalItem`, in one
 slice. It now skips vanilla items unless a `GlobalItem` overrides
-`ModifyItemLoot`, and yields after each item. `csnpcloot` covers that case.
+`ModifyItemLoot`, and yields after each item. `npc/loot` covers that case.
 
 | | Before | After |
 |---|--:|--:|
@@ -355,7 +355,7 @@ nothing about this path. It was not used as load.
 ### On a phone
 
 Samsung Galaxy A15 (SM-A156M), the APK, one mod at a time, without
-`csauto`, already compiled: ExampleMod, then the generated mod of 1500
+`harness/auto`, already compiled: ExampleMod, then the generated mod of 1500
 items. Four boots each, old and new DLL alternating. Medians, in seconds.
 
 | Stage | ExampleMod before | ExampleMod after | 1500 items before | 1500 items after |
@@ -402,7 +402,7 @@ number.
 - `bootrun.sh <out dir> <label> <runs> <uid>...` makes cold boots and keeps the
   logs. On a phone, set `DEVICE`, `BL_PKG` and `TAP` (the Play button: `1211 842`
   in landscape, `538 2118` in portrait; the launcher follows the phone). It needs
-  the `csauto` pack on the device. `table.py <glob>...` prints the stages above.
+  the `harness/auto` pack on the device. `table.py <glob>...` prints the stages above.
 - `genmany.py <out dir> [N]` writes the pack of many items.
 - `jitprof.c` is the profiler callback, built with the NDK clang into a `.so`.
   Copy it to `files/libjitprof.so`, add `StartupProfile.cs` to the API, and call
@@ -428,7 +428,7 @@ from `tickContentReady`: 10 ms while loading, 8 ms in the menu, 50 ms on the
 screen that loads a world, 1 ms in the world. The game's IL2CPP has no `LoadRawTextureData` or `SetPixels32`, so the
 pixels are copied into `GetWritableImageData` and sent with `Apply`, without
 mipmaps, as tModLoader does on the PC. `adb shell setprop debug.bl.texcheck 1`
-compares every upload with `LoadImage`; the PNG formats of the `csprejit` test
+compares every upload with `LoadImage`; the PNG formats of the `loader/prejit` test
 and the 178 textures ExampleMod loads came out the same, byte for byte.
 On MuMu, ExampleMod's 175 textures (25.5 MB) took 67 ms of uploads in
 all. Sound lengths are now read on their own thread.

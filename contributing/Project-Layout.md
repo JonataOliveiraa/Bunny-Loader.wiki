@@ -13,7 +13,8 @@ ones a machine can check.
 | [`catalog/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/catalog) | BL Catalog, the app that publishes mods to the online catalog and compiles their sources. |
 | [`play/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/play) | The asset pack of the Google Play build and the store listing texts. |
 | [`samples/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples) | `ExampleMod`, the port of tModLoader's ExampleMod, and `FonteComicNeue`, a font pack. |
-| [`tools/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools) | Scripts and the test mods, described in [Tools and tests](Tools-and-Tests). |
+| [`tests/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tests) | The test mods, grouped by area, and their runners, described in [Tools and tests](Tools-and-Tests#tests). |
+| [`tools/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools) | Scripts, described in [Tools and tests](Tools-and-Tests). |
 | [`docs/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/docs) | `legal/`, the licensing scope and the trademark rules; `historico/`, the record of plans and measurements as they were written; and the images the README uses. The guides live in this wiki. |
 | [`changelogs/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/changelogs) | One file per release. |
 | [`gradle/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/gradle) | The Gradle wrapper. |

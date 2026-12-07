@@ -362,7 +362,7 @@ foreach (EffectPass pass in effect.CurrentTechnique.Passes)
 - Each draw is one game mesh, like a vanilla trail. Draw a whole trail in one
   call rather than one call per segment.
 
-The test pack [`tools/tests/cstprim`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/tests/cstprim)
+The test pack [`tests/graphics/prim`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tests/graphics/prim)
 draws each case.
 
 <!-- nav -->

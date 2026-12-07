@@ -217,7 +217,7 @@ With the new cases, the test checks 21 cells.
 ## Measuring the layer
 
 With the gaps closed, we measured what the layer costs. The pack
-`csfnaperf` runs one case per frame in the world, repeats each until it takes
+`perf/fna` runs one case per frame in the world, repeats each until it takes
 about 2 ms, keeps the best of five rounds, and puts each case next to plain
 C# doing the same thing (**phone**):
 
@@ -263,7 +263,7 @@ version (the `ref`/`out` overloads stay the game's).
 
 ### Checking it against the game
 
-The pack `csxnamath` runs every one of them
+The pack `loader/xnamath` runs every one of them
 against the game's own version on 300 random inputs plus the edge cases (a
 zero vector, a zero quaternion, empty rectangles, angles of ±π). 132 of 154
 matched on the first run. The other 22 were not mistakes in the copy: they
@@ -328,11 +328,11 @@ And the tests that guard it, all run on the phone:
 
 | Pack | What it checks | Result |
 |---|---|---|
-| `csfnagaps` | Equality, hashes, constructors, operators, collision math, effects, `SaveAsPng`, text, sort modes | 27/27 |
-| `csbatchmatrix` | The `Begin` matrix, read from a screenshot | 21 cells |
-| `csxnamath` | Each C# math member against the game's | 160/160 |
-| `csfnaperf` | Nanoseconds and bytes per operation | 95 cases |
-| `cstprim`, `csspritefx`, `csfxc`, `cstexdata` | Primitives, sprite shaders, `.fxc`, textures in code | 16, 14, 18, 19 |
+| `loader/fnagaps` | Equality, hashes, constructors, operators, collision math, effects, `SaveAsPng`, text, sort modes | 27/27 |
+| `graphics/batchmatrix` | The `Begin` matrix, read from a screenshot | 21 cells |
+| `loader/xnamath` | Each C# math member against the game's | 160/160 |
+| `perf/fna` | Nanoseconds and bytes per operation | 95 cases |
+| `graphics/prim`, `graphics/spritefx`, `graphics/fxc`, `graphics/texdata` | Primitives, sprite shaders, `.fxc`, textures in code | 16, 14, 18, 19 |
 
 Four parts of FNA's drawing API are not in Bunny Loader: drawing into a
 `RenderTarget2D` and reading it back (the parts of Unity it needs were removed
@@ -341,17 +341,17 @@ instead), `SaveAsJpeg`, and the `Elements` of array parameters.
 
 ## Running it yourself
 
-The packs live in `tools/tests/<pack>`, with their source in `src/`:
+The packs live in `tests/<area>/<pack>`, with their source in `src/`:
 
-1. Build one: `tools/tests/build-cs.sh csxnamath`.
+1. Build one: `tests/build-cs.sh loader/xnamath`.
 2. Run it on a phone connected by USB:
-   `PLAYER=<character> QWORLD=<world> tools/tests/run-phone.sh csxnamath`,
+   `PLAYER=<character> QWORLD=<world> tests/run-phone.sh loader/xnamath`,
    then enter the world. The pack logs `csxnamath <case>: ok | FAIL ...` and
    `csxnamath END pass=N fail=M`; read them with
    `adb logcat -d -s BunnyLoader:I`.
 3. The packs that check pictures have a `screen.py` next to them that reads a
-   screenshot and the log: `python tools/tests/csbatchmatrix/screen.py shot.png log.txt`.
-4. Afterwards, `tools/tests/run-phone.sh restore <packs>` puts the phone's mods
+   screenshot and the log: `python tests/graphics/batchmatrix/screen.py shot.png log.txt`.
+4. Afterwards, `tests/run-phone.sh restore <packs>` puts the phone's mods
    and saves back.
 
 The inventory is `dotnet run --project tools/docs/FnaInventory -- .` from the

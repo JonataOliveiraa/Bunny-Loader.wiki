@@ -252,8 +252,8 @@ an overlay of Android Views with the accumulated log and a copy button.
 
 Development happens on MuMu Player (x86_64, which runs the game's ARM code
 through translation) and is checked on a real ARM device. The tests are C#
-mods in [`tools/tests/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/tests), run by
-[`tools/tests/run-cs.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/tests/run-cs.sh), which installs the
+mods in [`tests/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tests), run by
+[`tests/run-cs.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tests/run-cs.sh), which installs the
 mod, opens the game, enters the flat test world and waits for the mod's `END`
 line in the log.
 See [`tools/README.md`](Tools-and-Tests).

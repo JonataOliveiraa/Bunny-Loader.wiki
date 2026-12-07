@@ -163,7 +163,7 @@ double us = Stopwatch.GetElapsedTime(t0).TotalMicroseconds;
 Logger.Info($"took {us:0.0} µs");
 ```
 
-The benchmark above is in the repository: `tools/tests/benchcs`.
+The benchmark above is in the repository: `tests/perf/bench`.
 
 Next tab: [7. Migration to C#](Migrating-From-0.3).
 

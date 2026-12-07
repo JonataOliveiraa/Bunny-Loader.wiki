@@ -84,9 +84,9 @@ The `< /dev/null` keeps it from waiting for a key at the end, and the
 | `il2cpp.h`, `script.json`, `stringliteral.json` | ~31, ~41, ~1.4 MB | for the disassembly tools |
 | `DummyDll/Assembly-CSharp.dll` | ~7.5 MB | signatures only, no bodies |
 
-**Tests.** The tests are mods in [`tools/tests/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/tests), run on the
-emulator by [`tools/tests/run-cs.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/tests/run-cs.sh) (and
-[`run-mp.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/tests/run-mp.sh) on two devices); see
+**Tests.** The tests are mods in [`tests/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tests), run on the
+emulator by [`tests/run-cs.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tests/run-cs.sh) (and
+[`run-mp.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tests/run-mp.sh) on two devices); see
 [`tools/README.md`](Tools-and-Tests). Development happens on MuMu Player (which
 runs the game's ARM code through translation, and where hooks work) and is
 checked on a real ARM device.

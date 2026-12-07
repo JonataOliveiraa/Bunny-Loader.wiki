@@ -237,7 +237,7 @@ The recipe that worked for buffs and tiles:
    `(x-1) >> 1 <= imm` (`scan_halved.py`); in 1.4.5.8, a `mov` + register
    `cmp`.
 4. Hooks on the methods that refuse the number, and the side save.
-5. A test mod in `tools/tests/` that actually uses the type.
+5. A test mod in `tests/` that actually uses the type.
 
 That is how it turned up, for example, that `GUIBuffs.Draw` **zeroes** buffs
 with a type ≥ `BuffID.Count` every frame.
