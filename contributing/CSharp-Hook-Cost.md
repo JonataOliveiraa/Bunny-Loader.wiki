@@ -12,7 +12,7 @@ The native C# hook profiler measures them:
 - `adb shell setprop debug.bl.cshookprofile 1` before the game starts turns it
   on (the log says `C# hook profiler: on`). Off, nothing changes.
 - Every C# hook installed through the `NativeApi` gets an assembly link around
-  it and around its `orig` (`script/dotnet/HookProfileThunks.S`,
+  it and around its `orig` (`dotnet/HookProfileThunks.S`,
   `HookProfile.cpp`), and so do the per-frame C# callbacks the native content
   calls (`ResourceDraw`, `NPCEvents`, `Dust.*`, `SystemStage`, `TileEvents`,
   `ItemDraw`...). Per hook it counts calls, total time and self time: the time
@@ -173,7 +173,7 @@ What changed, most expensive first:
 2. `WorldItem.UpdateItem` (`PostUpdate`) and
    `Player.QuickHeal_GetItemToUse_TryChoosingItem` (`GetHealLife`) entered C#
    for every slot: 434-624 and 58 entries per frame, 0.45-0.70 and 0.13 ms.
-   They are now gated natively (`script/dotnet/HookGate.S`,
+   They are now gated natively (`dotnet/HookGate.S`,
    `NativeApi.InstallGatedHook`): the link reads a field of an argument and goes
    straight to the next link when it is zero (`WorldItem.inner.type`,
    `Item.healLife`). The gated `UpdateItem` link is installed at

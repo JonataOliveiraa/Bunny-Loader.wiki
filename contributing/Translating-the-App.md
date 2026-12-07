@@ -85,9 +85,9 @@ the system font (see above).
 
 Run `:app:testDebugUnitTest`. It checks regional variants, the English
 fallback, Unicode, every placeholder, that all language files have exactly the
-same keys, and that every `tr("Key")` in the code exists in `en-US.json`. After
-changing the menu's Java, run `tools/build-cheatbridge-dex.sh` to regenerate
-`CheatBridgeDex.h` before building the native library.
+same keys, and that every `tr("Key")` in the code exists in `en-US.json`. The
+menu's Java is compiled into the native library by the build, so a change to it
+needs no extra step.
 
 <!-- nav -->
 

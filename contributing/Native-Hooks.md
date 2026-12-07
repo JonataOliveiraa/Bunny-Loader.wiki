@@ -33,7 +33,7 @@ There are three layers, each with a job:
 |---|---|---|
 | ShadowHook | external library (via Gradle) | Rewrites the prologue and builds the trampoline. |
 | `HookManager` | [`hook/HookManager.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/hook/HookManager.cpp) | Allows **several** hooks on the same method, chained. |
-| The C# trampoline | generated in `BunnyLoader.dll` (`On_<Type>`), installed through [`NativeApi`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/script/dotnet/NativeApi.cpp) | Turns the native call into typed C# values, runs the mods' hooks, and back. |
+| The C# trampoline | generated in `BunnyLoader.dll` (`On_<Type>`), installed through [`NativeApi`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/dotnet/NativeApi.cpp) | Turns the native call into typed C# values, runs the mods' hooks, and back. |
 
 ## Layer 1: ShadowHook
 

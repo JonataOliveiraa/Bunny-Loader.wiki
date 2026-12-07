@@ -272,9 +272,9 @@ compiles; a listed nested type brings the types around it along.
 
 | Part | Path |
 |---|---|
-| The runtime host (start, load mods, signals) | `app/src/main/cpp/script/dotnet/DotnetHost.cpp` |
-| The calls into the game and the guard | `app/src/main/cpp/script/dotnet/DotnetCall.cpp` |
-| What C# can ask the native side | `app/src/main/cpp/script/dotnet/NativeApi.cpp` |
+| The runtime host (start, load mods, signals) | `app/src/main/cpp/dotnet/DotnetHost.cpp` |
+| The calls into the game and the guard | `app/src/main/cpp/dotnet/DotnetCall.cpp` |
+| What C# can ask the native side | `app/src/main/cpp/dotnet/NativeApi.cpp` |
 | The C# runtime library | `app/src/main/csharp/BunnyLoader/` |
 | The generator | `app/src/main/csharp/ProxyGen/` |
 | The compiler of mods with sources | `app/src/main/csharp/BunnyLoader.Compiler/` |

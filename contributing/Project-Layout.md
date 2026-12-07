@@ -22,9 +22,12 @@ ones a machine can check.
 Inside `app/src/main/`, `kotlin/dev/bunnyloader/` is the Android side (the
 launcher, the activity that boots Unity, the package manager), `cpp/` is the
 native core, whose folders are mapped in [Native core](Native-Core#the-folders),
-and `csharp/` holds three projects: `BunnyLoader`, the API that mods compile
-against, `BunnyLoader.Compiler`, which compiles source mods with Roslyn, and
-`ProxyGen`, which writes the game's API from the dump.
+`embed/` holds the PNGs the native core embeds, and `csharp/` holds three
+projects: `BunnyLoader`, the API that mods compile against,
+`BunnyLoader.Compiler`, which compiles source mods with Roslyn, and `ProxyGen`,
+which writes the game's API from the dump. The Mod Menu's Java is in
+`app/src/cheatbridge/java/`: the build compiles it to dex and embeds it in the
+native library.
 
 ## Where does a C# type live?
 

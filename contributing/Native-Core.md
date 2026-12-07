@@ -85,14 +85,14 @@ In order:
    Then it installs the content saves and the Mod Menu, and marks the core
    ready: C# hooks installed during loading only start running from there.
 6. **Game thread.** The core has a C++ hook on `Main.DoUpdate`
-   ([`menu/Cheats.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/menu/Cheats.cpp), `hkDoUpdate`).
+   ([`cheats/Cheats.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/cheats/Cheats.cpp), `hkDoUpdate`).
    On the first frame, it records which thread is the game thread; on every
    frame, it runs the *ticks*: content installation on the title screen,
    pending tables, the content-ready step (`ModContent.ContentReady` in C#),
    superpowers, Mod Menu and network requests, the C# console's code and the
    save before a "Restart".
 
-The Mod Menu's **Restart** ([`menu/DevTools.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/menu/DevTools.cpp)
+The Mod Menu's **Restart** ([`cheats/DevTools.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/cheats/DevTools.cpp)
 and `DevTools.java`) saves, if asked, on the game thread; then Java opens
 `RestartActivity` in the launcher's process and kills `:game`.
 `RestartActivity` waits for the old process to go away and opens
@@ -142,7 +142,7 @@ nothing of it is installed. On:
 - a mod's entry is `<Id>.dll` or, without it, `<Id>.cs` at the package root.
   any other entry is skipped, with a line in the log;
 - loading a mod is `DotnetHost::loadMod`
-  ([`script/dotnet/DotnetHost.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/script/dotnet/DotnetHost.cpp)),
+  ([`dotnet/DotnetHost.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/dotnet/DotnetHost.cpp)),
   which calls `BunnyLoader.Host.LoadMod`
   ([`Host.cs`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/csharp/BunnyLoader/Host.cs)): a source mod
   is compiled first (`BunnyLoader.Compiler`, skipped when the stamp in `bin/`
@@ -186,21 +186,29 @@ app/src/main/cpp/
     sounds/     AndroidAudio (mod sound and music through Android)
     textures/   texture and font packs
   graphics/   screen effects: render hook, shaders, GL state
-  menu/       In-game Mod Menu: CheatButton (the bridge to Java), Cheats
-              (the DoUpdate hook and the actions), Powers, MapReveal, ModMenu,
-              MenuCatalog, NetRequests (client requests in multiplayer)
-  script/
-    dotnet/     The .NET host: DotnetHost (starts Mono, Host.LoadMod),
-                MonoApi (the runtime's functions), NativeApi (the table
-                of native functions C# calls), DotnetCall, HookProfile
-    api/        Console (the in-game console's log)
+  menu/       In-game Mod Menu: CheatButton (the bridge to Java), ModMenu
+              (the mods' folders), MenuCatalog (the lists it shows)
+  cheats/     What the Mod Menu does in the game: Cheats (the DoUpdate hook
+              and the actions), Powers, MapReveal, DevTools (restart, freeze),
+              NetRequests (client requests in multiplayer)
+  dotnet/     The .NET host: DotnetHost (starts Mono, Host.LoadMod),
+              MonoApi (the runtime's functions), NativeApi (the table of
+              native functions C# calls), DotnetCall, HookGate, HookProfile,
+              Console (the in-game C# console)
   third_party/  notes on the native dependencies (ShadowHook comes by Gradle)
+
+app/src/main/embed/        PNGs the native core embeds
+app/src/cheatbridge/java/  the Mod Menu's Java (CheatBridge, DevTools, CheatData)
 
 app/src/main/csharp/
   BunnyLoader/            the mod API and the loaders (BunnyLoader.dll)
   BunnyLoader.Compiler/   compiles source mods (Roslyn), on the phone and in the catalog
   ProxyGen/               generates the game API from the dump
 ```
+
+The build compiles the Mod Menu's Java to dex and turns it and each PNG in
+`embed/` into a header, `embed/<name>.h`, under `app/build/generated/nativeEmbed/`:
+nothing generated sits in the source tree.
 
 The loaders (`ItemLoader`, `NPCLoader`...) are C#. The native core keeps what
 only it can do: growing the game's tables, the saves next to the game's files,
