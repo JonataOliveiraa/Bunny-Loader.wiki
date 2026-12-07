@@ -94,8 +94,8 @@ runtime.
 Names are in English. C# folders follow namespaces and Kotlin folders follow
 packages; every other folder is lowercase-kebab. A C# or Kotlin file has its
 type's name, a Python module is snake_case, and scripts and documents are
-lowercase-kebab. The record in `docs/historico/` keeps the names it was written
-with.
+lowercase-kebab. The record in `docs/historico/` follows the same rule; its
+README has a table from the old uppercase names to the new ones.
 
 ## How is the layout checked?
 
@@ -121,6 +121,22 @@ sh tools/lint/install-hook.sh
 
 The hook goes into the repository's `.git/hooks`, shared by every worktree,
 and does nothing on a branch that does not have the script.
+
+## What runs on GitHub?
+
+[`.github/workflows/ci.yml`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/.github/workflows/ci.yml) runs on every push to `main` and on
+every pull request, in three jobs:
+
+| Job | What it runs |
+|---|---|
+| `csharp` | Builds `ProxyGen`, `BunnyLoader.Compiler` and `tools/mods/csbuild`. |
+| `android` | `./gradlew :app:testDebugUnitTest -Pbl.nativeBuild=false -Pbl.csharp=false`: the Kotlin unit tests, without the native core or the C# runtime. |
+| `python` | The layout check above and the `tools/mods` tests. |
+
+`BunnyLoader` itself is not built there: its proxies are generated from the
+game's dump in `local/refs/`, which stays on the developer's machine. The APK
+and the test packs need the game files too, so they run locally, as in
+[Tools and tests](Tools-and-Tests).
 
 <!-- nav -->
 
