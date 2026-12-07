@@ -54,7 +54,7 @@ answers in that player's chat (from the host, it goes to that player only).
   `/<Mod>:<command>` (the mod's internal name, in any case); typing just
   `/<command>` lists the choices.
 
-Example: `samples/ExampleModCSharp/Common/Commands` (`/item`, `/addTime` and
+Example: `samples/ExampleMod/Common/Commands` (`/item`, `/addTime` and
 `/setSomeNumber`, ported from tModLoader).
 
 <!-- nav -->

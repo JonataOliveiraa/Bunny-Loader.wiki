@@ -265,8 +265,8 @@ Utils.DrawBorderStringFourWay(spriteBatch, font, "CPM", x, y, Color.Gold, Color.
   `FontAssets.MouseText`.
 
 The Example Mod draws the "CPM" label of its coins panel (`/coins`) with New
-Rocker: [`ExampleCoinsUI.cs`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleModCSharp/Common/UI/ExampleCoinsUI/ExampleCoinsUI.cs)
-and [`Assets/Fonts`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleModCSharp/Assets/Fonts).
+Rocker: [`ExampleCoinsUI.cs`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/samples/ExampleMod/Common/UI/ExampleCoinsUI/ExampleCoinsUI.cs)
+and [`Assets/Fonts`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleMod/Assets/Fonts).
 
 ## Textures made in code
 

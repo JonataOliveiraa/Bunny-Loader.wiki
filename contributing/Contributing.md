@@ -18,7 +18,7 @@ welcome.
   wiki, in English. Commit messages in English.
 - No comments in the code, in any language: the why goes in this wiki and
   in the commit message. Only the license headers of third-party code (FNA)
-  and `samples/ExampleModCSharp`, which teaches like tModLoader's ExampleMod,
+  and `samples/ExampleMod`, which teaches like tModLoader's ExampleMod,
   keep theirs.
 - Where a file goes and how it reads: [Project layout](Project-Layout).
   `python tools/lint/layout.py` checks it.

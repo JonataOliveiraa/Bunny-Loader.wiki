@@ -70,7 +70,7 @@ with `Active = false`.
   `ButtonDelete`, `Scrollbar`, `ScrollbarInner`). `UIScrollbar` draws plain
   rectangles without them; a mod that needs the others ships its own copy.
 
-Example: `samples/ExampleModCSharp/Common/UI/ExampleCoinsUI` (the coins per
+Example: `samples/ExampleMod/Common/UI/ExampleCoinsUI` (the coins per
 minute panel, opened with `/coins`).
 
 ## The life and mana bar: `ModResourceOverlay`

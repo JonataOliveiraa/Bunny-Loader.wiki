@@ -81,7 +81,7 @@ frame at a time, at the size of a whole icon, and the joystick does the same.
 `NotActuallyAnimating = true` stops it on the frame it is in.
 
 Example: `ExampleAnimatedButton` in
-`samples/ExampleModCSharp/Common/Systems/TouchButtonSystem.cs`, with its
+`samples/ExampleMod/Common/Systems/TouchButtonSystem.cs`, with its
 loading circle in `Assets/TouchButtons/ExampleAnimatedButton.png` (16 frames).
 `Common/Players/ExampleTouchButtonPlayer.cs` stops and starts it when it is
 tapped.
@@ -119,7 +119,7 @@ public class AimPlayer : ModPlayer
 
 Read `Direction` in `ProcessTriggers` to show where it aims while it is held.
 
-Example: `samples/ExampleModCSharp/Common/Systems/TouchButtonSystem.cs` and
+Example: `samples/ExampleMod/Common/Systems/TouchButtonSystem.cs` and
 `Common/Players/ExampleTouchButtonPlayer.cs`.
 
 ## In the controls editor
@@ -138,7 +138,7 @@ so it stays valid without the mod or without Bunny Loader. The mod buttons of
 each layout go to `BunnyLoader.touchbuttons.json`, by name and slot; a button
 of a mod that is turned off stays saved and comes back with the mod.
 
-Example: `samples/ExampleModCSharp/Common/Systems/KeybindSystem.cs` and
+Example: `samples/ExampleMod/Common/Systems/KeybindSystem.cs` and
 `Common/Players/ExampleKeybindPlayer.cs`.
 
 <!-- nav -->

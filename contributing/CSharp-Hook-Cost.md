@@ -22,7 +22,7 @@ The native C# hook profiler measures them:
   first read and subtracted; `clock_gettime` costs 57-67 ns.
 - `BunnyLoader.HookProfile.Snapshot()` reads the table from C#.
 - `tools/tests/csperf` measures entering a hook; `tools/tests/csperfmod`
-  measures a world with ExampleModCSharp. Both log frame times, managed
+  measures a world with ExampleMod. Both log frame times, managed
   allocations (`GC.GetAllocatedBytesForCurrentThread`;
   `GC.GetTotalAllocatedBytes(false)` always returns 0 on Mono) and Mono GCs.
 
@@ -45,9 +45,9 @@ timed by the profiler (the whole C# stub without the original).
   each (`Main.DoUpdate` 113-126 µs, `Player.Update` 59-121 µs with trivial
   bodies).
 
-## A world with ExampleModCSharp
+## A world with ExampleMod
 
-ExampleModCSharp plus `csperfmod` (which adds a `ModSystem` with
+ExampleMod plus `csperfmod` (which adds a `ModSystem` with
 all 22 update hooks, empty), two runs. Frame values are averages over 5 s;
 DoUpdate runs about twice per drawn frame at these frame rates, so per-frame
 call counts of update hooks are about 2x the entity count.
@@ -91,7 +91,7 @@ times only compare within a run.
    the list of every texture asset of the game (`content::textureAssets()`,
    thousands of entries) on every call. A texture-to-asset cache would remove
    almost all of it.
-2. Cold entries: ExampleModCSharp enters C# about 150 times per frame idle,
+2. Cold entries: ExampleMod enters C# about 150 times per frame idle,
    many of them once per frame and cold (30-120 µs each): about 3-4 ms. Some
    run for nothing: `NetMessage.SendData` enters C# about 6 times per frame in
    singleplayer; `Player.GetWeaponDamageMultiplier`, `RecalculateLuck`,
@@ -124,7 +124,7 @@ Items 2 to 4 above are still open.
 ## On a phone
 
 Samsung Galaxy A15 (SM-A156M), reached through ZeroTier and wireless
-debugging; `csperf` with `debug.bl.cshookprofile 1`, ExampleModCSharp on,
+debugging; `csperf` with `debug.bl.cshookprofile 1`, ExampleMod on,
 standing in the world. Four windows of 300 frames:
 
 | | Phone | MuMu (above) |
@@ -148,12 +148,12 @@ callback 24 × 5.6 µs, `Lighting.LightTiles` 90 µs and `Player.UpdateBiomes`
 The mod pylon check scanned the whole 121x123-tile pylon reach once per mod
 pylon type every frame, even with no mod pylon in the world. It now looks at
 the `TEModdedPylon` entities first and scans only when one is inside that
-region: on MuMu, with ExampleModCSharp, 150-180 µs per frame before and
+region: on MuMu, with ExampleMod, 150-180 µs per frame before and
 21-24 µs after (`csperf` now reports it as a focus hook).
 
 ## Per-frame pass
 
-Measured on MuMu `127.0.0.1:16384` with `csperfmod` and ExampleModCSharp, old
+Measured on MuMu `127.0.0.1:16384` with `csperfmod` and ExampleMod, old
 and new `BunnyLoader.dll` alternating on the same APK (two rounds each,
 averages). Without mods nothing changed: only the test's own hooks enter C#.
 
@@ -235,7 +235,7 @@ item's `ModItem` and `GlobalItem` (3/3 before and after).
 
 `tools/tests/csmpperf` measures the host alone, with a client, and with 60
 `SparklingBall` projectiles and 15 `ExampleCustomAISlimeNPC`; the client
-measures its own frames. With ExampleModCSharp, the phone (SM-A156M) hosting
+measures its own frames. With ExampleMod, the phone (SM-A156M) hosting
 `Limite_Petrificado` and MuMu joining, old and new `BunnyLoader.dll` on the
 same APK:
 
@@ -271,7 +271,7 @@ spike on the phone), and `PlayerNetHooks` could compare against
 Measured on MuMu `127.0.0.1:16384`, from the tap on Play to `startup: title on
 screen`, with the mod already compiled. Old and new `BunnyLoader.dll` swapped
 in place on the same device, in alternating rounds: six boots each with
-ExampleModCSharp, four each with a generated mod of 1500 `ModItem` classes
+ExampleMod, four each with a generated mod of 1500 `ModItem` classes
 with one texture file each. Both sets also have `csauto`. Medians, in seconds.
 The phone is further down: there, the opening animation hides most of the gain.
 
@@ -290,7 +290,7 @@ the columns comparable.
 
 ### What `Host.LoadMod` spent
 
-With ExampleModCSharp the load thread spends about 80% of its time in the JIT.
+With ExampleMod the load thread spends about 80% of its time in the JIT.
 JIT time here is self time per method from a Mono profiler callback, starting
 at `Host.Initialize`. It includes class loading done during compilation and
 excludes nested compilations. `System.Runtime.JitInfo.GetCompilationTime`
@@ -307,7 +307,7 @@ below.
 Before, the generated `On_Main` created the `HookChain` and the layout array of
 all its 1373 methods in one static constructor, 2.1 s for that method alone,
 and `On_Player` 1.2 s. The first touch of an `On_*` class also loaded a generic
-type per hook. A mod uses few of them: ExampleModCSharp installs 372 of the
+type per hook. A mod uses few of them: ExampleMod installs 372 of the
 10626 hooks.
 
 Three changes in the generated code and the load path:
@@ -355,7 +355,7 @@ nothing about this path. It was not used as load.
 ### On a phone
 
 Samsung Galaxy A15 (SM-A156M), the APK, one mod at a time, without
-`csauto`, already compiled: ExampleModCSharp, then the generated mod of 1500
+`csauto`, already compiled: ExampleMod, then the generated mod of 1500
 items. Four boots each, old and new DLL alternating. Medians, in seconds.
 
 | Stage | ExampleMod before | ExampleMod after | 1500 items before | 1500 items after |
@@ -429,8 +429,8 @@ screen that loads a world, 1 ms in the world. The game's IL2CPP has no `LoadRawT
 pixels are copied into `GetWritableImageData` and sent with `Apply`, without
 mipmaps, as tModLoader does on the PC. `adb shell setprop debug.bl.texcheck 1`
 compares every upload with `LoadImage`; the PNG formats of the `csprejit` test
-and the 178 textures ExampleModCSharp loads came out the same, byte for byte.
-On MuMu, ExampleModCSharp's 175 textures (25.5 MB) took 67 ms of uploads in
+and the 178 textures ExampleMod loads came out the same, byte for byte.
+On MuMu, ExampleMod's 175 textures (25.5 MB) took 67 ms of uploads in
 all. Sound lengths are now read on their own thread.
 
 Mod methods are compiled ahead by `Terraria/ModLoader/Core/PreJit.cs`, the way
@@ -444,7 +444,7 @@ static constructors of the `beforefieldinit` classes it touches, on the
 compiling thread. A background thread would run a mod's static initializers
 away from the game thread, so the work is cut into slices on the game thread,
 through `NativeApi.OnFrame`, from the title screen on. On MuMu,
-ExampleModCSharp's 3302 methods and the 2648 loader methods they call took 343
+ExampleMod's 3302 methods and the 2648 loader methods they call took 343
 frames, all on the title screen. The log says `pre-JIT: ...` when it is done,
 with how many of its frames fell in a world and what they cost, and
 `mod textures: ...` after the first batch of textures.

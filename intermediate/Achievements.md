@@ -94,7 +94,7 @@ but the phone's achievement menu has no order to follow. It sorts on its own:
 completed achievements first, then the rest. The phone has no achievement
 advisor either.
 
-Example: `samples/ExampleModCSharp/Content/Achievements` (`PartyZombieKilled`
+Example: `samples/ExampleMod/Content/Achievements` (`PartyZombieKilled`
 and `ManyGiantWormsKilled`, tModLoader's `MinionBossKilled` and
 `ManyExampleWormsKilled` aimed at what the Example Mod has).
 

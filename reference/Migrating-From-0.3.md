@@ -30,7 +30,7 @@ the JavaScript engine is in the [history](https://github.com/JonataOliveiraa/Bun
 
 Both versions on a **Samsung Galaxy A15 (SM-A156M)**: release
 0.3.3 (QuickJS, commit `11a9da4b`) with that commit's test packs and
-ExampleMod, and 0.4.0 (C#) with `ExampleModCSharp` already compiled. Same flat
+ExampleMod, and 0.4.0 (C#) with `ExampleMod` already compiled. Same flat
 test world, same character, hostile NPCs removed on both sides. "Mod code" is
 the time spent inside mod hooks per frame.
 
@@ -142,7 +142,7 @@ projectiles, NPCs, tiles, world generation, systems, biomes, menus, sounds,
 configs, UI, touch buttons, screen effects, fonts). What remains before a
 release:
 
-- [ ] `samples/ExampleModCSharp` covering everything the JavaScript Example Mod
+- [ ] `samples/ExampleMod` covering everything the JavaScript Example Mod
   covered: the boss, pets, minions and sentries, most furniture, prefixes,
   resource bars, structures and a few weapons (the laser, the rocket
   launcher, the golf ball).

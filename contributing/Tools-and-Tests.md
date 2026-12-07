@@ -13,7 +13,6 @@ None of them run by themselves in the build; they are all called by hand.
 | [`build-cheatbridge-dex.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/build-cheatbridge-dex.sh) | Compiles the cheat menu to dex and embeds it as a C header. |
 | [`bin2header.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/bin2header.py) | Binary → C array. Used by the script above. |
 | [`ui-sprites.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/ui-sprites.py) | Crops the game's UI textures the menu uses (Journey hours, arrows) and the "?" for a missing mod item (`content/items/UnloadedIcon.h`). Receives the game's `Images` folder. |
-| [`mod-art.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/mod-art.py) | The example mods' covers and icons. |
 
 ```bash
 tools/ui.sh                                     # iterate on screen
@@ -203,7 +202,7 @@ rules, creates the Release, builds the showcase in `build/mods-repo/` (a clone
 of the mods repository) and pushes the index:
 
 Only ExampleMod goes inside the APK (`BUNDLED_SAMPLES` in
-`app/build.gradle.kts`). The others in `samples/` are published here.
+`app/build.gradle.kts`). The font pack in `samples/` is published here.
 [`mods/pack.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/mods/pack.py) builds a folder's `.bl`, always with the same
 bytes, in `build/mods-packs/`.
 
@@ -217,7 +216,7 @@ The token can come from `BL_GITHUB_TOKEN`; without it, the script asks for it
 on the spot, without showing it on screen.
 
 ```bash
-python tools/mods/pack.py samples/VidaCheia      # -> build/mods-packs/vidacheia-1.0.0.bl
+python tools/mods/pack.py samples/FonteComicNeue # -> build/mods-packs/fontecomicneue-1.0.0.bl
 python tools/mods/publish.py --dry-run Mod.bl    # checks and builds, no network
 python tools/mods/publish.py Mod.bl Other.bl     # publishes
 python tools/mods/publish.py --remove <uid>      # removes from the catalog (the Release stays)

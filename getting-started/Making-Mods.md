@@ -157,7 +157,7 @@ boss, a step of world generation or an interface of its own.
 While you read, keep the **Example Mod** at hand. It is tModLoader's
 ExampleMod, ported to Bunny Loader, and it has a working example of almost
 every class these pages talk about:
-[`samples/ExampleModCSharp`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleModCSharp).
+[`samples/ExampleMod`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleMod).
 
 ## Where can I get help?
 

@@ -54,7 +54,7 @@ Nothing registers the class by hand: Bunny Loader finds it in your `.dll`.
 `ModContent.ItemType<ShinyRock>()` is its item ID, and
 `ModContent.GetInstance<ShinyRock>()` is the registered object (both are `0`
 and `null` for a class that did not load, as in tModLoader). A complete
-example is [`samples/ExampleModCSharp`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleModCSharp), the
+example is [`samples/ExampleMod`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples/ExampleMod), the
 port of tModLoader's ExampleMod.
 
 ## Using an item

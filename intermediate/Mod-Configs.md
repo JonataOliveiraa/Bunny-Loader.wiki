@@ -149,7 +149,7 @@ Configs: {
 Custom elements (`[CustomModConfigItem]`), separate pages, and editing lists, dictionaries,
 vectors and free text.
 
-Example: `samples/ExampleModCSharp` (`ExampleModConfig`,
+Example: `samples/ExampleMod` (`ExampleModConfig`,
 `ModConfigShowcaseRanges`, `ModConfigShowcaseAcceptClientChanges` and the
 supported part of `ModConfigShowcaseMisc`).
 
