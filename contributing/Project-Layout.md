@@ -9,7 +9,8 @@ ones a machine can check.
 
 | Folder | What it holds |
 |---|---|
-| [`app/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/app) | The Bunny Loader app: the launcher in Kotlin, the native core in C++, and the C# side (the mod API, the compiler and ProxyGen). |
+| [`app/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/app) | The Bunny Loader app: the launcher in Kotlin and the native core in C++. |
+| [`csharp/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/csharp) | The C# side, in `BunnyLoader.sln`: `BunnyLoader`, the API that mods compile against, `BunnyLoader.Compiler`, which compiles source mods with Roslyn, and `ProxyGen`, which writes the game's API from the dump. |
 | [`catalog/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/catalog) | BL Catalog, the app that publishes mods to the online catalog and compiles their sources. |
 | [`play/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/play) | The asset pack of the Google Play build and the store listing texts. |
 | [`samples/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples) | `ExampleMod`, the port of tModLoader's ExampleMod, and `FonteComicNeue`, a font pack. |
@@ -22,26 +23,22 @@ ones a machine can check.
 Inside `app/src/main/`, `kotlin/dev/bunnyloader/` is the Android side (the
 launcher, the activity that boots Unity, the package manager), `cpp/` is the
 native core, whose folders are mapped in [Native core](Native-Core#the-folders),
-`embed/` holds the PNGs the native core embeds, and `csharp/` holds three
-projects: `BunnyLoader`, the API that mods compile against,
-`BunnyLoader.Compiler`, which compiles source mods with Roslyn, and `ProxyGen`,
-which writes the game's API from the dump. The Mod Menu's Java is in
+and `embed/` holds the PNGs the native core embeds. The Mod Menu's Java is in
 `app/src/cheatbridge/java/`: the build compiles it to dex and embeds it in the
 native library.
 
 ## Where does a C# type live?
 
-In `app/src/main/csharp/BunnyLoader`, folders follow namespaces, so
+In `csharp/BunnyLoader`, folders follow namespaces, so
 `Terraria.ModLoader.NPCLoader` is in `Terraria/ModLoader/NPCLoader.cs` and
 `Microsoft.Xna.Framework.Vector2` is in `Microsoft/Xna/Framework/Vector2.cs`.
 
 A game type has two halves. ProxyGen writes the half that talks to the game,
-`Player.g.cs`, into `app/build/generated/csharp/` during the build; it never
-enters the source tree. Everything written by hand for `Player` is in one
+`Player.g.cs`, into `csharp/BunnyLoader/obj/generated/` during the build; Git
+ignores it. Everything written by hand for `Player` is in one
 file, `Terraria/Player.cs`. tModLoader names that half `Player.TML.cs` because
 its other half is the game's own decompiled source in the same tree; here the
-other half is in the build folder, so the hand-written file keeps the plain
-name.
+other half is in `obj/`, so the hand-written file keeps the plain name.
 
 The one type with a third file is the XNA math. FNA's code is under the
 Microsoft Public License, so it stays in files of its own in

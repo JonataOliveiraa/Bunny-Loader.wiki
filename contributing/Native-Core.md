@@ -144,7 +144,7 @@ nothing of it is installed. On:
 - loading a mod is `DotnetHost::loadMod`
   ([`dotnet/DotnetHost.cpp`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/cpp/dotnet/DotnetHost.cpp)),
   which calls `BunnyLoader.Host.LoadMod`
-  ([`Host.cs`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/src/main/csharp/BunnyLoader/Host.cs)): a source mod
+  ([`Host.cs`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/csharp/BunnyLoader/Host.cs)): a source mod
   is compiled first (`BunnyLoader.Compiler`, skipped when the stamp in `bin/`
   matches), the assembly is loaded, its `Mod` classes are created, the
   translations read, the content autoloaded in tModLoader's order and `Load()`
@@ -153,7 +153,7 @@ nothing of it is installed. On:
   the other mods load normally.
 
 The mod API (`Mod`, `ModItem`, `ModNPC`...) is C#, in
-[`app/src/main/csharp/BunnyLoader`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/app/src/main/csharp/BunnyLoader):
+[`csharp/BunnyLoader`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/csharp/BunnyLoader):
 
 - `Terraria/ModLoader/`, the API mods use, with tModLoader's names, and the
   loaders (`ItemLoader`, `NPCLoader`, `TileLoader`...);
@@ -200,7 +200,7 @@ app/src/main/cpp/
 app/src/main/embed/        PNGs the native core embeds
 app/src/cheatbridge/java/  the Mod Menu's Java (CheatBridge, DevTools, CheatData)
 
-app/src/main/csharp/
+csharp/                   BunnyLoader.sln
   BunnyLoader/            the mod API and the loaders (BunnyLoader.dll)
   BunnyLoader.Compiler/   compiles source mods (Roslyn), on the phone and in the catalog
   ProxyGen/               generates the game API from the dump

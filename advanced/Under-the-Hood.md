@@ -18,7 +18,7 @@ because the Host screen, the server sync and the config screens run on it.
 
 ## `BunnyLoader.dll`: the game, generated
 
-A generator (`app/src/main/csharp/ProxyGen`) reads the game's metadata (the
+A generator (`csharp/ProxyGen`) reads the game's metadata (the
 types and signatures that IL2CPP keeps) and writes C# for each game type:
 
 - **Classes** (`Player`, `Item`...) become small structs holding the object's
@@ -126,7 +126,7 @@ dependencies must be there too. In the `.csproj`,
 
 A mod that ships its sources instead of a `.dll` (see
 [Mod structure](Mod-Structure#the-code-sources-or-a-compiled-dll)) is compiled by
-`BunnyLoader.Compiler` (`app/src/main/csharp/BunnyLoader.Compiler`), a small
+`BunnyLoader.Compiler` (`csharp/BunnyLoader.Compiler`), a small
 library over Roslyn, the C# compiler. The same library runs:
 
 | Where | When | How it starts |
@@ -205,7 +205,7 @@ loads `libSystem.Security.Cryptography.Native.Android.so` from Java, so its
 - A struct with a field the generator cannot describe is not mirrored, and
   methods that use it are skipped.
 - Every type and member the generator leaves out is in
-  `app/build/generated/csharp/skipped.txt`, one per line with the reason
+  `csharp/BunnyLoader/obj/generated/skipped.txt`, one per line with the reason
   (`type X: not found in Assembly-CSharp`, `Player.Foo: parameter 'bar': ...
   has no C# mapping`, `generic method with no compiled instance in the game`...).
 
@@ -238,7 +238,7 @@ int picked = Utils.SelectRandom<int>(Main.rand, new[] { 1, 2, 3 });
   parameters and returns. A generic method that takes something else
   (`Func<T>`, `List<T>`...) is skipped, with the reason in `skipped.txt`.
 - The list of compiled instances is
-  `app/src/main/csharp/ProxyGen/generic-instances.txt`, written from
+  `csharp/ProxyGen/generic-instances.txt`, written from
   `local/refs/dump.cs` by `tools/proxygen/generic_instances.py`. Run it again when
   the game version changes.
 - `Main.Assets.Request<T>` keeps going through `ModContent.Request` (it also
@@ -255,8 +255,8 @@ To try new types, write them in a second list and run ProxyGen with both,
 with the dump in `local/refs/DummyDll`:
 
 ```bash
-dotnet build app/src/main/csharp/ProxyGen/ProxyGen.csproj -c Release
-dotnet app/src/main/csharp/ProxyGen/bin/Release/net10.0/ProxyGen.dll --dummy local/refs/DummyDll --types app/src/main/csharp/ProxyGen/types.txt --types /tmp/new-types.txt --out /tmp/proxies
+dotnet build csharp/ProxyGen/ProxyGen.csproj -c Release
+dotnet csharp/ProxyGen/bin/Release/net10.0/ProxyGen.dll --dummy local/refs/DummyDll --types csharp/ProxyGen/types.txt --types /tmp/new-types.txt --out /tmp/proxies
 ```
 
 Then read `/tmp/proxies/skipped.txt`, move to `types.txt` the types that
@@ -275,9 +275,9 @@ compiles; a listed nested type brings the types around it along.
 | The runtime host (start, load mods, signals) | `app/src/main/cpp/dotnet/DotnetHost.cpp` |
 | The calls into the game and the guard | `app/src/main/cpp/dotnet/DotnetCall.cpp` |
 | What C# can ask the native side | `app/src/main/cpp/dotnet/NativeApi.cpp` |
-| The C# runtime library | `app/src/main/csharp/BunnyLoader/` |
-| The generator | `app/src/main/csharp/ProxyGen/` |
-| The compiler of mods with sources | `app/src/main/csharp/BunnyLoader.Compiler/` |
+| The C# runtime library | `csharp/BunnyLoader/` |
+| The generator | `csharp/ProxyGen/` |
+| The compiler of mods with sources | `csharp/BunnyLoader.Compiler/` |
 | The compiler in the catalog app | `catalog/src/main/cpp/CompilerHost.cpp`, `CompilerRuntime.kt`, `CSharpBuild.kt` |
 | The compiler on a PC | `tools/mods/csbuild/`, `tools/mods/csharp_build.py` |
 | Tests and benchmarks | `tests/perf/hookcalls`, `perf/bench`, `loader/source`, `perf/compile`, `items/moditem`, `loader/load`, `loader/assets`, `loader/modtarget`, `loader/modref`, `loader/sourceref`, `loader/loc`, `items/instances`, `items/globals`, `loader/save`, `net/packets`, `items/use`, `items/heal`, `items/pickup`, `items/draw`, `items/open`, `net/item`, `items/tooltip`, `items/rarity`, `items/prefix` |

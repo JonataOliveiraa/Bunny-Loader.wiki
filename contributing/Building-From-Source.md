@@ -21,11 +21,12 @@
 app/src/main/
   kotlin/dev/bunnyloader/   Android app: the launcher and the GameActivity that boots Unity
   cpp/                      Native core (libbunny.so); mapped on the Native core page
-  csharp/                   C# API (BunnyLoader.dll), its proxy generator and the mod compiler
   res/                      Android resources
+csharp/                     C# API (BunnyLoader.dll), its proxy generator and the mod compiler
 samples/                    Example mods
 docs/                       Documentation (guides, core, history)
-tools/                      PC tools: fast build, dump, tests
+tests/                      Test mods by area and their runners
+tools/                      PC tools: fast build, dump
 local/                      Local data, ignored: game dumps, game assets, tModLoader's source
 ```
 
