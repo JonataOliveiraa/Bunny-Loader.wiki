@@ -4,11 +4,13 @@ This page is for whoever publishes Bunny Loader builds. It explains how the
 release APK is signed, why the key matters for players who update the app, and
 how to check which key an APK carries.
 
-`assembleRelease` signs with the key from `keystore.properties` at the root
-(copy [`keystore.properties.example`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/keystore.properties.example), which also
-has the `keytool` command to create the key). The variables
+`assembleRelease` signs with the key from `keystore.properties` in
+`~/.bunnyloader` (`%USERPROFILE%\.bunnyloader` on Windows, or the folder in
+`BL_SECRETS_DIR`); its `storeFile` is relative to that folder. Copy
+[`app/keystore.properties.example`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/app/keystore.properties.example), which also
+has the `keytool` command to create the key. The variables
 `BL_RELEASE_STORE_FILE`, `BL_RELEASE_STORE_PASSWORD`, `BL_RELEASE_KEY_ALIAS` and
-`BL_RELEASE_KEY_PASSWORD` work too. The key and the file stay out of Git.
+`BL_RELEASE_KEY_PASSWORD` work too. The key and the file never sit inside the repository folder.
 Without them, the release APK comes out unsigned.
 
 When that key is set, the debug APK is signed with it too. Without it, Gradle

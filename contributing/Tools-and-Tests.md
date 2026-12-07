@@ -7,9 +7,9 @@ None of them run by themselves in the build; they are all called by hand.
 | Script | What it does |
 |---|---|
 | [`ui.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/ui.sh) | A short UI cycle: builds without the game's assets and `.so` files, installs, opens and takes a screenshot (~6 s). |
-| [`dump.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/dump.sh) | Regenerates `refs/` from the installed game (pull + extraction + Il2CppDumper). |
-| [`dumpgrep.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/dumpgrep.sh) | Extracts a class, struct or enum block from `refs/dump.cs`. |
-| [`gen-cheatdata.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/gen-cheatdata.py) | Generates `cheatbridge/bunny/CheatData.java` (the hand-picked NPCs) from `refs/dump.cs`. Items do not go through here: the menu sorts them by the game's own fields. |
+| [`dump.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/dump.sh) | Regenerates `local/refs/` from the installed game (pull + extraction + Il2CppDumper). |
+| [`dumpgrep.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/dumpgrep.sh) | Extracts a class, struct or enum block from `local/refs/dump.cs`. |
+| [`gen-cheatdata.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/gen-cheatdata.py) | Generates `cheatbridge/bunny/CheatData.java` (the hand-picked NPCs) from `local/refs/dump.cs`. Items do not go through here: the menu sorts them by the game's own fields. |
 | [`build-cheatbridge-dex.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/build-cheatbridge-dex.sh) | Compiles the cheat menu to dex and embeds it as a C header. |
 | [`bin2header.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/bin2header.py) | Binary → C array. Used by the script above. |
 | [`ui-sprites.py`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/ui-sprites.py) | Crops the game's UI textures the menu uses (Journey hours, arrows) and the "?" for a missing mod item (`content/items/UnloadedIcon.h`). Receives the game's `Images` folder. |
@@ -18,7 +18,7 @@ None of them run by themselves in the build; they are all called by hand.
 ```bash
 tools/ui.sh                                     # iterate on screen
 tools/dump.sh                                   # full pipeline
-tools/dump.sh --skip-pull                       # reuses refs/base.apk
+tools/dump.sh --skip-pull                       # reuses local/refs/base.apk
 tools/dumpgrep.sh Projectile Terraria           # inspect a class
 ```
 
@@ -82,7 +82,7 @@ python tools/wiki/gameshot.py adb:127.0.0.1:16384 wiki/images/app/packages.webp 
 
 | Script | What it does |
 |---|---|
-| [`init-upload-key.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/init-upload-key.sh) | Creates the upload key once: `bunny-upload.keystore` and `keystore-play.properties`, both out of Git. Back them up outside the PC. |
+| [`init-upload-key.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/init-upload-key.sh) | Creates the upload key once: `bunny-upload.keystore` and `keystore-play.properties`, both in `~/.bunnyloader`. Back them up outside the PC. |
 | [`build-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/build-aab.sh) | Runs `:app:bundleRelease -Pbl.play=true`, writes `out/bunny-loader.aab` (+ `.sha256`) and runs the checks. |
 | [`check-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/check-aab.sh) | Checks what Play enforces: `bundletool validate`, target SDK, not debuggable, no debug certificate, 16 KB pages, base module download size. Also checks that Unity's files are stored in the base APK. |
 | [`install-aab.sh`](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/tools/play/install-aab.sh) | Installs the bundle on a connected device as Play would (splits and asset pack). It installs `com.bunnyloader.potatolabs` signed with the official key, so it replaces the APK on that device and keeps the data ([App packages](#app-packages)). |
@@ -99,7 +99,7 @@ on the Play Console. What `-Pbl.play=true` changes, compared with the APK:
   certificate and the official key is one (`CN=Android Debug`).
 - The **target SDK** is 36, which Play requires. The APK stays on 34.
 - `dotnet/`, `mods/` and `sprites/` go to the install-time **asset pack**
-  `play_assets`, because the base module has a 200 MB limit. The app reads them
+  `play_assets` (the `play/` module), because the base module has a 200 MB limit. The app reads them
   through `AssetManager`, which sees the pack. Unity's `bin/Data` has to stay in
   the base APK.
 
@@ -416,7 +416,7 @@ day.
 |---|---|
 | [`bisect/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/bisect) | `buildat.sh <commit>` builds an old commit's APK in a worktree outside the repository (third-party sources, assets and the game's `.so` files linked through junctions and undone before deleting) and leaves it at `out/bisect/app-<commit>.apk`: the binary search for a regression. One build at a time. Careful: MuMu only has a 60 Hz screen, and another instance running on the PC distorts the measurement. |
 | [`crash-trials/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/crash-trials) | Creates worlds in a row on MuMu, restarting the app on each attempt, and counts crashes ([history](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/historico/AVALIACAO-PONTE-E-CRASH.md)). |
-| [`disasm/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/disasm) | Annotated disassembly of `libil2cpp.so` (`prep.sh` generates the caches from `refs/`). Compiled limits: `scan_limits.py` (`cmp #N`), `scan_loops.py` (end of a loop in bytes), `scan_movs.py` (`new T[N]`) and `scan_halved.py` (the drop's `0 < x < N` done by halves). See [content under the hood](Native-Content#the-compiled-limits). |
+| [`disasm/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools/disasm) | Annotated disassembly of `libil2cpp.so` (`prep.sh` generates the caches from `local/refs/`). Compiled limits: `scan_limits.py` (`cmp #N`), `scan_loops.py` (end of a loop in bytes), `scan_movs.py` (`new T[N]`) and `scan_halved.py` (the drop's `0 < x < N` done by halves). See [content under the hood](Native-Content#the-compiled-limits). |
 
 <!-- nav -->
 

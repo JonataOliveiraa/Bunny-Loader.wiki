@@ -11,10 +11,10 @@ ones a machine can check.
 |---|---|
 | [`app/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/app) | The Bunny Loader app: the launcher in Kotlin, the native core in C++, and the C# side (the mod API, the compiler and ProxyGen). |
 | [`catalog/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/catalog) | BL Catalog, the app that publishes mods to the online catalog and compiles their sources. |
-| [`play_assets/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/play_assets) | The asset pack of the Google Play build. |
+| [`play/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/play) | The asset pack of the Google Play build and the store listing texts. |
 | [`samples/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/samples) | Sample mods and packs, with `ExampleModCSharp`, the port of tModLoader's ExampleMod, and `FonteComicNeue`, a font pack. |
 | [`tools/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/tools) | Scripts and the test mods, described in [Tools and tests](Tools-and-Tests). |
-| [`docs/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/docs) | `historico/`, the record of plans and measurements as they were written, and the images the README uses. The guides live in this wiki. |
+| [`docs/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/docs) | `legal/`, the licensing scope and the trademark rules; `historico/`, the record of plans and measurements as they were written; and the images the README uses. The guides live in this wiki. |
 | [`changelogs/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/changelogs) | One file per release. |
 | [`gradle/`](https://github.com/JonataOliveiraa/Bunny-Loader/tree/main/gradle) | The Gradle wrapper. |
 
@@ -65,13 +65,23 @@ order alone is enough.
 
 The root holds the build entry points (the Gradle files and `global.json`),
 `README`, `LICENSE`, `CONTRIBUTING`, `SECURITY`, `THIRD_PARTY_NOTICES`, the Git
-files and the top-level folders. Local data that is not part of the project,
-such as game dumps, tModLoader's source, game assets and test audio, goes in
-one ignored folder, `local/`.
+files and the top-level folders. `PRIVACY` stays there too, because Google Play
+links to its address. Local data that is not part of the project goes in one
+ignored folder, `local/`:
+
+| Folder | What it holds |
+|---|---|
+| `local/refs/` | The game dumps (`dump.cs`, `DummyDll/`, `script.json`, `libil2cpp.so`), described in [Building from source](Building-From-Source). |
+| `local/game-assets/` | The game's assets for the APK build. |
+| `local/tModLoader/` | tModLoader's source, read by the API reference generator and the FNA inventory. |
+| `local/sprites/`, `local/icons/` | Game sprites by ID and the source art of the launcher icons. |
+| `local/sounds/`, `local/ports/`, `local/licensing-classes/` | Test audio, texture ports and the game's licensing classes. |
 
 Secrets never sit inside the repository folder, not even ignored. Keystores,
-tokens and webhooks go in `%USERPROFILE%\.bunnyloader\` or in environment
-variables; `publish.py`, for example, reads `BL_GITHUB_TOKEN`.
+tokens and webhooks go in `%USERPROFILE%\.bunnyloader\` (`~/.bunnyloader`), or
+in the folder `BL_SECRETS_DIR` names, or in environment variables;
+`publish.py`, for example, reads `BL_GITHUB_TOKEN` first. The Gradle build reads
+`keystore.properties` from that folder, and its `storeFile` is relative to it.
 
 Generated code never sits next to hand-written code: it is generated in the
 build, or kept in a folder named `generated/`. Code that leaves the project

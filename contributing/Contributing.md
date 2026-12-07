@@ -5,11 +5,11 @@ welcome.
 
 ## Before you start
 
-- Read [LICENSING.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/LICENSING.md). Bunny Loader is source-available under the
+- Read [LICENSING.md](https://github.com/JonataOliveiraa/Bunny-Loader/blob/main/docs/legal/LICENSING.md). Bunny Loader is source-available under the
   PolyForm Noncommercial License 1.0.0, not under an OSI license.
 - The game binaries and data are not in the repository, and never will be.
   Do not commit Terraria files (`.so`, `global-metadata.dat`, `data.unity3d`,
-  dumps from `refs/`), the Unity classes, the Andy font, keystores or tokens.
+  dumps from `local/refs/`), the Unity classes, the Andy font, keystores or tokens.
   `.gitignore` already blocks the usual paths.
 - Mods do not go in this repository: each mod is its own package, and
   [Making mods](Making-Mods) explains how to make one.

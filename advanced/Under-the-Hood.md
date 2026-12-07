@@ -239,7 +239,7 @@ int picked = Utils.SelectRandom<int>(Main.rand, new[] { 1, 2, 3 });
   (`Func<T>`, `List<T>`...) is skipped, with the reason in `skipped.txt`.
 - The list of compiled instances is
   `app/src/main/csharp/ProxyGen/generic-instances.txt`, written from
-  `refs/dump.cs` by `tools/proxygen/generic_instances.py`. Run it again when
+  `local/refs/dump.cs` by `tools/proxygen/generic_instances.py`. Run it again when
   the game version changes.
 - `Main.Assets.Request<T>` keeps going through `ModContent.Request` (it also
   finds mod files). The `AssetRepository` method above is the game's own.
@@ -252,11 +252,11 @@ fails if none is found, which means the dump is wrong. A nested type can be
 written with a dot (`Terraria.NPC.Spawner`) or a slash (`Terraria.NPC/Spawner`).
 
 To try new types, write them in a second list and run ProxyGen with both,
-with the dump in `refs/DummyDll`:
+with the dump in `local/refs/DummyDll`:
 
 ```bash
 dotnet build app/src/main/csharp/ProxyGen/ProxyGen.csproj -c Release
-dotnet app/src/main/csharp/ProxyGen/bin/Release/net10.0/ProxyGen.dll --dummy refs/DummyDll --types app/src/main/csharp/ProxyGen/types.txt --types /tmp/new-types.txt --out /tmp/proxies
+dotnet app/src/main/csharp/ProxyGen/bin/Release/net10.0/ProxyGen.dll --dummy local/refs/DummyDll --types app/src/main/csharp/ProxyGen/types.txt --types /tmp/new-types.txt --out /tmp/proxies
 ```
 
 Then read `/tmp/proxies/skipped.txt`, move to `types.txt` the types that
