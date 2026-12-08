@@ -21,7 +21,7 @@ explains where to read them. In the messages below, `<uid>` is the mod's
 
 ## Dependencies
 
-When a mod lists [`dependencies`](Manifest-Reference#identity-and-loading),
+When a mod lists [`dependencies`](Package-Reference#identity-and-loading),
 Bunny Loader loads them first. If it cannot, the mod is turned off for this
 game with one of these messages:
 
@@ -81,5 +81,5 @@ These are shown on the screen when joining a server.
 
 ---
 
-<p align="center"><a href="Manifest-Reference">← Manifest reference</a> &nbsp;·&nbsp; <a href="Migrating-From-0.3">Migrating from 0.3 →</a></p>
+<p align="center"><a href="Package-Reference">← Package reference</a> &nbsp;·&nbsp; <a href="Migrating-From-0.3">Migrating from 0.3 →</a></p>
 <!-- /nav -->

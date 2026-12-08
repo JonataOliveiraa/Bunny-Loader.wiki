@@ -55,7 +55,10 @@ Each entry of the manifest's `links` becomes a button like the one at
 **(1)**, which opens its address: your Discord server, the source code, a
 video. The tabs at **(2)** show your files. **Description** is
 `description.md`, written in Markdown, so `#` makes a heading, `**bold**`
-makes bold text and a line starting with `-` is a list item. **License** shows
+makes bold text and a line starting with `-` is a list item. It also shows
+pictures from your folder, the icons of the game's items and text in color:
+[Package reference](Package-Reference#markdown-in-the-page-files) lists all it
+understands. **License** shows
 `license.md`, a **Changelog** tab appears when you add a `changelog.md`, and
 **Credits** lists the authors. The gallery at **(3)** shows every image in a
 `thumbnails` folder; a tap opens it full size.

@@ -114,7 +114,7 @@
   - [Talking to the game](API-Interop)
   - [Everything else](API-Other)
 - [Bunny Loader vs tModLoader](Bunny-Loader-vs-tModLoader)
-- [Manifest reference](Manifest-Reference)
+- [Package reference](Package-Reference)
 - [Log messages](Log-Messages)
 - [Migrating from 0.3](Migrating-From-0.3)
 

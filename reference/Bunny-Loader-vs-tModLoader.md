@@ -83,5 +83,5 @@ Next tab: [6. Performance](Performance).
 
 ---
 
-<p align="center"><a href="API-Other">← Everything else</a> &nbsp;·&nbsp; <a href="Manifest-Reference">Manifest reference →</a></p>
+<p align="center"><a href="API-Other">← Everything else</a> &nbsp;·&nbsp; <a href="Package-Reference">Package reference →</a></p>
 <!-- /nav -->
