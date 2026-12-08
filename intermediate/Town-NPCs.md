@@ -44,6 +44,20 @@ The phone's conversation box has room for two buttons of your own: the first
 two interactions that are enabled and available fill them, and any beyond
 those are not shown. Close, happiness and housing stay the game's own
 buttons; their interaction objects only mark positions in the list.
+For a homeless NPC, the housing button shows
+`Mods.<Mod>.NPCs.<NPC>.TownNPCMood.NoHome` and then
+`Mods.<Mod>.NPCs.<NPC>.HousingText.HousingRequirements` (with `{NPCName}`)
+when the mod has it, or the game's housing requirements otherwise, as in
+tModLoader.
+
+The conversation box on the phone has a portrait. `NPCID.Sets.NPCPortraits`
+sets it: `NPCID.Sets.BasicPortrait(texture)` for one image, or
+`NPCID.Sets.PrioritizedPortrait()` with `.With(condition, portrait)` and
+`.Default(portrait)` to switch by shimmer or variant, and
+`NPCID.Sets.NPCPortraitsCloseUpOffsets` to move it. A town NPC without one
+shows its current housing head, scaled up and centered. With the game's Retro
+portrait setting, the box shows the whole body instead, as it does for the
+game's NPCs.
 
 The older `SetChatButtons(ref string button, ref string button2)` and
 `OnChatButtonClicked(bool firstButton, ref string shopName)` also work.
@@ -107,8 +121,8 @@ NPC types that override these hooks pay for them.
 ExamplePerson ports the ExampleMod town NPC with its body/head textures,
 names, inventory-based spawn gate, chat, two shops, conditional stock,
 happiness and the SparklingBall attack, and switches to its party and shimmer
-textures through `TownNPCProfile` (see "Other NPC hooks"). Portraits are not
-on the phone, and shops have not been tested in multiplayer.
+textures through `TownNPCProfile` (see "Other NPC hooks"), with a portrait
+for each. Its shops have not been tested in multiplayer.
 
 ## Emote bubbles
 
