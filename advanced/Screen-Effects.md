@@ -234,9 +234,13 @@ dyes and `MiscShaderData` (see [Graphics](Graphics#can-a-mod-draw-sprites-with-i
 HLSL compiled on Windows by `fxc` with the `fx_2_0` profile. Bunny Loader reads
 the same file on the phone with [MojoShader](https://github.com/icculus/mojoshader),
 turns the pass's pixel shader into GLSL ES and draws it with the renderer
-every other screen effect uses. Pixel shaders `ps_2_0` and `ps_3_0` work, and
-the parts `fxc` moves out of the shader into a *preshader* (math that only
+every other screen effect uses. Pixel shaders `ps_2_0` and `ps_3_0` work,
+including `int` and `bool` parameters that drive loops and branches, and the
+parts `fxc` moves out of the shader into a *preshader* (math that only
 depends on parameters, such as `uTime % 4`) run on the CPU before each draw.
+`VPOS` is the pixel's position on the screen, (0, 0) at the top-left, in the
+same units as `uScreenResolution`, so `VPOS / uScreenResolution` matches
+`TEXCOORD0`.
 
 <p align="center"><img src="images/game/fxc-boss-aura.webp" alt="The Example Mod's Minion Boss in its second stage, with rings leaving it and the world tinted purple by a .fxc screen effect" width="420"></p>
 
@@ -342,9 +346,8 @@ for you), `Shader(pass)` for a `cmd.DrawShader`, `Commit(pass)` for the
 the GLSL. `/fx reload` and `ScreenEffects.HotReload` re-read a changed `.fxc`
 too, and effects already playing pick up the new version.
 
-What does not work: vertex shaders, integer
-and bool registers, passes that choose their shader through a preshader,
-`.xnb` effects, `.fx` source, and tModLoader's
+What does not work: vertex shaders, passes that choose their shader through a
+preshader, `.xnb` effects, `.fx` source, and tModLoader's
 `ScreenShaderData(Request<Effect>)` and `Filters.Scene` path for a mod effect
 (use an `FxcScreenEffect`).
 

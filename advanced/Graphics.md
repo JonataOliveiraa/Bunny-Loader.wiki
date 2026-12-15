@@ -191,7 +191,8 @@ between two draws gives each its own value, as on PC. In `Deferred` mode it is
 | `uImage2`, `uImage3` | The texture set with `SetValue`, otherwise `GraphicsDevice.Textures[2]`/`[3]` (`UseImage2` sets the first). Read as stored, with linear filtering and repeat |
 | `TEXCOORD0` | The texture coordinates, (0, 0) at the top-left |
 | `COLOR0` | The color passed to `Draw` |
-| Parameters | `float`, `int` (as a float), `bool`, `Vector2/3/4`. `ArmorShaderData` and `MiscShaderData` fill theirs as in tModLoader |
+| `VPOS` | The pixel's position in the game's screen size (`Main.screenWidth` × `Main.screenHeight`), (0, 0) at the top-left |
+| Parameters | `float`, `int`, `bool`, `Vector2/3/4`. `int` and `bool` also work as loop counts and branch conditions in `ps_3_0`. `ArmorShaderData` and `MiscShaderData` fill theirs as in tModLoader |
 
 ### Why does a sprite skip its first frame?
 
