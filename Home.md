@@ -4,7 +4,7 @@
 
 Welcome to the Bunny Loader wiki. Bunny Loader is a free Android app that runs
 **Terraria Mobile with mods**: new weapons, bosses, biomes, furniture, texture
-packs and more, alone or with friends. It is also a place to **make mods**, in
+packs and more. It is also a place to **make mods**, in
 C#, with the same classes tModLoader uses on PC.
 
 Every page here explains one thing, step by step, with pictures of what you
@@ -18,7 +18,7 @@ will see. Pick where you want to start.
 
 ### [I want to play](Installing-Bunny-Loader)
 
-Install the app, add mods and texture packs, and play alone or with friends.
+Install the app, add mods and texture packs, and play.
 
 </td>
 <td width="50%" valign="top">
