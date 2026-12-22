@@ -291,9 +291,29 @@ three, with the `Item` first.
 | `Main.instance.CameraModifiers.Add`, `Main.ParticleSystem_World_BehindPlayers.Add` | Take a C# `IModCameraModifier` and a C# `IModParticle`; the game's own interfaces cannot be implemented from C# |
 | `SoundEngine.PlaySound(style, position, callback)`, `TryGetActiveSound` | A sound you keep following while it plays |
 
-`ItemID.Sets.Factory` and the factories of `ProjectileID`, `NPCID`, `BuffID`, `TileID` and `WallID` only cover mod content from `SetStaticDefaults` on. Create those sets there, not in a field initializer, since `ReinitializeDuringResizeArrays` does not exist here.
-
 Not on the phone: `ModItem.WingGlidingSpeeds`, `ArmorIDs.Head.Sets.IsTallHat` and the `PauseBehavior` of a `SoundStyle`.
+
+## Your own ID sets
+
+`ItemID.Sets.Factory` makes arrays indexed by item type, like the ones in `ItemID.Sets`. `ProjectileID`, `NPCID`, `BuffID`, `TileID` and `WallID` have the same factory. A named set is shared: every mod that registers the same key and type gets the same array, with the entries of all of them.
+
+```csharp
+[ReinitializeDuringResizeArrays]
+public static class SharedItemSets
+{
+    public static bool[] BossSummon = ItemID.Sets.Factory
+        .CreateNamedSet("Terraria/BossSummon")
+        .RegisterBoolSet(false, ItemID.SlimeCrown, ItemID.WormFood);
+}
+```
+
+A mod can then mark its own items in `SetStaticDefaults`, and any other mod can read them:
+
+```csharp
+SharedItemSets.BossSummon[Type] = true;
+```
+
+The factories cover mod content from `ResizeArrays` on. `[ReinitializeDuringResizeArrays]` runs the class's field initializers again at that point; without it, create the set in `ModSystem.ResizeArrays`. Write the key with a `/`, so every mod uses the same one. For a set only your mod reads, start the key with your mod's name: `YourMod/Name`.
 
 <!-- nav -->
 
