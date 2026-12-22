@@ -1,4 +1,4 @@
-<p align="center"><img src="images/brand/bunny-loader.png" alt="Bunny Loader" width="403"></p>
+<p align="center"><img src="images/brand/bunny-loader.png" alt="Bunny Loader" width="373"></p>
 
 <p align="center"><b>Play Terraria Mobile with mods, and make your own.</b></p>
 
